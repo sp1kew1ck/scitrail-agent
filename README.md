@@ -4,7 +4,7 @@
 
 ## 安装与运行
 
-需要 Python 3.12、uv 和提供 OpenAI 兼容接口的 Qwen3.8-27B 推理服务。实验使用 [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) 的 `Qwen3.8-27B-UD-Q4_K_M.gguf` 量化版本，llama.cpp 服务报告上下文 32768、2 个槽位，正式请求串行。先复用可用端点，或从可信来源准备相同权重，用当前机器的 llama.cpp 启动。例如 Windows PowerShell：
+需要 Python 3.12、uv 和提供 OpenAI 兼容接口的 Qwen3.8-27B 推理服务。实验使用 [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) 的 [UD-Q4_K_M 量化文件](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/main/Qwen3.8-27B-UD-Q4_K_M.gguf)，llama.cpp 服务报告上下文 32768、2 个槽位，正式请求串行。先复用可用端点，或从可信来源准备相同权重，用当前机器的 llama.cpp 启动。例如 Windows PowerShell：
 
 ```powershell
 llama-server --model <本机的Qwen3.8-27B-UD-Q4_K_M.gguf> --alias qwen3.8-27b --host 127.0.0.1 --port 27878 --ctx-size 32768 --parallel 2

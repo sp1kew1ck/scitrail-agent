@@ -2,8 +2,8 @@
 
 ## 题目 6 个人小作业 · 进行中
 
-目标：迁移 Scitrail-MAS 冻结版全小模型工作流，新增文档证据核验和定向修复。以 mini-SWE-agent、原版和改进版完成同一套 15 例实验，交付可运行仓库和中文 Word 报告。
-
-来源：Scitrail-MAS 独立提交版 reproduction/course-repaired。任务、快照与评分规则来自原仓库完整 15 例版本。历史运行保存在原仓库 runs/course-repaired/small。
-
-下一步：移植后验证旧轨迹评分，接入单模型预算、基线和核验，完成冒烟并启动批跑。
+- 目标：交付全小模型系统、证据核验改进、mini-SWE-agent 基线、同模型 15 例三组实验和中文 Word 报告。
+- 迁移：以 Scitrail-MAS 独立提交版 reproduction/course-repaired 冻结源码为起点。复用原仓库 15 例输入、快照及 v4 金标准。历史全小组归档在 runs/historical-small，迁移复算为 5/15 原交付、3/15 严格交付。
+- 实现和验证：三组入口、共用模型预算及请求记录、核验修复、离线核对、报告和打包入口已实现。50 项测试通过。mini-SWE-agent 和原版均在开发夹具实际输出四类文档。正式批跑在核验组冒烟后开始。
+- 现场：Windows 本机 llama.cpp 端点 127.0.0.1:27878。正式进程 ID 15128，stdout 为 private/formal.log，stderr 为 private/formal.err，退出状态为 private/formal.exit，结果在 runs/topic6。
+- 下一步：核查冒烟及批跑。45 个终态后复算，结合真实失败完善报告，渲染检查后打包并确认源代码与提交材料。
