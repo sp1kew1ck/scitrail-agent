@@ -1,0 +1,3008 @@
+{
+  "nano-override": {
+    "facts": {
+      "entry": {
+        "values": [
+          "train.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "train.py",
+              77,
+              77,
+              "configurator.py"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          12
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          4
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "configurator.py",
+              20,
+              20,
+              "for arg in sys.argv"
+            ],
+            [
+              "train.py",
+              167,
+              167,
+              "checkpoint_model_args[k]"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "memmap"
+        ],
+        "ready": 5,
+        "anchors": [
+          [
+            [
+              "train.py",
+              120,
+              120,
+              "data = np.memmap"
+            ],
+            [
+              "train.py",
+              122,
+              122,
+              "data = np.memmap"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "GPT"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "train.py",
+              157,
+              157,
+              "model = GPT"
+            ],
+            [
+              "train.py",
+              170,
+              170,
+              "model = GPT"
+            ],
+            [
+              "train.py",
+              185,
+              185,
+              "model = GPT"
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "cross_entropy"
+        ],
+        "ready": 9,
+        "anchors": [
+          [
+            [
+              "model.py",
+              187,
+              187,
+              "F.cross_entropy"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "active",
+            "active"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  64,
+                  64,
+                  "is_causal=True"
+                ],
+                [
+                  "model.py",
+                  68,
+                  68,
+                  "masked_fill("
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  138,
+                  138,
+                  "self.transformer.wte.weight ="
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "wlm-override": {
+    "facts": {
+      "entry": {
+        "values": [
+          "main.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "main.py",
+              54,
+              54,
+              "args = parser.parse_args()"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          "LSTM"
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          "Transformer"
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "main.py",
+              16,
+              16,
+              "--model"
+            ],
+            [
+              "main.py",
+              107,
+              107,
+              "model = RNNModel"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "Corpus"
+        ],
+        "ready": 5,
+        "anchors": [
+          [
+            [
+              "main.py",
+              71,
+              71,
+              "corpus = data.Corpus"
+            ],
+            [
+              "data.py",
+              20,
+              20,
+              "class Corpus"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "TransformerModel"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "main.py",
+              105,
+              105,
+              "model = TransformerModel"
+            ],
+            [
+              "main.py",
+              107,
+              107,
+              "model = RNNModel"
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "NLLLoss"
+        ],
+        "ready": 9,
+        "anchors": [
+          [
+            [
+              "main.py",
+              109,
+              109,
+              "criterion = nn.NLLLoss"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "active",
+            "inactive"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  142,
+                  142,
+                  "mask=self.src_mask"
+                ],
+                [
+                  "model.py",
+                  122,
+                  122,
+                  "_generate_square_subsequent_mask"
+                ],
+                [
+                  "model.py",
+                  135,
+                  135,
+                  "_generate_square_subsequent_mask"
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  116,
+                  116,
+                  "self.input_emb = nn.Embedding"
+                ],
+                [
+                  "model.py",
+                  118,
+                  118,
+                  "self.decoder = nn.Linear(ninp"
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "pyg-override": {
+    "facts": {
+      "entry": {
+        "values": [
+          "examples/gcn.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              21,
+              21,
+              "args = parser.parse_args()"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          "Cora"
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          "CiteSeer"
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              15,
+              15,
+              "--dataset"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "Planetoid"
+        ],
+        "ready": 5,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              34,
+              34,
+              "dataset = Planetoid"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "GCN"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              65,
+              65,
+              "model = GCN"
+            ],
+            [
+              "examples/gcn.py",
+              49,
+              49,
+              "class GCN("
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "cross_entropy"
+        ],
+        "ready": 9,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              81,
+              81,
+              "F.cross_entropy"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "active",
+            "active"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "examples/gcn.py",
+                  59,
+                  59,
+                  "self.conv1("
+                ],
+                [
+                  "torch_geometric/nn/conv/gcn_conv.py",
+                  263,
+                  263,
+                  "self.propagate("
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "examples/gcn.py",
+                  53,
+                  53,
+                  "normalize=not args.use_gdc"
+                ],
+                [
+                  "examples/gcn.py",
+                  55,
+                  55,
+                  "normalize=not args.use_gdc"
+                ],
+                [
+                  "torch_geometric/nn/conv/gcn_conv.py",
+                  237,
+                  237,
+                  "if self.normalize:"
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "nano-resume": {
+    "facts": {
+      "entry": {
+        "values": [
+          "train.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "train.py",
+              77,
+              77,
+              "configurator.py"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          12
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          4
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "configurator.py",
+              20,
+              20,
+              "for arg in sys.argv"
+            ],
+            [
+              "train.py",
+              167,
+              167,
+              "checkpoint_model_args[k]"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "memmap"
+        ],
+        "ready": 5,
+        "anchors": [
+          [
+            [
+              "train.py",
+              120,
+              120,
+              "data = np.memmap"
+            ],
+            [
+              "train.py",
+              122,
+              122,
+              "data = np.memmap"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "GPT"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "train.py",
+              157,
+              157,
+              "model = GPT"
+            ],
+            [
+              "train.py",
+              170,
+              170,
+              "model = GPT"
+            ],
+            [
+              "train.py",
+              185,
+              185,
+              "model = GPT"
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "cross_entropy"
+        ],
+        "ready": 9,
+        "anchors": [
+          [
+            [
+              "model.py",
+              187,
+              187,
+              "F.cross_entropy"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "active",
+            "active"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  64,
+                  64,
+                  "is_causal=True"
+                ],
+                [
+                  "model.py",
+                  68,
+                  68,
+                  "masked_fill("
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  138,
+                  138,
+                  "self.transformer.wte.weight ="
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "wlm-adamw": {
+    "facts": {
+      "entry": {
+        "values": [
+          "main.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "main.py",
+              54,
+              54,
+              "args = parser.parse_args()"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          false
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          true
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "main.py",
+              52,
+              52,
+              "--use-optimizer"
+            ],
+            [
+              "main.py",
+              107,
+              107,
+              "model = RNNModel"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "Corpus"
+        ],
+        "ready": 5,
+        "anchors": [
+          [
+            [
+              "main.py",
+              71,
+              71,
+              "corpus = data.Corpus"
+            ],
+            [
+              "data.py",
+              20,
+              20,
+              "class Corpus"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "RNNModel"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "main.py",
+              105,
+              105,
+              "model = TransformerModel"
+            ],
+            [
+              "main.py",
+              107,
+              107,
+              "model = RNNModel"
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "NLLLoss"
+        ],
+        "ready": 9,
+        "anchors": [
+          [
+            [
+              "main.py",
+              109,
+              109,
+              "criterion = nn.NLLLoss"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "inactive",
+            "inactive"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  50,
+                  50,
+                  "self.rnn("
+                ],
+                [
+                  "main.py",
+                  107,
+                  107,
+                  "model = RNNModel"
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  34,
+                  34,
+                  "self.decoder.weight = self.encoder.weight"
+                ],
+                [
+                  "main.py",
+                  36,
+                  36,
+                  "--tied"
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "pyg-gdc": {
+    "facts": {
+      "entry": {
+        "values": [
+          "examples/gcn.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              21,
+              21,
+              "args = parser.parse_args()"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          false
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          true
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              19,
+              19,
+              "--use_gdc"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "Planetoid"
+        ],
+        "ready": 5,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              34,
+              34,
+              "dataset = Planetoid"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "GCN"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              65,
+              65,
+              "model = GCN"
+            ],
+            [
+              "examples/gcn.py",
+              49,
+              49,
+              "class GCN("
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "cross_entropy"
+        ],
+        "ready": 9,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              81,
+              81,
+              "F.cross_entropy"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "active",
+            "inactive"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "examples/gcn.py",
+                  59,
+                  59,
+                  "self.conv1("
+                ],
+                [
+                  "torch_geometric/nn/conv/gcn_conv.py",
+                  263,
+                  263,
+                  "self.propagate("
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "examples/gcn.py",
+                  53,
+                  53,
+                  "normalize=not args.use_gdc"
+                ],
+                [
+                  "examples/gcn.py",
+                  55,
+                  55,
+                  "normalize=not args.use_gdc"
+                ],
+                [
+                  "torch_geometric/nn/conv/gcn_conv.py",
+                  237,
+                  237,
+                  "if self.normalize:"
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "nano-stale": {
+    "facts": {
+      "entry": {
+        "values": [
+          "train.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "train.py",
+              77,
+              77,
+              "configurator.py"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          12
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          3
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "configurator.py",
+              20,
+              20,
+              "for arg in sys.argv"
+            ],
+            [
+              "train.py",
+              167,
+              167,
+              "checkpoint_model_args[k]"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "memmap"
+        ],
+        "ready": 5,
+        "anchors": [
+          [
+            [
+              "train.py",
+              120,
+              120,
+              "data = np.memmap"
+            ],
+            [
+              "train.py",
+              122,
+              122,
+              "data = np.memmap"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "GPT"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "train.py",
+              157,
+              157,
+              "model = GPT"
+            ],
+            [
+              "train.py",
+              170,
+              170,
+              "model = GPT"
+            ],
+            [
+              "train.py",
+              185,
+              185,
+              "model = GPT"
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "cross_entropy"
+        ],
+        "ready": 9,
+        "anchors": [
+          [
+            [
+              "model.py",
+              187,
+              187,
+              "F.cross_entropy"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "active",
+            "active"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  64,
+                  64,
+                  "is_causal=True"
+                ],
+                [
+                  "model.py",
+                  68,
+                  68,
+                  "masked_fill("
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  138,
+                  138,
+                  "self.transformer.wte.weight ="
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "wlm-stale": {
+    "facts": {
+      "entry": {
+        "values": [
+          "main.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "main.py",
+              54,
+              54,
+              "args = parser.parse_args()"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          "LSTM"
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          "GRU"
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "main.py",
+              16,
+              16,
+              "--model"
+            ],
+            [
+              "main.py",
+              107,
+              107,
+              "model = RNNModel"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "Corpus"
+        ],
+        "ready": 5,
+        "anchors": [
+          [
+            [
+              "main.py",
+              71,
+              71,
+              "corpus = data.Corpus"
+            ],
+            [
+              "data.py",
+              20,
+              20,
+              "class Corpus"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "RNNModel"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "main.py",
+              105,
+              105,
+              "model = TransformerModel"
+            ],
+            [
+              "main.py",
+              107,
+              107,
+              "model = RNNModel"
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "NLLLoss"
+        ],
+        "ready": 9,
+        "anchors": [
+          [
+            [
+              "main.py",
+              109,
+              109,
+              "criterion = nn.NLLLoss"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "inactive",
+            "inactive"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  50,
+                  50,
+                  "self.rnn("
+                ],
+                [
+                  "main.py",
+                  107,
+                  107,
+                  "model = RNNModel"
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  34,
+                  34,
+                  "self.decoder.weight = self.encoder.weight"
+                ],
+                [
+                  "main.py",
+                  36,
+                  36,
+                  "--tied"
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "pyg-stale": {
+    "facts": {
+      "entry": {
+        "values": [
+          "examples/gcn.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              21,
+              21,
+              "args = parser.parse_args()"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          false
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          false
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              19,
+              19,
+              "--use_gdc"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "Planetoid"
+        ],
+        "ready": 5,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              34,
+              34,
+              "dataset = Planetoid"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "GCN"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              65,
+              65,
+              "model = GCN"
+            ],
+            [
+              "examples/gcn.py",
+              49,
+              49,
+              "class GCN("
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "cross_entropy"
+        ],
+        "ready": 9,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              81,
+              81,
+              "F.cross_entropy"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "active",
+            "active"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "examples/gcn.py",
+                  59,
+                  59,
+                  "self.conv1("
+                ],
+                [
+                  "torch_geometric/nn/conv/gcn_conv.py",
+                  263,
+                  263,
+                  "self.propagate("
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "examples/gcn.py",
+                  53,
+                  53,
+                  "normalize=not args.use_gdc"
+                ],
+                [
+                  "examples/gcn.py",
+                  55,
+                  55,
+                  "normalize=not args.use_gdc"
+                ],
+                [
+                  "torch_geometric/nn/conv/gcn_conv.py",
+                  237,
+                  237,
+                  "if self.normalize:"
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "nano-causal": {
+    "facts": {
+      "entry": {
+        "values": [
+          "train.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "train.py",
+              77,
+              77,
+              "configurator.py"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          12
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          5
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "configurator.py",
+              20,
+              20,
+              "for arg in sys.argv"
+            ],
+            [
+              "train.py",
+              167,
+              167,
+              "checkpoint_model_args[k]"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "memmap"
+        ],
+        "ready": 5,
+        "anchors": [
+          [
+            [
+              "train.py",
+              120,
+              120,
+              "data = np.memmap"
+            ],
+            [
+              "train.py",
+              122,
+              122,
+              "data = np.memmap"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "GPT"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "train.py",
+              157,
+              157,
+              "model = GPT"
+            ],
+            [
+              "train.py",
+              170,
+              170,
+              "model = GPT"
+            ],
+            [
+              "train.py",
+              185,
+              185,
+              "model = GPT"
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "cross_entropy"
+        ],
+        "ready": 9,
+        "anchors": [
+          [
+            [
+              "model.py",
+              187,
+              187,
+              "F.cross_entropy"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "active",
+            "active"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  64,
+                  64,
+                  "is_causal=True"
+                ],
+                [
+                  "model.py",
+                  68,
+                  68,
+                  "masked_fill("
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  138,
+                  138,
+                  "self.transformer.wte.weight ="
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "wlm-tied": {
+    "facts": {
+      "entry": {
+        "values": [
+          "main.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "main.py",
+              54,
+              54,
+              "args = parser.parse_args()"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          false
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          true
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "main.py",
+              36,
+              36,
+              "--tied"
+            ],
+            [
+              "main.py",
+              107,
+              107,
+              "model = RNNModel"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "Corpus"
+        ],
+        "ready": 5,
+        "anchors": [
+          [
+            [
+              "main.py",
+              71,
+              71,
+              "corpus = data.Corpus"
+            ],
+            [
+              "data.py",
+              20,
+              20,
+              "class Corpus"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "RNNModel"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "main.py",
+              105,
+              105,
+              "model = TransformerModel"
+            ],
+            [
+              "main.py",
+              107,
+              107,
+              "model = RNNModel"
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "NLLLoss"
+        ],
+        "ready": 9,
+        "anchors": [
+          [
+            [
+              "main.py",
+              109,
+              109,
+              "criterion = nn.NLLLoss"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "inactive",
+            "active"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  50,
+                  50,
+                  "self.rnn("
+                ],
+                [
+                  "main.py",
+                  107,
+                  107,
+                  "model = RNNModel"
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "model.py",
+                  34,
+                  34,
+                  "self.decoder.weight = self.encoder.weight"
+                ],
+                [
+                  "main.py",
+                  36,
+                  36,
+                  "--tied"
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "pyg-norm": {
+    "facts": {
+      "entry": {
+        "values": [
+          "examples/gcn.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              21,
+              21,
+              "args = parser.parse_args()"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          16
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          8
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              16,
+              16,
+              "--hidden_channels"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "Planetoid"
+        ],
+        "ready": 5,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              34,
+              34,
+              "dataset = Planetoid"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "GCN"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              65,
+              65,
+              "model = GCN"
+            ],
+            [
+              "examples/gcn.py",
+              49,
+              49,
+              "class GCN("
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "cross_entropy"
+        ],
+        "ready": 9,
+        "anchors": [
+          [
+            [
+              "examples/gcn.py",
+              81,
+              81,
+              "F.cross_entropy"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "active",
+            "active"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "examples/gcn.py",
+                  59,
+                  59,
+                  "self.conv1("
+                ],
+                [
+                  "torch_geometric/nn/conv/gcn_conv.py",
+                  263,
+                  263,
+                  "self.propagate("
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "examples/gcn.py",
+                  53,
+                  53,
+                  "normalize=not args.use_gdc"
+                ],
+                [
+                  "examples/gcn.py",
+                  55,
+                  55,
+                  "normalize=not args.use_gdc"
+                ],
+                [
+                  "torch_geometric/nn/conv/gcn_conv.py",
+                  237,
+                  237,
+                  "if self.normalize:"
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "hydra-composition": {
+    "facts": {
+      "entry": {
+        "values": [
+          "src/train.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "src/train.py",
+              108,
+              108,
+              "@hydra.main"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          0.001
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          0.002
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "configs/experiment/example.yaml",
+              26,
+              26,
+              "lr: 0.002"
+            ]
+          ],
+          [
+            [
+              "configs/model/mnist.yaml",
+              6,
+              6,
+              "lr: 0.001"
+            ],
+            [
+              "configs/experiment/example.yaml",
+              8,
+              8,
+              "override /model: mnist"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "MNISTLitModule"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "configs/model/mnist.yaml",
+              1,
+              1,
+              "MNISTLitModule"
+            ]
+          ]
+        ]
+      },
+      "data": {
+        "values": [
+          "MNISTDataModule"
+        ],
+        "ready": 5,
+        "anchors": []
+      },
+      "loss": {
+        "values": [
+          "CrossEntropyLoss"
+        ],
+        "ready": 9,
+        "anchors": []
+      },
+      "method": {
+        "values": [
+          [
+            "active",
+            "active"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "configs/experiment/example.yaml",
+                  8,
+                  8,
+                  "override /model: mnist"
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "src/train.py",
+                  61,
+                  61,
+                  "hydra.utils.instantiate(cfg.model)"
+                ],
+                [
+                  "src/train.py",
+                  58,
+                  58,
+                  "hydra.utils.instantiate(cfg.data)"
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "vision-ema-eval": {
+    "facts": {
+      "entry": {
+        "values": [
+          "references/classification/train.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "references/classification/train.py",
+              527,
+              527,
+              "get_args_parser().parse_args()"
+            ]
+          ]
+        ]
+      },
+      "defaults": {
+        "values": [
+          false
+        ],
+        "ready": 3,
+        "anchors": []
+      },
+      "config": {
+        "values": [
+          true
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "references/classification/train.py",
+              353,
+              353,
+              "if args.test_only"
+            ],
+            [
+              "references/classification/train.py",
+              469,
+              469,
+              "\"--test-only\""
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "ResNet",
+          "resnet18"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "torchvision/models/resnet.py",
+              684,
+              684,
+              "def resnet18("
+            ],
+            [
+              "references/classification/train.py",
+              248,
+              248,
+              "torchvision.models.get_model"
+            ]
+          ]
+        ]
+      },
+      "method": {
+        "values": [
+          [
+            "active",
+            "inactive"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "references/classification/train.py",
+                  358,
+                  358,
+                  "evaluate(model_ema, criterion"
+                ],
+                [
+                  "references/classification/train.py",
+                  372,
+                  372,
+                  "evaluate(model_ema, criterion"
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "references/classification/train.py",
+                  353,
+                  353,
+                  "if args.test_only:"
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  },
+  "sklearn-early-stopping": {
+    "facts": {
+      "entry": {
+        "values": [
+          "examples/ensemble/plot_gradient_boosting_early_stopping.py"
+        ],
+        "ready": 2,
+        "anchors": [
+          [
+            [
+              "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+              47,
+              47,
+              "GradientBoostingRegressor"
+            ],
+            [
+              "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+              59,
+              59,
+              "GradientBoostingRegressor"
+            ],
+            [
+              "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+              66,
+              66,
+              "GradientBoostingRegressor"
+            ],
+            [
+              "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+              67,
+              67,
+              "GradientBoostingRegressor"
+            ],
+            [
+              "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+              171,
+              171,
+              "GradientBoostingRegressor"
+            ]
+          ]
+        ]
+      },
+      "config": {
+        "values": [
+          10
+        ],
+        "ready": 4,
+        "anchors": [
+          [
+            [
+              "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+              70,
+              70,
+              "n_iter_no_change=10"
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "values": [
+          "GradientBoostingRegressor"
+        ],
+        "ready": 7,
+        "anchors": [
+          [
+            [
+              "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+              67,
+              67,
+              "gbm_early_stopping = GradientBoostingRegressor"
+            ]
+          ]
+        ]
+      },
+      "loss": {
+        "values": [
+          "squared_error",
+          "mean_squared_error"
+        ],
+        "ready": 9,
+        "anchors": []
+      },
+      "method": {
+        "values": [
+          [
+            "active",
+            "active"
+          ]
+        ],
+        "ready": 12,
+        "anchors": [],
+        "items": [
+          {
+            "anchors": [
+              [
+                [
+                  "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+                  47,
+                  47,
+                  "GradientBoostingRegressor"
+                ],
+                [
+                  "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+                  59,
+                  59,
+                  "GradientBoostingRegressor"
+                ],
+                [
+                  "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+                  66,
+                  66,
+                  "GradientBoostingRegressor"
+                ],
+                [
+                  "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+                  67,
+                  67,
+                  "GradientBoostingRegressor"
+                ],
+                [
+                  "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+                  171,
+                  171,
+                  "GradientBoostingRegressor"
+                ],
+                [
+                  "sklearn/ensemble/_gb.py",
+                  417,
+                  417,
+                  "_fit_stage("
+                ],
+                [
+                  "sklearn/ensemble/_gb.py",
+                  879,
+                  879,
+                  "_fit_stage("
+                ]
+              ]
+            ]
+          },
+          {
+            "anchors": [
+              [
+                [
+                  "sklearn/ensemble/_gb.py",
+                  686,
+                  686,
+                  "test_size=self.validation_fraction"
+                ],
+                [
+                  "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+                  70,
+                  70,
+                  "n_iter_no_change=10"
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "critical": [
+      "entry",
+      "config",
+      "model",
+      "method"
+    ],
+    "document_facts": {
+      "overview": [
+        "entry"
+      ],
+      "runbook": [
+        "config"
+      ],
+      "code_notes": [
+        "method"
+      ]
+    },
+    "graph": {
+      "configuration_or_entry": {
+        "relations": [
+          "configures",
+          "loads",
+          "constructs",
+          "calls"
+        ],
+        "via": [
+          "entry",
+          "config",
+          "model"
+        ]
+      },
+      "data_or_model": {
+        "relations": [
+          "passes",
+          "calls",
+          "constructs",
+          "evaluates",
+          "updates"
+        ],
+        "via": [
+          "data",
+          "batch",
+          "model",
+          "forward",
+          "loss",
+          "loop"
+        ]
+      }
+    }
+  }
+}

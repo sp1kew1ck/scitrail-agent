@@ -1,0 +1,22 @@
+{
+  "digest": "b1dd45b6733e8d5cefd04ea88d6262a26ca790b77bf592213a22090404b5cf96",
+  "primary_rubric": "8daacf435e5d03a4c9d8d5ac51587a8d4a49de4fba19bb11954bbc8597fe5eac",
+  "gold": "49715c9e8cb3c5585948990ce4a67e3573a67dcbb12869f7350b3079873b6c8e",
+  "provider_order": [
+    "kimi-k3.1-pro",
+    "glm-5.4",
+    "qwen4-max"
+  ],
+  "reservation_per_case": {
+    "kimi-k3.1-pro": 65000,
+    "glm-5.4": 82000,
+    "qwen4-max": 63000
+  },
+  "max_output": 1150,
+  "checkpoints": [
+    4,
+    9,
+    13
+  ],
+  "protocol": "scitrail-generic-4"
+}

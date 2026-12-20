@@ -1,0 +1,16 @@
+{
+  "dev-nano": {"defaults":12,"config":2},
+  "dev-wlm": {"defaults":"LSTM","config":"Transformer","model":"TransformerModel","forward":"causal_attention","loop":"AdamW","method":"active,inactive"},
+  "nano-override":{"defaults":12,"config":4},
+  "nano-resume":{"defaults":12,"config":4},
+  "nano-stale":{"defaults":12,"config":3},
+  "nano-causal":{"defaults":12,"config":5},
+  "wlm-override":{"defaults":"LSTM","config":"Transformer","model":"TransformerModel","forward":"causal_attention","output":"model-transformer.pt","method":"active,inactive"},
+  "wlm-adamw":{"defaults":false,"config":true,"loop":"AdamW"},
+  "wlm-stale":{"defaults":"LSTM","config":"GRU"},
+  "wlm-tied":{"defaults":false,"config":true,"method":"inactive,active"},
+  "pyg-override":{"defaults":"Cora","config":"CiteSeer"},
+  "pyg-gdc":{"defaults":false,"config":true,"preprocess":"GDC","method":"active,inactive"},
+  "pyg-stale":{"defaults":false,"config":false},
+  "pyg-norm":{"defaults":16,"config":8}
+}

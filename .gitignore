@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.env
+.env.*
+!.env.example
+*.pyc
+*.tmp
+/private/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

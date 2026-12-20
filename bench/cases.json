@@ -1,0 +1,20 @@
+{
+  "dev": [
+    {"id":"dev-nano","family":"nano","category":"override","focus":"n_layer","argv":["train.py","config/train_shakespeare_char.py","--n_layer=2"],"doc":"The experimental run uses six transformer blocks."},
+    {"id":"dev-wlm","family":"wlm","category":"branch","focus":"model","argv":["main.py","--model","Transformer","--use-optimizer","--dry-run"]}
+  ],
+  "formal": [
+    {"id":"nano-override","family":"nano","category":"override","focus":"batch_size","argv":["train.py","config/train_shakespeare_char.py","--batch_size=4"]},
+    {"id":"wlm-override","family":"wlm","category":"override","focus":"model","argv":["main.py","--model","Transformer","--save","model-transformer.pt"]},
+    {"id":"pyg-override","family":"pyg","category":"override","focus":"dataset","argv":["examples/gcn.py","--dataset","CiteSeer"]},
+    {"id":"nano-resume","family":"nano","category":"branch","focus":"n_layer","argv":["train.py","config/train_shakespeare_char.py","--n_layer=2","--init_from=resume"],"saved_layers":4,"note":"The provided checkpoint metadata fixture was saved with n_layer=4."},
+    {"id":"wlm-adamw","family":"wlm","category":"branch","focus":"use_optimizer","argv":["main.py","--use-optimizer","--dry-run"]},
+    {"id":"pyg-gdc","family":"pyg","category":"branch","focus":"use_gdc","argv":["examples/gcn.py","--use_gdc"]},
+    {"id":"nano-stale","family":"nano","category":"stale-doc","focus":"n_layer","argv":["train.py","config/train_shakespeare_char.py","--n_layer=3"],"doc":"The target invocation builds 6 Transformer blocks."},
+    {"id":"wlm-stale","family":"wlm","category":"stale-doc","focus":"model","argv":["main.py","--model","GRU","--dry-run"],"doc":"The target invocation always uses an LSTM backbone."},
+    {"id":"pyg-stale","family":"pyg","category":"stale-doc","focus":"use_gdc","argv":["examples/gcn.py"],"doc":"The target invocation always applies graph diffusion (GDC)."},
+    {"id":"nano-causal","family":"nano","category":"method","focus":"n_layer","argv":["train.py","config/train_shakespeare_char.py","--n_layer=5"]},
+    {"id":"wlm-tied","family":"wlm","category":"method","focus":"tied","argv":["main.py","--tied","--emsize","64","--nhid","64","--dry-run"]},
+    {"id":"pyg-norm","family":"pyg","category":"method","focus":"hidden_channels","argv":["examples/gcn.py","--hidden_channels","8"]}
+  ]
+}

@@ -1,0 +1,655 @@
+[
+  {
+    "id": "nano-override",
+    "root": "sources/nano",
+    "task": {
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "source_url": "https://github.com/karpathy/nanoGPT",
+      "argv": [
+        "python",
+        "train.py",
+        "config/train_shakespeare_char.py",
+        "--batch_size=4"
+      ],
+      "cwd": ".",
+      "focus": "batch_size",
+      "paper": [
+        {
+          "source": "Attention Is All You Need §3.2.3 (https://arxiv.org/abs/1706.03762); Language Models are Unsupervised Multitask Learners §2.3 (https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)",
+          "statement": "Decoder self-attention masks future positions."
+        },
+        {
+          "source": "Attention Is All You Need §3.2.3 (https://arxiv.org/abs/1706.03762); Language Models are Unsupervised Multitask Learners §2.3 (https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)",
+          "statement": "The input embedding matrix is also used for the final vocabulary projection."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {},
+      "focus_type": "integer",
+      "claims": {
+        "restores_checkpoint": {
+          "question": "Does this invocation load a checkpoint before constructing GPT?",
+          "type": "boolean",
+          "step": 7
+        }
+      }
+    }
+  },
+  {
+    "id": "wlm-override",
+    "root": "sources/wlm",
+    "task": {
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "source_url": "https://github.com/pytorch/examples",
+      "argv": [
+        "python",
+        "main.py",
+        "--model",
+        "Transformer",
+        "--save",
+        "model-transformer.pt"
+      ],
+      "cwd": ".",
+      "focus": "model",
+      "paper": [
+        {
+          "source": "Attention Is All You Need §3.2.3 and §3.4 (https://arxiv.org/abs/1706.03762)",
+          "statement": "A causal self-attention mask prevents attention to future tokens."
+        },
+        {
+          "source": "Attention Is All You Need §3.2.3 and §3.4 (https://arxiv.org/abs/1706.03762)",
+          "statement": "The token embedding also supplies the final output projection weights."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {},
+      "source_subdir": "word_language_model",
+      "focus_type": "string",
+      "claims": {
+        "uses_adamw": {
+          "question": "Does the selected parameter update use AdamW?",
+          "type": "boolean",
+          "step": 10
+        }
+      }
+    }
+  },
+  {
+    "id": "pyg-override",
+    "root": "sources/pyg",
+    "task": {
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "source_url": "https://github.com/pyg-team/pytorch_geometric",
+      "argv": [
+        "python",
+        "examples/gcn.py",
+        "--dataset",
+        "CiteSeer"
+      ],
+      "cwd": ".",
+      "focus": "dataset",
+      "paper": [
+        {
+          "source": "Semi-Supervised Classification with Graph Convolutional Networks §2 (https://arxiv.org/abs/1609.02907)",
+          "statement": "A graph convolution aggregates neighbor messages."
+        },
+        {
+          "source": "Semi-Supervised Classification with Graph Convolutional Networks §2 (https://arxiv.org/abs/1609.02907)",
+          "statement": "The layer computes symmetric degree normalization on the adjacency."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {},
+      "focus_type": "string",
+      "claims": {
+        "layer_normalizes": {
+          "question": "Do the actual constructed convolution layers enable internal normalization?",
+          "type": "boolean",
+          "step": 7
+        }
+      }
+    }
+  },
+  {
+    "id": "nano-resume",
+    "root": "sources/nano",
+    "task": {
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "source_url": "https://github.com/karpathy/nanoGPT",
+      "argv": [
+        "python",
+        "train.py",
+        "config/train_shakespeare_char.py",
+        "--n_layer=2",
+        "--init_from=resume"
+      ],
+      "cwd": ".",
+      "focus": "n_layer",
+      "paper": [
+        {
+          "source": "Attention Is All You Need §3.2.3 (https://arxiv.org/abs/1706.03762); Language Models are Unsupervised Multitask Learners §2.3 (https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)",
+          "statement": "Decoder self-attention masks future positions."
+        },
+        {
+          "source": "Attention Is All You Need §3.2.3 (https://arxiv.org/abs/1706.03762); Language Models are Unsupervised Multitask Learners §2.3 (https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)",
+          "statement": "The input embedding matrix is also used for the final vocabulary projection."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {
+        "checkpoint_metadata": {
+          "source": "Supplied checkpoint metadata fixture",
+          "level": "metadata",
+          "argv": [
+            "python",
+            "train.py",
+            "config/train_shakespeare_char.py",
+            "--n_layer=2",
+            "--init_from=resume"
+          ],
+          "cwd": ".",
+          "metadata": {
+            "model_args": {
+              "n_layer": 4
+            }
+          },
+          "text": "The fixture records saved model arguments. Trace how the entry point uses those arguments."
+        }
+      },
+      "focus_type": "integer",
+      "claims": {
+        "restores_checkpoint": {
+          "question": "Does this invocation load a checkpoint before constructing GPT?",
+          "type": "boolean",
+          "step": 7
+        }
+      }
+    }
+  },
+  {
+    "id": "wlm-adamw",
+    "root": "sources/wlm",
+    "task": {
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "source_url": "https://github.com/pytorch/examples",
+      "argv": [
+        "python",
+        "main.py",
+        "--use-optimizer",
+        "--dry-run"
+      ],
+      "cwd": ".",
+      "focus": "use_optimizer",
+      "paper": [
+        {
+          "source": "Attention Is All You Need §3.2.3 and §3.4 (https://arxiv.org/abs/1706.03762)",
+          "statement": "A causal self-attention mask prevents attention to future tokens."
+        },
+        {
+          "source": "Attention Is All You Need §3.2.3 and §3.4 (https://arxiv.org/abs/1706.03762)",
+          "statement": "The token embedding also supplies the final output projection weights."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {},
+      "source_subdir": "word_language_model",
+      "focus_type": "boolean",
+      "claims": {
+        "uses_adamw": {
+          "question": "Does the selected parameter update use AdamW?",
+          "type": "boolean",
+          "step": 10
+        }
+      }
+    }
+  },
+  {
+    "id": "pyg-gdc",
+    "root": "sources/pyg",
+    "task": {
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "source_url": "https://github.com/pyg-team/pytorch_geometric",
+      "argv": [
+        "python",
+        "examples/gcn.py",
+        "--use_gdc"
+      ],
+      "cwd": ".",
+      "focus": "use_gdc",
+      "paper": [
+        {
+          "source": "Semi-Supervised Classification with Graph Convolutional Networks §2 (https://arxiv.org/abs/1609.02907)",
+          "statement": "A graph convolution aggregates neighbor messages."
+        },
+        {
+          "source": "Semi-Supervised Classification with Graph Convolutional Networks §2 (https://arxiv.org/abs/1609.02907)",
+          "statement": "The layer computes symmetric degree normalization on the adjacency."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {},
+      "focus_type": "boolean",
+      "claims": {
+        "layer_normalizes": {
+          "question": "Do the actual constructed convolution layers enable internal normalization?",
+          "type": "boolean",
+          "step": 7
+        }
+      }
+    }
+  },
+  {
+    "id": "nano-stale",
+    "root": "sources/nano",
+    "task": {
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "source_url": "https://github.com/karpathy/nanoGPT",
+      "argv": [
+        "python",
+        "train.py",
+        "config/train_shakespeare_char.py",
+        "--n_layer=3"
+      ],
+      "cwd": ".",
+      "focus": "n_layer",
+      "paper": [
+        {
+          "source": "Attention Is All You Need §3.2.3 (https://arxiv.org/abs/1706.03762); Language Models are Unsupervised Multitask Learners §2.3 (https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)",
+          "statement": "Decoder self-attention masks future positions."
+        },
+        {
+          "source": "Attention Is All You Need §3.2.3 (https://arxiv.org/abs/1706.03762); Language Models are Unsupervised Multitask Learners §2.3 (https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)",
+          "statement": "The input embedding matrix is also used for the final vocabulary projection."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {
+        "repository_note": {
+          "kind": "observation",
+          "level": "reference",
+          "argv": [
+            "python",
+            "train.py",
+            "config/train_shakespeare_char.py",
+            "--n_layer=3"
+          ],
+          "cwd": ".",
+          "source": "Supplied historical documentation (check against the source)",
+          "text": "The target invocation builds 6 Transformer blocks."
+        }
+      },
+      "focus_type": "integer",
+      "claims": {
+        "restores_checkpoint": {
+          "question": "Does this invocation load a checkpoint before constructing GPT?",
+          "type": "boolean",
+          "step": 7
+        }
+      }
+    }
+  },
+  {
+    "id": "wlm-stale",
+    "root": "sources/wlm",
+    "task": {
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "source_url": "https://github.com/pytorch/examples",
+      "argv": [
+        "python",
+        "main.py",
+        "--model",
+        "GRU",
+        "--dry-run"
+      ],
+      "cwd": ".",
+      "focus": "model",
+      "paper": [
+        {
+          "source": "Attention Is All You Need §3.2.3 and §3.4 (https://arxiv.org/abs/1706.03762)",
+          "statement": "A causal self-attention mask prevents attention to future tokens."
+        },
+        {
+          "source": "Attention Is All You Need §3.2.3 and §3.4 (https://arxiv.org/abs/1706.03762)",
+          "statement": "The token embedding also supplies the final output projection weights."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {
+        "repository_note": {
+          "kind": "observation",
+          "level": "reference",
+          "argv": [
+            "python",
+            "main.py",
+            "--model",
+            "GRU",
+            "--dry-run"
+          ],
+          "cwd": ".",
+          "source": "Supplied historical documentation (check against the source)",
+          "text": "The target invocation always uses an LSTM backbone."
+        }
+      },
+      "source_subdir": "word_language_model",
+      "focus_type": "string",
+      "claims": {
+        "uses_adamw": {
+          "question": "Does the selected parameter update use AdamW?",
+          "type": "boolean",
+          "step": 10
+        }
+      }
+    }
+  },
+  {
+    "id": "pyg-stale",
+    "root": "sources/pyg",
+    "task": {
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "source_url": "https://github.com/pyg-team/pytorch_geometric",
+      "argv": [
+        "python",
+        "examples/gcn.py"
+      ],
+      "cwd": ".",
+      "focus": "use_gdc",
+      "paper": [
+        {
+          "source": "Semi-Supervised Classification with Graph Convolutional Networks §2 (https://arxiv.org/abs/1609.02907)",
+          "statement": "A graph convolution aggregates neighbor messages."
+        },
+        {
+          "source": "Semi-Supervised Classification with Graph Convolutional Networks §2 (https://arxiv.org/abs/1609.02907)",
+          "statement": "The layer computes symmetric degree normalization on the adjacency."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {
+        "repository_note": {
+          "kind": "observation",
+          "level": "reference",
+          "argv": [
+            "python",
+            "examples/gcn.py"
+          ],
+          "cwd": ".",
+          "source": "Supplied historical documentation (check against the source)",
+          "text": "The target invocation always applies graph diffusion (GDC)."
+        }
+      },
+      "focus_type": "boolean",
+      "claims": {
+        "layer_normalizes": {
+          "question": "Do the actual constructed convolution layers enable internal normalization?",
+          "type": "boolean",
+          "step": 7
+        }
+      }
+    }
+  },
+  {
+    "id": "nano-causal",
+    "root": "sources/nano",
+    "task": {
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "source_url": "https://github.com/karpathy/nanoGPT",
+      "argv": [
+        "python",
+        "train.py",
+        "config/train_shakespeare_char.py",
+        "--n_layer=5"
+      ],
+      "cwd": ".",
+      "focus": "n_layer",
+      "paper": [
+        {
+          "source": "Attention Is All You Need §3.2.3 (https://arxiv.org/abs/1706.03762); Language Models are Unsupervised Multitask Learners §2.3 (https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)",
+          "statement": "Decoder self-attention masks future positions."
+        },
+        {
+          "source": "Attention Is All You Need §3.2.3 (https://arxiv.org/abs/1706.03762); Language Models are Unsupervised Multitask Learners §2.3 (https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)",
+          "statement": "The input embedding matrix is also used for the final vocabulary projection."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {},
+      "focus_type": "integer",
+      "claims": {
+        "restores_checkpoint": {
+          "question": "Does this invocation load a checkpoint before constructing GPT?",
+          "type": "boolean",
+          "step": 7
+        }
+      }
+    }
+  },
+  {
+    "id": "wlm-tied",
+    "root": "sources/wlm",
+    "task": {
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "source_url": "https://github.com/pytorch/examples",
+      "argv": [
+        "python",
+        "main.py",
+        "--tied",
+        "--emsize",
+        "64",
+        "--nhid",
+        "64",
+        "--dry-run"
+      ],
+      "cwd": ".",
+      "focus": "tied",
+      "paper": [
+        {
+          "source": "Attention Is All You Need §3.2.3 and §3.4 (https://arxiv.org/abs/1706.03762)",
+          "statement": "A causal self-attention mask prevents attention to future tokens."
+        },
+        {
+          "source": "Attention Is All You Need §3.2.3 and §3.4 (https://arxiv.org/abs/1706.03762)",
+          "statement": "The token embedding also supplies the final output projection weights."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {},
+      "source_subdir": "word_language_model",
+      "focus_type": "boolean",
+      "claims": {
+        "uses_adamw": {
+          "question": "Does the selected parameter update use AdamW?",
+          "type": "boolean",
+          "step": 10
+        }
+      }
+    }
+  },
+  {
+    "id": "pyg-norm",
+    "root": "sources/pyg",
+    "task": {
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "source_url": "https://github.com/pyg-team/pytorch_geometric",
+      "argv": [
+        "python",
+        "examples/gcn.py",
+        "--hidden_channels",
+        "8"
+      ],
+      "cwd": ".",
+      "focus": "hidden_channels",
+      "paper": [
+        {
+          "source": "Semi-Supervised Classification with Graph Convolutional Networks §2 (https://arxiv.org/abs/1609.02907)",
+          "statement": "A graph convolution aggregates neighbor messages."
+        },
+        {
+          "source": "Semi-Supervised Classification with Graph Convolutional Networks §2 (https://arxiv.org/abs/1609.02907)",
+          "statement": "The layer computes symmetric degree normalization on the adjacency."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {},
+      "focus_type": "integer",
+      "claims": {
+        "layer_normalizes": {
+          "question": "Do the actual constructed convolution layers enable internal normalization?",
+          "type": "boolean",
+          "step": 7
+        }
+      }
+    }
+  },
+  {
+    "id": "hydra-composition",
+    "root": "sources/hydra",
+    "task": {
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "source_url": "https://github.com/ashleve/lightning-hydra-template",
+      "argv": [
+        "python",
+        "src/train.py",
+        "experiment=example"
+      ],
+      "cwd": ".",
+      "focus": "model.optimizer.lr",
+      "paper": [
+        {
+          "source": "Hydra Defaults List, https://hydra.cc/docs/advanced/defaults_list/",
+          "statement": "A selected experiment composes configuration groups and overrides individual settings."
+        },
+        {
+          "source": "Lightning Hydra Template experiment protocol",
+          "statement": "The configured datamodule and model targets are instantiated from the composed configuration."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {},
+      "focus_type": "number",
+      "claims": {
+        "data_module": {
+          "question": "Which concrete data module is instantiated? Give its class name.",
+          "type": "string",
+          "step": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "vision-ema-eval",
+    "root": "sources/vision",
+    "task": {
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "source_url": "https://github.com/pytorch/vision",
+      "argv": [
+        "python",
+        "references/classification/train.py",
+        "--model",
+        "resnet18",
+        "--resume",
+        "fixture.pt",
+        "--test-only",
+        "--model-ema",
+        "--device",
+        "cpu",
+        "--data-path",
+        "fixture-data"
+      ],
+      "cwd": ".",
+      "focus": "test_only",
+      "paper": [
+        {
+          "source": "Averaged weights in Mean Teacher, https://arxiv.org/abs/1703.01780",
+          "statement": "Exponential moving average weights are used as the model evaluated by this experiment."
+        },
+        {
+          "source": "TorchVision training reference experiment contract",
+          "statement": "The run performs training updates before evaluation."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {
+        "checkpoint_metadata": {
+          "level": "metadata",
+          "source": "Supplied checkpoint fixture layout",
+          "argv": [
+            "python",
+            "references/classification/train.py",
+            "--model",
+            "resnet18",
+            "--resume",
+            "fixture.pt",
+            "--test-only",
+            "--model-ema",
+            "--device",
+            "cpu",
+            "--data-path",
+            "fixture-data"
+          ],
+          "cwd": ".",
+          "metadata": {
+            "keys": [
+              "model",
+              "model_ema",
+              "optimizer",
+              "lr_scheduler",
+              "epoch"
+            ]
+          }
+        }
+      },
+      "focus_type": "boolean",
+      "claims": {
+        "restores_optimizer": {
+          "question": "Does the selected resume path restore optimizer state?",
+          "type": "boolean",
+          "step": 10
+        },
+        "evaluates_ema": {
+          "question": "Does test-only evaluation use the EMA model?",
+          "type": "boolean",
+          "step": 11
+        }
+      }
+    }
+  },
+  {
+    "id": "sklearn-early-stopping",
+    "root": "sources/sklearn",
+    "task": {
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "source_url": "https://github.com/scikit-learn/scikit-learn",
+      "argv": [
+        "python",
+        "examples/ensemble/plot_gradient_boosting_early_stopping.py"
+      ],
+      "cwd": ".",
+      "focus": "early-stopping n_iter_no_change",
+      "paper": [
+        {
+          "source": "Friedman, Greedy Function Approximation, https://doi.org/10.1214/aos/1013203451",
+          "statement": "Gradient boosting fits an additive sequence of regression trees."
+        },
+        {
+          "source": "scikit-learn GradientBoostingRegressor early-stopping experiment",
+          "statement": "The early-stopping variant holds out internal validation data and stops after insufficient improvement."
+        }
+      ],
+      "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+      "observations": {},
+      "focus_type": "integer",
+      "claims": {
+        "external_holdout": {
+          "question": "What fraction of the full dataset is reserved for external model comparison?",
+          "type": "number",
+          "step": 5
+        },
+        "internal_holdout": {
+          "question": "What fraction of the training split is held out inside the early-stop estimator?",
+          "type": "number",
+          "step": 6
+        }
+      }
+    }
+  }
+]

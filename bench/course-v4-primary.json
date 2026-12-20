@@ -1,0 +1,655 @@
+{
+  "nano-override": {
+    "purpose": "Effective microbatch size",
+    "primary": {
+      "batch_size": {
+        "answers": [
+          "config"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "configurator.py",
+                45,
+                45,
+                "globals()[key] = attempt"
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                "train.py",
+                77,
+                77,
+                "configurator.py"
+              ]
+            ],
+            [
+              [
+                "train.py",
+                123,
+                123,
+                "(batch_size,)"
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "wlm-override": {
+    "purpose": "Effective model option and concrete construction",
+    "primary": {
+      "selected_option": {
+        "answers": [
+          "config"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "main.py",
+                16,
+                16,
+                "'--model'"
+              ],
+              [
+                "main.py",
+                104,
+                104,
+                "args.model == 'Transformer'"
+              ]
+            ]
+          ]
+        ]
+      },
+      "constructed_model": {
+        "answers": [
+          "model"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "main.py",
+                104,
+                104,
+                "args.model == 'Transformer'"
+              ]
+            ],
+            [
+              [
+                "main.py",
+                105,
+                105,
+                "model = TransformerModel("
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "pyg-override": {
+    "purpose": "Dataset selected by the CLI override",
+    "primary": {
+      "selected_dataset": {
+        "answers": [
+          "config"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "examples/gcn.py",
+                34,
+                34,
+                "Planetoid(path, args.dataset"
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "nano-resume": {
+    "purpose": "Resume before construction and effective checkpoint layer count",
+    "primary": {
+      "restore": {
+        "answers": [
+          "restores_checkpoint"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "train.py",
+                158,
+                158,
+                "init_from == 'resume'"
+              ]
+            ],
+            [
+              [
+                "train.py",
+                162,
+                162,
+                "torch.load("
+              ]
+            ]
+          ]
+        ]
+      },
+      "effective_layers": {
+        "answers": [
+          "config"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "train.py",
+                158,
+                158,
+                "init_from == 'resume'"
+              ]
+            ],
+            [
+              [
+                "train.py",
+                167,
+                167,
+                "checkpoint_model_args[k]"
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "wlm-adamw": {
+    "purpose": "AdamW parameter update route",
+    "primary": {
+      "update_route": {
+        "answers": [
+          "uses_adamw"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "main.py",
+                110,
+                110,
+                "if args.use_optimizer:"
+              ]
+            ],
+            [
+              [
+                "main.py",
+                111,
+                111,
+                "torch.optim.AdamW("
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                "main.py",
+                190,
+                190,
+                "if args.use_optimizer:"
+              ]
+            ],
+            [
+              [
+                "main.py",
+                191,
+                191,
+                "optimizer.step()"
+              ]
+            ],
+            [
+              [
+                "main.py",
+                111,
+                111,
+                "torch.optim.AdamW("
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "pyg-gdc": {
+    "purpose": "GDC preprocessing and convolution normalization",
+    "primary": {
+      "diffusion": {
+        "answers": [
+          "config"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "examples/gcn.py",
+                19,
+                19,
+                "action='store_true'"
+              ],
+              [
+                "examples/gcn.py",
+                37,
+                37,
+                "if args.use_gdc:"
+              ]
+            ]
+          ]
+        ]
+      },
+      "normalize": {
+        "answers": [
+          "layer_normalizes"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "examples/gcn.py",
+                53,
+                53,
+                "normalize=not args.use_gdc"
+              ],
+              [
+                "examples/gcn.py",
+                55,
+                55,
+                "normalize=not args.use_gdc"
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "nano-stale": {
+    "purpose": "Effective layer count despite the historical note",
+    "primary": {
+      "effective_layers": {
+        "answers": [
+          "config"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "configurator.py",
+                45,
+                45,
+                "globals()[key] = attempt"
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "wlm-stale": {
+    "purpose": "Actual GRU selection despite the historical note",
+    "primary": {
+      "selected_option": {
+        "answers": [
+          "config"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "main.py",
+                16,
+                16,
+                "'--model'"
+              ],
+              [
+                "main.py",
+                107,
+                107,
+                "model = RNNModel(args.model"
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "pyg-stale": {
+    "purpose": "Actual diffusion and normalization despite the historical note",
+    "primary": {
+      "diffusion": {
+        "answers": [
+          "config"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "examples/gcn.py",
+                19,
+                19,
+                "action='store_true'"
+              ],
+              [
+                "examples/gcn.py",
+                37,
+                37,
+                "if args.use_gdc:"
+              ]
+            ]
+          ]
+        ]
+      },
+      "normalize": {
+        "answers": [
+          "layer_normalizes"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "examples/gcn.py",
+                53,
+                53,
+                "normalize=not args.use_gdc"
+              ],
+              [
+                "examples/gcn.py",
+                55,
+                55,
+                "normalize=not args.use_gdc"
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "nano-causal": {
+    "purpose": "Masking of future positions on the GPT attention path",
+    "primary": {
+      "causal_mask": {
+        "answers": [
+          "method.1"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "model.py",
+                64,
+                64,
+                "is_causal=True"
+              ],
+              [
+                "model.py",
+                68,
+                68,
+                "masked_fill("
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "wlm-tied": {
+    "purpose": "Weight sharing on the selected recurrent route",
+    "primary": {
+      "tied_weights": {
+        "answers": [
+          "method.2"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "model.py",
+                31,
+                31,
+                "if tie_weights:"
+              ]
+            ],
+            [
+              [
+                "model.py",
+                34,
+                34,
+                "self.decoder.weight = self.encoder.weight"
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "pyg-norm": {
+    "purpose": "Whether the constructed GCN layers normalize internally",
+    "primary": {
+      "normalize": {
+        "answers": [
+          "layer_normalizes"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "examples/gcn.py",
+                53,
+                53,
+                "normalize=not args.use_gdc"
+              ],
+              [
+                "examples/gcn.py",
+                55,
+                55,
+                "normalize=not args.use_gdc"
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "hydra-composition": {
+    "purpose": "Composed optimizer setting and configured component construction",
+    "primary": {
+      "learning_rate": {
+        "answers": [
+          "config"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "configs/experiment/example.yaml",
+                26,
+                26,
+                "lr: 0.002"
+              ]
+            ]
+          ]
+        ]
+      },
+      "data_module": {
+        "answers": [
+          "data_module"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "configs/data/mnist.yaml",
+                1,
+                1,
+                "MNISTDataModule"
+              ]
+            ],
+            [
+              [
+                "src/train.py",
+                58,
+                58,
+                "hydra.utils.instantiate(cfg.data)"
+              ]
+            ]
+          ]
+        ]
+      },
+      "model": {
+        "answers": [
+          "model"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "configs/model/mnist.yaml",
+                1,
+                1,
+                "MNISTLitModule"
+              ]
+            ],
+            [
+              [
+                "src/train.py",
+                61,
+                61,
+                "hydra.utils.instantiate(cfg.model)"
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "vision-ema-eval": {
+    "purpose": "EMA evaluation path and optimizer restore behavior",
+    "primary": {
+      "ema": {
+        "answers": [
+          "evaluates_ema",
+          "method.1"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "references/classification/train.py",
+                353,
+                353,
+                "if args.test_only:"
+              ]
+            ],
+            [
+              [
+                "references/classification/train.py",
+                357,
+                357,
+                "if model_ema:"
+              ],
+              [
+                "references/classification/train.py",
+                349,
+                349,
+                "checkpoint[\"model_ema\"]"
+              ]
+            ],
+            [
+              [
+                "references/classification/train.py",
+                358,
+                358,
+                "evaluate(model_ema, criterion"
+              ]
+            ]
+          ]
+        ]
+      },
+      "optimizer_restore": {
+        "answers": [
+          "restores_optimizer"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "references/classification/train.py",
+                344,
+                344,
+                "if not args.test_only:"
+              ]
+            ],
+            [
+              [
+                "references/classification/train.py",
+                345,
+                345,
+                "optimizer.load_state_dict("
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "sklearn-early-stopping": {
+    "purpose": "External comparison holdout and internal early-stop holdout",
+    "primary": {
+      "external": {
+        "answers": [
+          "external_holdout"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+                54,
+                54,
+                "test_size=0.2"
+              ]
+            ]
+          ]
+        ]
+      },
+      "internal": {
+        "answers": [
+          "internal_holdout"
+        ],
+        "proofs": [
+          [
+            [
+              [
+                "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+                69,
+                69,
+                "validation_fraction=0.1"
+              ]
+            ],
+            [
+              [
+                "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+                70,
+                70,
+                "n_iter_no_change=10"
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  }
+}
