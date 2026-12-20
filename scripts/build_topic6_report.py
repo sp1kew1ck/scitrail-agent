@@ -167,6 +167,14 @@ def add_failures(doc, archive, paired):
             doc.add_paragraph("运行轨迹没有得到通过验收的入口，入口错误使整题判为失败。")
         else:
             doc.add_paragraph("主要行为通过了源码证据检查，但文档交付未达到任务通过条件。")
+        if trace.get("status") == "budget_exhausted":
+            requests = json.loads((archive / key / "requests.json").read_text(encoding="utf-8"))
+            reads = sum(action.get("tool") in {"read_file", "search"} for event in trace["events"]
+                        if event["type"] == "baseline_tools" for action in event["actions"])
+            explanation = f"本例在预算耗尽时结束，记录 {len(requests)} 次模型请求。"
+            if reads:
+                explanation += f"基线动作记录中有 {reads} 次阅读或检索动作，说明继续获取上下文占用了交付预算。"
+            doc.add_paragraph(explanation)
         if missing or unresolved:
             extra = "、".join(missing) if missing else "三份文字文档和图文件已记录"
             pending = f"。核验后保留的待核实位置包括{'、'.join(unresolved[:4])}" if unresolved else ""
@@ -278,6 +286,15 @@ def build(args):
                               f"两组总 Token 分别为 {tc:,} 和 {tb:,}，差为 {tc-tb:+,}。"
                               f"核验组记录 {c['pending_sections']} 个待核实段落。"
                               "这组比较同时反映补查收益、输出保守程度与新增调用的代价。")
+            case_rows = list(csv.DictReader((archive / "case-scores.csv").open(encoding="utf-8-sig")))
+            successes = {key: {row["case"] for row in case_rows if row["arm"] == key
+                               and row["case"] in data["paired_cases"] and row["delivery_pass"] == "1"}
+                         for key in GROUPS}
+            comparisons = [(GROUPS[key], len(successes[key] & successes["audited"]),
+                            len(successes[key] - successes["audited"]), len(successes["audited"] - successes[key]))
+                           for key in ("mini", "original")]
+            table(doc, ("与核验版配对比较", "两组均通过", "仅对照组通过", "仅核验版通过"), comparisons)
+            doc.add_paragraph("表 3　同例交付变化", style="Caption")
             add_delivery_example(doc, archive, data["paired_cases"])
             add_failures(doc, archive, data["paired_cases"])
         else:
