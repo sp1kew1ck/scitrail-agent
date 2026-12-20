@@ -131,8 +131,8 @@ class Facts:
 class AgentRun:
     def __init__(self, repository, task, dest, mode, model, flash, *, protocol_fingerprint=None,
                  invalidate=True, pinned=True):
-        if flash != CLOUD_MODEL:
-            raise ValueError(f"Cloud model must be {CLOUD_MODEL}.")
+        if flash not in (LOCAL, CLOUD_MODEL):
+            raise ValueError("Unknown model configuration.")
         self.repo, self.task, self.output, self.mode = repository, task, Path(dest), mode
         self.model, self.flash = model, flash
         self.output.mkdir(parents=True, exist_ok=True)
@@ -148,7 +148,7 @@ class AgentRun:
         }
         if self.path.exists():
             previous = json.loads(self.path.read_text(encoding="utf-8"))
-            if previous["identity"] != self.identity or previous["flash"] != CLOUD_MODEL:
+            if previous["identity"] != self.identity or previous["flash"] != flash:
                 raise ValueError("Output directory belongs to another snapshot, task, mode or configuration.")
             self.state = previous
         self.facts = Facts(self.state["facts"], self.state["events"], invalidate=invalidate)

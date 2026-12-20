@@ -18,7 +18,7 @@ from .course import active, load
 from .course_v3 import score_case
 from .grading import review_case
 from .local import BUDGET, LocalModel, StopRun, endpoint, preflight
-from .model import CLOUD_MODEL, LOCAL
+from .model import LOCAL
 from .repository import Repository, digest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,7 +40,7 @@ def suite():
 
 
 def file_digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def freeze(cases):
@@ -85,7 +85,7 @@ def run_case(case, arm, output, receipt, url, resume=False):
         state = run_baseline(repo, task, output, client, identity)
     else:
         controller = AuditedRun if arm == "audited" else AgentRun
-        run = controller(repo, task, output, "small", client, CLOUD_MODEL, protocol_fingerprint=identity)
+        run = controller(repo, task, output, "small", client, LOCAL, protocol_fingerprint=identity)
         try:
             state = run.run()
         except StopRun as stop:

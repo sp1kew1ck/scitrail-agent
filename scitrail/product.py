@@ -7,7 +7,7 @@ from pathlib import Path
 from .agent import AgentRun
 from .audit import AuditedRun
 from .local import LocalModel, StopRun, endpoint, preflight
-from .model import CLOUD_MODEL
+from .model import LOCAL
 from .repository import Repository, digest
 
 
@@ -54,7 +54,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     client = LocalModel(url, args.out / "requests.json")
     controller = AuditedRun if args.audit == "on" else AgentRun
-    run = controller(repo, task, args.out, "small", client, CLOUD_MODEL,
+    run = controller(repo, task, args.out, "small", client, LOCAL,
                      protocol_fingerprint=digest(["topic6", args.audit]))
     try:
         result = run.run()
