@@ -145,7 +145,21 @@ def add_failures(doc, archive, paired):
         other = next((row for row in options if row["arm"] == "mini" and row["case"] != best_audited["case"]), None)
         chosen = [best_audited] + ([other] if other else [])
         options = chosen + [row for row in options if row not in chosen]
-    used_cases = set()
+    mixed_result = details.get("audited/nano-resume", {})
+    if "nano-resume" in paired and mixed_result.get("primary", {}).get("effective_layers", {}).get("status") == "conflicting_or_wrong_value":
+        repair_trace = json.loads((archive / "audited/nano-resume/trace.json").read_text(encoding="utf-8"))
+        repair = repair_trace.get("document_audit", {}).get("runbook", {}).get("rechecked", {}).get("configuration", {})
+        if repair.get("status") == "supported":
+            doc.add_heading("nano-resume（证据核验版）", level=2)
+            doc.add_paragraph("初稿写明命令行把全局变量 n_layer 设为 2，却未解释检查点恢复会怎样影响实际构造。"
+                              "对照 configurator.py 第 40 至 47 行、train.py 第 158 至 170 行和任务附带的检查点元数据，"
+                              "可以确认恢复分支把用于构造 GPT 的层数覆盖为 4。运行指南在补查后补上了覆盖关系，"
+                              "但结构化事实仍保留 2，因而有效层数与整题交付都未通过。"
+                              "这个例子表明，修正说明文字和改正供其他产物复用的事实是两个验收条件。")
+            doc.add_paragraph("复盘路径为 runs/topic6/audited/nano-resume/trace.json，核对"
+                              " document_audit.runbook、当前 config 及评测结果中的 effective_layers。", style="Caption")
+            options = [row for row in options if row["arm"] == "mini" and row["case"] != "nano-resume"] + options
+    used_cases = {"nano-resume"} if 'repair' in locals() and repair.get("status") == "supported" else set()
     for row in options:
         case, group = row["case"], row["arm"]
         if case in used_cases:
