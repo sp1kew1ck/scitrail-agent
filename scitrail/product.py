@@ -6,8 +6,7 @@ from pathlib import Path
 
 from .agent import AgentRun
 from .audit import AuditedRun
-from .local import LocalModel, StopRun, endpoint, preflight
-from .model import LOCAL
+from .local import LocalModel, StopRun, endpoint, model_id, preflight
 from .repository import Repository, digest
 
 
@@ -28,6 +27,7 @@ def main():
     experiment.add_argument("--case", action="append")
     experiment.add_argument("--arm", action="append", choices=("mini", "original", "audited"))
     experiment.add_argument("--resume", action="store_true")
+    experiment.add_argument("--workers", type=int, choices=(1, 2), default=2)
     args = parser.parse_args()
     if args.action == "experiment":
         from .experiment import experiment_main
@@ -50,11 +50,12 @@ def main():
     argv = args.argv[1:] if args.argv[:1] == ["--"] else args.argv
     task.update(revision=repo.revision, argv=argv or task.get("argv", []), cwd=args.cwd or task.get("cwd", "."))
     url = endpoint()
-    preflight(url)
+    model = model_id()
+    preflight(url, model)
     args.out.mkdir(parents=True, exist_ok=True)
-    client = LocalModel(url, args.out / "requests.json")
+    client = LocalModel(url, args.out / "requests.json", model=model)
     controller = AuditedRun if args.audit == "on" else AgentRun
-    run = controller(repo, task, args.out, "small", client, LOCAL,
+    run = controller(repo, task, args.out, "small", client, model,
                      protocol_fingerprint=digest(["topic6", args.audit]))
     try:
         result = run.run()

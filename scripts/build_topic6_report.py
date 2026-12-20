@@ -33,7 +33,7 @@ BODY = {
     ],
     "实验设置与评分": [
         "实验复用六个代码族的十五项固定任务，包含 nanoGPT、PyTorch 语言模型、PyG、Lightning Hydra Template、TorchVision 和 scikit-learn，共预标二十三项主要行为。任务覆盖命令行覆盖、条件归一化、旧说明与实际分支冲突、配置组合、参数恢复和早停验证划分等情形。原项目曾使用其中部分任务调试，因此本实验反映这组固定任务上的配对表现。",
-        "每例比较三个系统。外部组为适配后的 mini-SWE-agent，原全小组保留 Scitrail 的原调查和文档生成过程，核验组在后者基础上增加文档审核与修复。外部组与核验组的差异包含架构和工作流区别，原全小组与核验组的对比用于诊断新增环节。所有调用使用同一个 Qwen3.8-27B 开源权重部署，固定温度、种子、单次输出上限、请求数和时间窗口，逐例轮换组别顺序并串行采集。每次有效响应的令牌量来自服务端，失败请求仍计入请求次数。",
+        "每例比较三个系统。外部组为适配后的 mini-SWE-agent，原全小组保留 Scitrail 的原调查和文档生成过程，核验组在后者基础上增加文档审核与修复。外部组与核验组的差异包含架构和工作流区别，原全小组与核验组的对比用于诊断新增环节。同一批次的调用共用一个开源权重部署，固定温度、种子、单次输出上限、请求数和时间窗口，任务按用例轮换组别顺序。每次有效响应的令牌量来自服务端，失败请求仍计入请求次数。",
         "评分从落盘证据、事实、源码和文档复算。主要行为需要给出正确类型的值和一条充分的源码证据路径。证据路径可以包含多个必要位置，也接受预先列出的等价路径。原交付口径要求主要行为和入口通过，并成功交付三个文字文档。严格交付另外检查模块图关系和文档规定的引用覆盖。表中分别报告各类产物、支持率、严格交付和开销，核验器给自身产物的判断只作为运行反馈。"
     ],
     "局限与复现": [
@@ -146,21 +146,6 @@ def add_failures(doc, archive, paired):
         chosen = [best_audited] + ([other] if other else [])
         options = chosen + [row for row in options if row not in chosen]
     used_cases = set()
-    mixed_result = details.get("audited/nano-resume", {})
-    if "nano-resume" in paired and mixed_result.get("primary", {}).get("effective_layers", {}).get("status") == "conflicting_or_wrong_value":
-        repair_trace = json.loads((archive / "audited/nano-resume/trace.json").read_text(encoding="utf-8"))
-        repair = repair_trace.get("document_audit", {}).get("runbook", {}).get("rechecked", {}).get("configuration", {})
-        if repair.get("status") == "supported":
-            doc.add_heading("nano-resume（证据核验版）", level=2)
-            doc.add_paragraph("初稿写明命令行把全局变量 n_layer 设为 2，却未解释检查点恢复会怎样影响实际构造。"
-                              "对照 configurator.py 第 40 至 47 行、train.py 第 158 至 170 行和任务附带的检查点元数据，"
-                              "可以确认恢复分支把用于构造 GPT 的层数覆盖为 4。运行指南在补查后补上了覆盖关系，"
-                              "但结构化事实仍保留 2，因而有效层数与整题交付都未通过。"
-                              "这个例子表明，修正说明文字和改正供其他产物复用的事实是两个验收条件。")
-            doc.add_paragraph("复盘路径为 runs/topic6/audited/nano-resume/trace.json，核对"
-                              " document_audit.runbook、当前 config 及评测结果中的 effective_layers。", style="Caption")
-            used_cases.add("nano-resume")
-            options = [row for row in options if row["arm"] == "mini" and row["case"] != "nano-resume"] + options
     for row in options:
         case, group = row["case"], row["arm"]
         if case in used_cases:
@@ -281,6 +266,16 @@ def build(args):
             doc.add_heading(heading, 1)
             for paragraph in paragraphs:
                 doc.add_paragraph(paragraph)
+            if heading == "实验设置与评分" and (archive / "experiment.json").is_file():
+                receipt = json.loads((archive / "experiment.json").read_text(encoding="utf-8"))
+                budget = receipt["budget"]
+                deployment = receipt.get("deployment") or {}
+                doc.add_paragraph(f"本批次模型标识为 {receipt['model']}，"
+                                  f"量化格式为 {deployment.get('ftype', '未记录')}，"
+                                  f"上下文窗口为 {budget.get('context', '未记录')}，"
+                                  f"单次输出最多 {budget['max_output']} Token。"
+                                  f"同时运行最多 {receipt.get('workers', 1)} 个任务，"
+                                  "耗时包含对应推理服务上的等待。")
             if heading == "系统结构与个人改进":
                 figure = folder / "flow.png"
                 draw_flow(figure)
@@ -340,7 +335,7 @@ def build(args):
             "mini-SWE-agent 3.1.0。https://github.com/SWE-agent/mini-swe-agent/tree/v3.1.0",
             "OpenHands 项目。https://github.com/OpenHands/OpenHands",
             "Aider 项目。https://github.com/Aider-AI/aider",
-            "Qwen3.8-27B 模型卡与 Apache 2.0 许可证。https://huggingface.co/Qwen/Qwen3.8-27B",
+            "Qwen3.5-9B 模型卡与 Apache 2.0 许可证。https://huggingface.co/Qwen/Qwen3.5-9B",
             "任务级上游源码提交、方法论文链接与观察说明见 bench/course-v3.json。",
         ]:
             doc.add_paragraph(item)

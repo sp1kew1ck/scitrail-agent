@@ -4,6 +4,7 @@ import hashlib
 import json
 import shutil
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from functools import cache
 from pathlib import Path
 from statistics import mean
@@ -17,8 +18,7 @@ from .baseline import run_baseline
 from .course import active, load
 from .course_v3 import score_case
 from .grading import review_case
-from .local import BUDGET, LocalModel, StopRun, endpoint, preflight
-from .model import LOCAL
+from .local import BUDGET, LocalModel, StopRun, endpoint, model_id, preflight
 from .repository import Repository, digest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,10 +43,11 @@ def file_digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def freeze(cases):
+def freeze(cases, *, model=None, deployment=None, workers=None):
     runtime = {path.name: digest(path.read_text(encoding="utf-8-sig"))
                for path in sorted((ROOT / "scitrail").glob("*.py"))}
-    return {"protocol": PROTOCOL, "model": LOCAL, "budget": BUDGET, "baseline_version": "3.1.0",
+    return {"protocol": PROTOCOL, "model": model, "deployment": deployment, "workers": workers,
+            "budget": BUDGET, "baseline_version": "3.1.0",
             "input": digest(cases), "gold": digest(load(RUBRIC)), "rules": digest(load(RULES)),
             "requirements": digest((ROOT / "uv.lock").read_text(encoding="utf-8")),
             "runtime": digest(runtime), "snapshots": {
@@ -63,7 +64,7 @@ def run_case(case, arm, output, receipt, url, resume=False):
     if binding.exists() and load(binding) != identity:
         raise ValueError(f"Different experiment identity at {arm}/{case['id']}.")
     if receipt_path.exists():
-        verify_case(output, identity, task)
+        verify_case(output, identity, task, receipt)
         return load(receipt_path)["status"]
     if binding.exists() and not resume:
         raise ValueError(f"Interrupted run at {arm}/{case['id']}. Use --resume.")
@@ -80,12 +81,12 @@ def run_case(case, arm, output, receipt, url, resume=False):
             source = output / filename
             if source.exists():
                 shutil.move(source, archive / f"{len(load(requests))}-{filename}")
-    client = LocalModel(url, requests, previous_seconds=previous_seconds)
+    client = LocalModel(url, requests, receipt["budget"], previous_seconds, model=receipt["model"])
     if arm == "mini":
         state = run_baseline(repo, task, output, client, identity)
     else:
         controller = AuditedRun if arm == "audited" else AgentRun
-        run = controller(repo, task, output, "small", client, LOCAL, protocol_fingerprint=identity)
+        run = controller(repo, task, output, "small", client, receipt["model"], protocol_fingerprint=identity)
         try:
             state = run.run()
         except StopRun as stop:
@@ -100,7 +101,7 @@ def run_case(case, arm, output, receipt, url, resume=False):
     return state["status"]
 
 
-def verify_case(directory, identity, task):
+def verify_case(directory, identity, task, receipt):
     result = load(directory / "result.json")
     trace = load(directory / "trace.json")
     facts = load(directory / "facts.json")
@@ -116,9 +117,9 @@ def verify_case(directory, identity, task):
             raise ValueError(f"File inventory mismatch: {name}")
         if name in manifest and file_digest(directory / name) != manifest[name]:
             raise ValueError(f"Artifact digest mismatch: {name}")
-    if (len(requests) > BUDGET["requests"] or any(
+    if (len(requests) > receipt["budget"]["requests"] or any(
             record["number"] != index or record["status"] == "pending"
-            or (record["status"] == "ok" and record["served_model"] != LOCAL)
+            or (record["status"] == "ok" and record["served_model"] != receipt["model"])
             for index, record in enumerate(requests, 1))):
         raise ValueError(f"Model ledger mismatch: {directory.name}")
     with TemporaryDirectory() as temp:
@@ -175,7 +176,7 @@ def collect(output, cases, receipt):
             if not (directory / "result.json").exists():
                 continue
             identity = digest([receipt, case["id"], arm])
-            result, trace, requests = verify_case(directory, identity, case["task"])
+            result, trace, requests = verify_case(directory, identity, case["task"], receipt)
             row, detail = score_row(case, arm, directory, result, trace, requests, gold[case["id"]], rules[case["id"]])
             rows.append(row)
             grades[f"{arm}/{case['id']}"] = detail
@@ -257,8 +258,11 @@ def experiment_main(args):
     freeze_path = output / "experiment.json"
     if args.operation == "run":
         url = endpoint()
-        preflight(url)
-        receipt = freeze(cases)
+        model = model_id()
+        deployment = preflight(url, model)
+        if deployment.get("n_ctx", BUDGET["context"]) < BUDGET["context"]:
+            raise SystemExit(f"The model must provide at least {BUDGET['context']} context tokens.")
+        receipt = freeze(cases, model=model, deployment=deployment, workers=args.workers)
         output.mkdir(parents=True, exist_ok=True)
         if freeze_path.exists():
             if load(freeze_path) != receipt:
@@ -268,14 +272,25 @@ def experiment_main(args):
         else:
             atomic(freeze_path, receipt)
         selected = set(args.arm or ARMS)
-        for index, case in enumerate(cases):
-            if args.case and case["id"] not in args.case:
-                continue
-            for arm in ARMS[index % len(ARMS):] + ARMS[:index % len(ARMS)]:
-                if arm in selected:
-                    print(f"START {arm}/{case['id']}", flush=True)
-                    status = run_case(case, arm, output / arm / case["id"], receipt, url, args.resume)
-                    print(f"END   {arm}/{case['id']} {status}", flush=True)
+        jobs = [(case, arm) for index, case in enumerate(cases)
+                if not args.case or case["id"] in args.case
+                for arm in ARMS[index % len(ARMS):] + ARMS[:index % len(ARMS)]
+                if arm in selected]
+
+        def execute(job):
+            case, arm = job
+            directory = output / arm / case["id"]
+            print(f"START {arm}/{case['id']}", flush=True)
+            status = run_case(case, arm, directory, receipt, url, args.resume)
+            print(f"END   {arm}/{case['id']} {status}", flush=True)
+            return status
+
+        # Exercise the same transport and metric on the first scheduled jobs.
+        # Each job writes only to its own directory and request ledger.
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            statuses = list(pool.map(execute, jobs))
+        if any(status in {"model_mismatch", "missing_usage", "transport_error"} for status in statuses):
+            raise SystemExit("One or more runs ended with a model service error. See their request ledgers.")
         return
 
     receipt = load(freeze_path)
