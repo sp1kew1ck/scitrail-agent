@@ -138,6 +138,11 @@ def add_failures(doc, archive, paired):
     priority = {"audited": 0, "mini": 1, "original": 2}
     options = sorted((row for row in rows if row["case"] in paired and row["delivery_pass"] == "0"),
                      key=lambda row: (priority[row["arm"]], -int(row["incorrect"]), -int(row["insufficient"])))
+    best_audited = next((row for row in options if row["arm"] == "audited"), None)
+    if best_audited:
+        other = next((row for row in options if row["arm"] == "mini" and row["case"] != best_audited["case"]), None)
+        chosen = [best_audited] + ([other] if other else [])
+        options = chosen + [row for row in options if row not in chosen]
     used_cases = set()
     for row in options:
         case, group = row["case"], row["arm"]
@@ -295,6 +300,19 @@ def build(args):
                            for key in ("mini", "original")]
             table(doc, ("与核验版配对比较", "两组均通过", "仅对照组通过", "仅核验版通过"), comparisons)
             doc.add_paragraph("表 3　同例交付变化", style="Caption")
+            audited_traces = [json.loads((archive / "audited" / case / "trace.json").read_text(encoding="utf-8"))
+                              for case in data["paired_cases"]]
+            repairs = [item for trace in audited_traces for item in trace.get("document_audit", {}).values()]
+            supported_repairs = sum(outcome.get("status") == "supported"
+                                    for item in repairs for outcome in item["rechecked"].values())
+            rejected_edges = sum(len(trace.get("document_audit", {}).get("architecture", {}).get("unresolved", []))
+                                 for trace in audited_traces)
+            audit_calls = sum(call["role"] in {"document_audit", "document_repair"}
+                              for trace in audited_traces for call in trace["calls"])
+            doc.add_paragraph(f"运行日志中可见 {audit_calls} 次专门的文档核验或修复调用，"
+                              f"{supported_repairs} 个局部修改获得核验器复核支持，"
+                              f"{rejected_edges} 条图边因证据未决被撤下。"
+                              "这些是核验过程计数，分别反映修改、保留或撤回行为，不能代替固定源码评分。")
             add_delivery_example(doc, archive, data["paired_cases"])
             add_failures(doc, archive, data["paired_cases"])
         else:
