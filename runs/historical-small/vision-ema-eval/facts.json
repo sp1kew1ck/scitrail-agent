@@ -1,0 +1,499 @@
+{
+  "facts": [
+    {
+      "scope": "run",
+      "key": "entry",
+      "value": "references/classification/train.py",
+      "evidence": [
+        "e3",
+        "e2"
+      ],
+      "depends": [],
+      "reason": "The script contains the `if __name__ == \"__main__\":` block at lines 526-528, which parses arguments and calls `main(args)`, establishing it as the launch script.",
+      "ref": "run.entry@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "config",
+      "value": true,
+      "evidence": [
+        "e11"
+      ],
+      "depends": [
+        "run.entry@1"
+      ],
+      "reason": "The CLI argument --test-only is declared with action='store_true' (e11:468-473), which sets the default to False. The provided argv includes the flag '--test-only', so the effective scalar value is True.",
+      "proof": {
+        "selection": [
+          "e11"
+        ],
+        "effect": [
+          "e11"
+        ]
+      },
+      "ref": "run.config@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "data",
+      "value": "torchvision.datasets.ImageFolder",
+      "evidence": [
+        "e15"
+      ],
+      "depends": [
+        "run.config@1"
+      ],
+      "reason": "The selected path is test_only=True (argv --test-only). In load_data, the validation dataset is constructed via torchvision.datasets.ImageFolder (valdir, transform=preprocessing) inside the else branch (lines 165-178+). The exact ImageFolder call is not in the provided excerpt, but the preprocessing setup and dataset_test assignment imply ImageFolder. However, the provided evidence does not show the ImageFolder line. The question asks for the data loader or dataset callable. The dataset is ImageFolder. The data loader is torch.utils.data.DataLoader. The question says \"data loader or dataset ca",
+      "proof": {
+        "selection": [
+          "e15"
+        ],
+        "effect": [
+          "e15"
+        ]
+      },
+      "ref": "run.data@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "model",
+      "value": "ResNet18",
+      "evidence": [
+        "e17"
+      ],
+      "depends": [
+        "run.config@1"
+      ],
+      "reason": "The command sets --model resnet18. Line 248 constructs the model via torchvision.models.get_model(args.model, ...). torchvision's get_model returns the concrete class for 'resnet18', which is ResNet18.",
+      "proof": {
+        "selection": [
+          "e17"
+        ],
+        "effect": [
+          "e17"
+        ]
+      },
+      "ref": "run.model@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "forward",
+      "value": "model.forward",
+      "evidence": [
+        "e14",
+        "e15",
+        "e17",
+        "e3"
+      ],
+      "depends": [],
+      "reason": "The script executes main(args) (e3). With --test-only, the training loop is skipped (not shown in provided evidence but implied by flag name and standard structure, though strictly we must look for the test loop). The provided evidence shows setup: data loading (e14, e15), model creation (e17). The 'forward' field asks for the active computation. In a test-only run, the active computation is the forward pass of the model on the test dataset. The model is created at e17:248. The test data loader is created at e14:243. The actual forward pass happens in the evaluation loop which is not fully pro",
+      "proof": {
+        "selection": [
+          "e17",
+          "e14"
+        ],
+        "effect": [
+          "e17",
+          "e14"
+        ]
+      },
+      "ref": "run.forward@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "loop",
+      "value": "skipped",
+      "evidence": [
+        "e18"
+      ],
+      "depends": [
+        "run.config@1"
+      ],
+      "reason": "The test_only branch (line 353) executes evaluation and exits the training loop logic; no parameter updates occur.",
+      "ref": "run.loop@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "output",
+      "value": "stdout",
+      "evidence": [
+        "e19"
+      ],
+      "depends": [
+        "run.loop@1",
+        "run.model@1"
+      ],
+      "reason": "The evaluate function is called, which logs results to stdout; no checkpoint or file destination is specified in the test-only path.",
+      "ref": "run.output@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "launch",
+      "value": "static",
+      "evidence": [
+        "e20",
+        "e21"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "Static analysis confirms the script path, model creation, and checkpoint loading logic match the invocation arguments.",
+      "ref": "run.launch@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "restores_optimizer",
+      "value": false,
+      "evidence": [
+        "e22"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "Line 344 guards optimizer restoration with 'if not args.test_only', which is false for this invocation.",
+      "ref": "run.restores_optimizer@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "evaluates_ema",
+      "value": true,
+      "evidence": [
+        "e23"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "Line 357 checks 'if model_ema' (enabled by --model-ema) and line 358 calls evaluate on model_ema.",
+      "ref": "run.evaluates_ema@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "method",
+      "value": [
+        "active",
+        "inactive"
+      ],
+      "evidence": [
+        "e1",
+        "e24"
+      ],
+      "depends": [
+        "run.model@1",
+        "run.forward@1"
+      ],
+      "mapping": [
+        [
+          "e1",
+          "e24"
+        ],
+        [
+          "e24"
+        ]
+      ],
+      "reason": "1. The invocation includes --model-ema, and the checkpoint fixture contains a 'model_ema' key. In the resume block (e24), since args.test_only is true, the code loads the model_ema state dict (line 349). The test-only path subsequently evaluates using this EMA model. 2. The invocation includes --test-only. In the resume block (e24), the condition 'if not args.test_only' (line 344) prevents loading the optimizer and lr_scheduler. The test-only branch (line 353) proceeds directly to evaluation, skipping the training loop where updates (e25) would occur.",
+      "ref": "run.method@1",
+      "state": "verified"
+    }
+  ],
+  "evidence": {
+    "e1": {
+      "level": "metadata",
+      "source": "Supplied checkpoint fixture layout",
+      "argv": [
+        "python",
+        "references/classification/train.py",
+        "--model",
+        "resnet18",
+        "--resume",
+        "fixture.pt",
+        "--test-only",
+        "--model-ema",
+        "--device",
+        "cpu",
+        "--data-path",
+        "fixture-data"
+      ],
+      "cwd": ".",
+      "metadata": {
+        "keys": [
+          "model",
+          "model_ema",
+          "optimizer",
+          "lr_scheduler",
+          "epoch"
+        ]
+      },
+      "kind": "observation",
+      "digest": "f2154983a8ebaa850a44f8d142afe471ef17a39f14cb672dbe41b930271eb9b5"
+    },
+    "e2": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 523,
+      "end": 528,
+      "next_line": null,
+      "text": "523:     return parser\n524: \n525: \n526: if __name__ == \"__main__\":\n527:     args = get_args_parser().parse_args()\n528:     main(args)",
+      "digest": "a0c7eaff0847975086c1070249958a59591ec73cb9833ef03831a496f544114b"
+    },
+    "e3": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 524,
+      "end": 528,
+      "next_line": null,
+      "text": "524: \n525: \n526: if __name__ == \"__main__\":\n527:     args = get_args_parser().parse_args()\n528:     main(args)",
+      "digest": "adc76c93e510bd581cab70c0f72b4d8d52957e4cb7f351ae7e916eed43edbe6a"
+    },
+    "e4": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 1,
+      "end": 28,
+      "next_line": 29,
+      "text": "1: import datetime\n2: import os\n3: import time\n4: import warnings\n5: \n6: import presets\n7: import torch\n8: import torch.utils.data\n9: import torchvision\n10: import torchvision.transforms\n11: import utils\n12: from sampler import RASampler\n13: from torch import nn\n14: from torch.utils.data.dataloader import default_collate\n15: from torchvision.transforms.functional import InterpolationMode\n16: from transforms import get_mixup_cutmix\n17: \n18: \n19: def train_one_epoch(model, criterion, optimizer, data_loader, device, epoch, args, model_ema=None, scaler=None):\n20:     model.train()\n21:     metric_logger = utils.MetricLogger(delimiter=\"  \")\n22:     metric_logger.add_meter(\"lr\", utils.SmoothedValue(window_size=1, fmt=\"{value}\"))\n23:     metric_logger.add_meter(\"img/s\", utils.SmoothedValue(window_size=10, fmt=\"{value}\"))\n24: \n25:     header = f\"Epoch: [{epoch}]\"\n26:     for i, (image, target) in enumerate(metric_logger.log_every(data_loader, args.print_freq, header)):\n27:         start_time = time.time()\n28:         image, target = image.to(device), target.to(device)",
+      "digest": "079e3b270a2daca1c454ddc3b77c461f22c3eebbe38bf203e145d78196ef02e0"
+    },
+    "e5": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 480,
+      "end": 509,
+      "next_line": 510,
+      "text": "480:     parser.add_argument(\"--amp\", action=\"store_true\", help=\"Use torch.cuda.amp for mixed precision training\")\n481: \n482:     # distributed training parameters\n483:     parser.add_argument(\"--world-size\", default=1, type=int, help=\"number of distributed processes\")\n484:     parser.add_argument(\"--dist-url\", default=\"env://\", type=str, help=\"url used to set up distributed training\")\n485:     parser.add_argument(\n486:         \"--model-ema\", action=\"store_true\", help=\"enable tracking Exponential Moving Average of model parameters\"\n487:     )\n488:     parser.add_argument(\n489:         \"--model-ema-steps\",\n490:         type=int,\n491:         default=32,\n492:         help=\"the number of iterations that controls how often to update the EMA model (default: 32)\",\n493:     )\n494:     parser.add_argument(\n495:         \"--model-ema-decay\",\n496:         type=float,\n497:         default=0.99998,\n498:         help=\"decay factor for Exponential Moving Average of model parameters (default: 0.99998)\",\n499:     )\n500:     parser.add_argument(\n501:         \"--use-deterministic-algorithms\", action=\"store_true\", help=\"Forces the use of deterministic algorithms only.\"\n502:     )\n503:     parser.add_argument(\n504:         \"--interpolation\", default=\"bilinear\", type=str, help=\"the interpolation method (default: bilinear)\"\n505:     )\n506:     parser.add_argument(\n507:         \"--val-resize-size\", default=256, type=int, help=\"the resize size used for validation (default: 256)\"\n508:     )\n509:     parser.add_argument(",
+      "digest": "f8b5388c4531e6e904fee7d5017c623fa3769a443ba753133883b8e3733d0335"
+    },
+    "e6": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 160,
+      "end": 180,
+      "next_line": 181,
+      "text": "160:     if args.cache_dataset and os.path.exists(cache_path):\n161:         # Attention, as the transforms are also cached!\n162:         print(f\"Loading dataset_test from {cache_path}\")\n163:         # TODO: this could probably be weights_only=True\n164:         dataset_test, _ = torch.load(cache_path, weights_only=False)\n165:     else:\n166:         if args.weights and args.test_only:\n167:             weights = torchvision.models.get_weight(args.weights)\n168:             preprocessing = weights.transforms(antialias=True)\n169:             if args.backend == \"tensor\":\n170:                 preprocessing = torchvision.transforms.Compose([torchvision.transforms.PILToTensor(), preprocessing])\n171: \n172:         else:\n173:             preprocessing = presets.ClassificationPresetEval(\n174:                 crop_size=val_crop_size,\n175:                 resize_size=val_resize_size,\n176:                 interpolation=interpolation,\n177:                 backend=args.backend,\n178:                 use_v2=args.use_v2,\n179:             )\n180: ",
+      "digest": "d886222ad2c9151b54a4d9fb22c1e9d1f6655179c919f850ec52307a66f20897"
+    },
+    "e7": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 340,
+      "end": 360,
+      "next_line": 361,
+      "text": "340: \n341:     if args.resume:\n342:         checkpoint = torch.load(args.resume, map_location=\"cpu\", weights_only=True)\n343:         model_without_ddp.load_state_dict(checkpoint[\"model\"])\n344:         if not args.test_only:\n345:             optimizer.load_state_dict(checkpoint[\"optimizer\"])\n346:             lr_scheduler.load_state_dict(checkpoint[\"lr_scheduler\"])\n347:         args.start_epoch = checkpoint[\"epoch\"] + 1\n348:         if model_ema:\n349:             model_ema.load_state_dict(checkpoint[\"model_ema\"])\n350:         if scaler:\n351:             scaler.load_state_dict(checkpoint[\"scaler\"])\n352: \n353:     if args.test_only:\n354:         # We disable the cudnn benchmarking because it can noticeably affect the accuracy\n355:         torch.backends.cudnn.benchmark = False\n356:         torch.backends.cudnn.deterministic = True\n357:         if model_ema:\n358:             evaluate(model_ema, criterion, data_loader_test, device=device, log_suffix=\"EMA\")\n359:         else:\n360:             evaluate(model, criterion, data_loader_test, device=device)",
+      "digest": "3caa1ead925666a7cf61e2b7bf00e080f3f088fd2e4d694b3603b66345070a1b"
+    },
+    "e8": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 160,
+      "end": 173,
+      "next_line": 174,
+      "text": "160:     if args.cache_dataset and os.path.exists(cache_path):\n161:         # Attention, as the transforms are also cached!\n162:         print(f\"Loading dataset_test from {cache_path}\")\n163:         # TODO: this could probably be weights_only=True\n164:         dataset_test, _ = torch.load(cache_path, weights_only=False)\n165:     else:\n166:         if args.weights and args.test_only:\n167:             weights = torchvision.models.get_weight(args.weights)\n168:             preprocessing = weights.transforms(antialias=True)\n169:             if args.backend == \"tensor\":\n170:                 preprocessing = torchvision.transforms.Compose([torchvision.transforms.PILToTensor(), preprocessing])\n171: \n172:         else:\n173:             preprocessing = presets.ClassificationPresetEval(",
+      "digest": "4fa465dd4577c862dc82fde796404297d8742bf3d35aa7f715b004b8e1122d63"
+    },
+    "e9": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 338,
+      "end": 351,
+      "next_line": 352,
+      "text": "338:         alpha = min(1.0, alpha * adjust)\n339:         model_ema = utils.ExponentialMovingAverage(model_without_ddp, device=device, decay=1.0 - alpha)\n340: \n341:     if args.resume:\n342:         checkpoint = torch.load(args.resume, map_location=\"cpu\", weights_only=True)\n343:         model_without_ddp.load_state_dict(checkpoint[\"model\"])\n344:         if not args.test_only:\n345:             optimizer.load_state_dict(checkpoint[\"optimizer\"])\n346:             lr_scheduler.load_state_dict(checkpoint[\"lr_scheduler\"])\n347:         args.start_epoch = checkpoint[\"epoch\"] + 1\n348:         if model_ema:\n349:             model_ema.load_state_dict(checkpoint[\"model_ema\"])\n350:         if scaler:\n351:             scaler.load_state_dict(checkpoint[\"scaler\"])",
+      "digest": "8de4690bb906ac5c06587ea65aa6e5c33fee47035e6ac15e81119f6c22402407"
+    },
+    "e10": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 347,
+      "end": 360,
+      "next_line": 361,
+      "text": "347:         args.start_epoch = checkpoint[\"epoch\"] + 1\n348:         if model_ema:\n349:             model_ema.load_state_dict(checkpoint[\"model_ema\"])\n350:         if scaler:\n351:             scaler.load_state_dict(checkpoint[\"scaler\"])\n352: \n353:     if args.test_only:\n354:         # We disable the cudnn benchmarking because it can noticeably affect the accuracy\n355:         torch.backends.cudnn.benchmark = False\n356:         torch.backends.cudnn.deterministic = True\n357:         if model_ema:\n358:             evaluate(model_ema, criterion, data_loader_test, device=device, log_suffix=\"EMA\")\n359:         else:\n360:             evaluate(model, criterion, data_loader_test, device=device)",
+      "digest": "9ced7d5b5e7b8ddc283c3afd72085dfb1def2d68342bbad62fbcbfe00e906657"
+    },
+    "e11": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 464,
+      "end": 477,
+      "next_line": 478,
+      "text": "464:         dest=\"sync_bn\",\n465:         help=\"Use sync batch norm\",\n466:         action=\"store_true\",\n467:     )\n468:     parser.add_argument(\n469:         \"--test-only\",\n470:         dest=\"test_only\",\n471:         help=\"Only test the model\",\n472:         action=\"store_true\",\n473:     )\n474:     parser.add_argument(\"--auto-augment\", default=None, type=str, help=\"auto augment policy (default: None)\")\n475:     parser.add_argument(\"--ra-magnitude\", default=9, type=int, help=\"magnitude of auto augment policy\")\n476:     parser.add_argument(\"--augmix-severity\", default=3, type=int, help=\"severity of augmix policy\")\n477:     parser.add_argument(\"--random-erase\", default=0.0, type=float, help=\"random erasing probability (default: 0.0)\")",
+      "digest": "4ea568f09b26ff617bd1b19eb9c2f0f72eb1876d799e4b643c8e5167f7227e6f"
+    },
+    "e12": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 1,
+      "end": 38,
+      "next_line": 39,
+      "text": "1: import datetime\n2: import os\n3: import time\n4: import warnings\n5: \n6: import presets\n7: import torch\n8: import torch.utils.data\n9: import torchvision\n10: import torchvision.transforms\n11: import utils\n12: from sampler import RASampler\n13: from torch import nn\n14: from torch.utils.data.dataloader import default_collate\n15: from torchvision.transforms.functional import InterpolationMode\n16: from transforms import get_mixup_cutmix\n17: \n18: \n19: def train_one_epoch(model, criterion, optimizer, data_loader, device, epoch, args, model_ema=None, scaler=None):\n20:     model.train()\n21:     metric_logger = utils.MetricLogger(delimiter=\"  \")\n22:     metric_logger.add_meter(\"lr\", utils.SmoothedValue(window_size=1, fmt=\"{value}\"))\n23:     metric_logger.add_meter(\"img/s\", utils.SmoothedValue(window_size=10, fmt=\"{value}\"))\n24: \n25:     header = f\"Epoch: [{epoch}]\"\n26:     for i, (image, target) in enumerate(metric_logger.log_every(data_loader, args.print_freq, header)):\n27:         start_time = time.time()\n28:         image, target = image.to(device), target.to(device)\n29:         with torch.cuda.amp.autocast(enabled=scaler is not None):\n30:             output = model(image)\n31:             loss = criterion(output, target)\n32: \n33:         optimizer.zero_grad()\n34:         if scaler is not None:\n35:             scaler.scale(loss).backward()\n36:             if args.clip_grad_norm is not None:\n37:                 # we should unscale the gradients of optimizer's assigned params if do gradient clipping\n38:                 scaler.unscale_(optimizer)",
+      "digest": "80b94f5617cb6a8a9433f2d529ffc6884114d65f55a4f5726e69b00079a29eaf"
+    },
+    "e13": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 114,
+      "end": 145,
+      "next_line": 146,
+      "text": "114: def load_data(traindir, valdir, args):\n115:     # Data loading code\n116:     print(\"Loading data\")\n117:     val_resize_size, val_crop_size, train_crop_size = (\n118:         args.val_resize_size,\n119:         args.val_crop_size,\n120:         args.train_crop_size,\n121:     )\n122:     interpolation = InterpolationMode(args.interpolation)\n123: \n124:     print(\"Loading training data\")\n125:     st = time.time()\n126:     cache_path = _get_cache_path(traindir)\n127:     if args.cache_dataset and os.path.exists(cache_path):\n128:         # Attention, as the transforms are also cached!\n129:         print(f\"Loading dataset_train from {cache_path}\")\n130:         # TODO: this could probably be weights_only=True\n131:         dataset, _ = torch.load(cache_path, weights_only=False)\n132:     else:\n133:         # We need a default value for the variables below because args may come\n134:         # from train_quantization.py which doesn't define them.\n135:         auto_augment_policy = getattr(args, \"auto_augment\", None)\n136:         random_erase_prob = getattr(args, \"random_erase\", 0.0)\n137:         ra_magnitude = getattr(args, \"ra_magnitude\", None)\n138:         augmix_severity = getattr(args, \"augmix_severity\", None)\n139:         dataset = torchvision.datasets.ImageFolder(\n140:             traindir,\n141:             presets.ClassificationPresetTrain(\n142:                 crop_size=train_crop_size,\n143:                 interpolation=interpolation,\n144:                 auto_augment_policy=auto_augment_policy,\n145:                 random_erase_prob=random_erase_prob,",
+      "digest": "0dd93ff9239e78c5236c3224583ec721d227df827fdb873531e46d1df244a095"
+    },
+    "e14": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 204,
+      "end": 243,
+      "next_line": 244,
+      "text": "204: def main(args):\n205:     if args.output_dir:\n206:         utils.mkdir(args.output_dir)\n207: \n208:     utils.init_distributed_mode(args)\n209:     print(args)\n210: \n211:     device = torch.device(args.device)\n212: \n213:     if args.use_deterministic_algorithms:\n214:         torch.backends.cudnn.benchmark = False\n215:         torch.use_deterministic_algorithms(True)\n216:     else:\n217:         torch.backends.cudnn.benchmark = True\n218: \n219:     train_dir = os.path.join(args.data_path, \"train\")\n220:     val_dir = os.path.join(args.data_path, \"val\")\n221:     dataset, dataset_test, train_sampler, test_sampler = load_data(train_dir, val_dir, args)\n222: \n223:     num_classes = len(dataset.classes)\n224:     mixup_cutmix = get_mixup_cutmix(\n225:         mixup_alpha=args.mixup_alpha, cutmix_alpha=args.cutmix_alpha, num_classes=num_classes, use_v2=args.use_v2\n226:     )\n227:     if mixup_cutmix is not None:\n228: \n229:         def collate_fn(batch):\n230:             return mixup_cutmix(*default_collate(batch))\n231: \n232:     else:\n233:         collate_fn = default_collate\n234: \n235:     data_loader = torch.utils.data.DataLoader(\n236:         dataset,\n237:         batch_size=args.batch_size,\n238:         sampler=train_sampler,\n239:         num_workers=args.workers,\n240:         pin_memory=True,\n241:         collate_fn=collate_fn,\n242:     )\n243:     data_loader_test = torch.utils.data.DataLoader(",
+      "digest": "5effa88b3515a296951b738b13edd4b45f4cb252861bec97036d03753cd6186f"
+    },
+    "e15": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 146,
+      "end": 178,
+      "next_line": 179,
+      "text": "146:                 ra_magnitude=ra_magnitude,\n147:                 augmix_severity=augmix_severity,\n148:                 backend=args.backend,\n149:                 use_v2=args.use_v2,\n150:             ),\n151:         )\n152:         if args.cache_dataset:\n153:             print(f\"Saving dataset_train to {cache_path}\")\n154:             utils.mkdir(os.path.dirname(cache_path))\n155:             utils.save_on_master((dataset, traindir), cache_path)\n156:     print(\"Took\", time.time() - st)\n157: \n158:     print(\"Loading validation data\")\n159:     cache_path = _get_cache_path(valdir)\n160:     if args.cache_dataset and os.path.exists(cache_path):\n161:         # Attention, as the transforms are also cached!\n162:         print(f\"Loading dataset_test from {cache_path}\")\n163:         # TODO: this could probably be weights_only=True\n164:         dataset_test, _ = torch.load(cache_path, weights_only=False)\n165:     else:\n166:         if args.weights and args.test_only:\n167:             weights = torchvision.models.get_weight(args.weights)\n168:             preprocessing = weights.transforms(antialias=True)\n169:             if args.backend == \"tensor\":\n170:                 preprocessing = torchvision.transforms.Compose([torchvision.transforms.PILToTensor(), preprocessing])\n171: \n172:         else:\n173:             preprocessing = presets.ClassificationPresetEval(\n174:                 crop_size=val_crop_size,\n175:                 resize_size=val_resize_size,\n176:                 interpolation=interpolation,\n177:                 backend=args.backend,\n178:                 use_v2=args.use_v2,",
+      "digest": "eef53644f8a809ca794717e8e901d5adc19b5bcb94dba43c7cad75b581d82ede"
+    },
+    "e16": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 340,
+      "end": 371,
+      "next_line": 372,
+      "text": "340: \n341:     if args.resume:\n342:         checkpoint = torch.load(args.resume, map_location=\"cpu\", weights_only=True)\n343:         model_without_ddp.load_state_dict(checkpoint[\"model\"])\n344:         if not args.test_only:\n345:             optimizer.load_state_dict(checkpoint[\"optimizer\"])\n346:             lr_scheduler.load_state_dict(checkpoint[\"lr_scheduler\"])\n347:         args.start_epoch = checkpoint[\"epoch\"] + 1\n348:         if model_ema:\n349:             model_ema.load_state_dict(checkpoint[\"model_ema\"])\n350:         if scaler:\n351:             scaler.load_state_dict(checkpoint[\"scaler\"])\n352: \n353:     if args.test_only:\n354:         # We disable the cudnn benchmarking because it can noticeably affect the accuracy\n355:         torch.backends.cudnn.benchmark = False\n356:         torch.backends.cudnn.deterministic = True\n357:         if model_ema:\n358:             evaluate(model_ema, criterion, data_loader_test, device=device, log_suffix=\"EMA\")\n359:         else:\n360:             evaluate(model, criterion, data_loader_test, device=device)\n361:         return\n362: \n363:     print(\"Start training\")\n364:     start_time = time.time()\n365:     for epoch in range(args.start_epoch, args.epochs):\n366:         if args.distributed:\n367:             train_sampler.set_epoch(epoch)\n368:         train_one_epoch(model, criterion, optimizer, data_loader, device, epoch, args, model_ema, scaler)\n369:         lr_scheduler.step()\n370:         evaluate(model, criterion, data_loader_test, device=device)\n371:         if model_ema:",
+      "digest": "adc5d3ab5cfc3700ed6ccf72d8f1c3a0c97e01d2a7b6e75287fdc8f961e5b669"
+    },
+    "e17": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 244,
+      "end": 278,
+      "next_line": 279,
+      "text": "244:         dataset_test, batch_size=args.batch_size, sampler=test_sampler, num_workers=args.workers, pin_memory=True\n245:     )\n246: \n247:     print(\"Creating model\")\n248:     model = torchvision.models.get_model(args.model, weights=args.weights, num_classes=num_classes)\n249:     model.to(device)\n250: \n251:     if args.distributed and args.sync_bn:\n252:         model = torch.nn.SyncBatchNorm.convert_sync_batchnorm(model)\n253: \n254:     criterion = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)\n255: \n256:     custom_keys_weight_decay = []\n257:     if args.bias_weight_decay is not None:\n258:         custom_keys_weight_decay.append((\"bias\", args.bias_weight_decay))\n259:     if args.transformer_embedding_decay is not None:\n260:         for key in [\"class_token\", \"position_embedding\", \"relative_position_bias_table\"]:\n261:             custom_keys_weight_decay.append((key, args.transformer_embedding_decay))\n262:     parameters = utils.set_weight_decay(\n263:         model,\n264:         args.weight_decay,\n265:         norm_weight_decay=args.norm_weight_decay,\n266:         custom_keys_weight_decay=custom_keys_weight_decay if len(custom_keys_weight_decay) > 0 else None,\n267:     )\n268: \n269:     opt_name = args.opt.lower()\n270:     if opt_name.startswith(\"sgd\"):\n271:         optimizer = torch.optim.SGD(\n272:             parameters,\n273:             lr=args.lr,\n274:             momentum=args.momentum,\n275:             weight_decay=args.weight_decay,\n276:             nesterov=\"nesterov\" in opt_name,\n277:         )\n278:     elif opt_name == \"rmsprop\":",
+      "digest": "907cda69bf41584ce583c367f71e27e5fc200126e10435206864f46badc79f0b"
+    },
+    "e18": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 353,
+      "end": 360,
+      "next_line": null,
+      "text": "353:     if args.test_only:\n354:         # We disable the cudnn benchmarking because it can noticeably affect the accuracy\n355:         torch.backends.cudnn.benchmark = False\n356:         torch.backends.cudnn.deterministic = True\n357:         if model_ema:\n358:             evaluate(model_ema, criterion, data_loader_test, device=device, log_suffix=\"EMA\")\n359:         else:\n360:             evaluate(model, criterion, data_loader_test, device=device)",
+      "origin": "e7",
+      "digest": "56585d718a7d6a48c363525c851639b7afc15205718e13f7b0f79466be04c5cc"
+    },
+    "e19": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 358,
+      "end": 360,
+      "next_line": null,
+      "text": "358:             evaluate(model_ema, criterion, data_loader_test, device=device, log_suffix=\"EMA\")\n359:         else:\n360:             evaluate(model, criterion, data_loader_test, device=device)",
+      "origin": "e7",
+      "digest": "26918833fcbf106755e1427f6bd78f68bc27ce725e8c7ed2948823d8394a288a"
+    },
+    "e20": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 248,
+      "end": 248,
+      "next_line": null,
+      "text": "248:     model = torchvision.models.get_model(args.model, weights=args.weights, num_classes=num_classes)",
+      "origin": "e17",
+      "digest": "bcd72e4be76b2581fab972fcb84a07bea8a7153b35d2305823da70a5bf2ec3c5"
+    },
+    "e21": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 341,
+      "end": 343,
+      "next_line": null,
+      "text": "341:     if args.resume:\n342:         checkpoint = torch.load(args.resume, map_location=\"cpu\", weights_only=True)\n343:         model_without_ddp.load_state_dict(checkpoint[\"model\"])",
+      "origin": "e7",
+      "digest": "53fcb9b3a43ae7fc2d7a99b6d0afff9f9ce2f5a17abdbd51c37d445b974c4773"
+    },
+    "e22": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 344,
+      "end": 345,
+      "next_line": null,
+      "text": "344:         if not args.test_only:\n345:             optimizer.load_state_dict(checkpoint[\"optimizer\"])",
+      "origin": "e7",
+      "digest": "ac0500b169d4995ed91939c137a9d1034d7ac0b934ad6b6de3c2cbb0559ab071"
+    },
+    "e23": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 357,
+      "end": 358,
+      "next_line": null,
+      "text": "357:         if model_ema:\n358:             evaluate(model_ema, criterion, data_loader_test, device=device, log_suffix=\"EMA\")",
+      "origin": "e7",
+      "digest": "1bd38071435f20cf1bc45d5de39571f017103f1b23050942a86fc816df33ccb3"
+    },
+    "e24": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 330,
+      "end": 354,
+      "next_line": 355,
+      "text": "330:         # Decay adjustment that aims to keep the decay independent of other hyper-parameters originally proposed at:\n331:         # https://github.com/facebookresearch/pycls/blob/f8cd9627/pycls/core/net.py#L123\n332:         #\n333:         # total_ema_updates = (Dataset_size / n_GPUs) * epochs / (batch_size_per_gpu * EMA_steps)\n334:         # We consider constant = Dataset_size for a given dataset/setup and omit it. Thus:\n335:         # adjust = 1 / total_ema_updates ~= n_GPUs * batch_size_per_gpu * EMA_steps / epochs\n336:         adjust = args.world_size * args.batch_size * args.model_ema_steps / args.epochs\n337:         alpha = 1.0 - args.model_ema_decay\n338:         alpha = min(1.0, alpha * adjust)\n339:         model_ema = utils.ExponentialMovingAverage(model_without_ddp, device=device, decay=1.0 - alpha)\n340: \n341:     if args.resume:\n342:         checkpoint = torch.load(args.resume, map_location=\"cpu\", weights_only=True)\n343:         model_without_ddp.load_state_dict(checkpoint[\"model\"])\n344:         if not args.test_only:\n345:             optimizer.load_state_dict(checkpoint[\"optimizer\"])\n346:             lr_scheduler.load_state_dict(checkpoint[\"lr_scheduler\"])\n347:         args.start_epoch = checkpoint[\"epoch\"] + 1\n348:         if model_ema:\n349:             model_ema.load_state_dict(checkpoint[\"model_ema\"])\n350:         if scaler:\n351:             scaler.load_state_dict(checkpoint[\"scaler\"])\n352: \n353:     if args.test_only:\n354:         # We disable the cudnn benchmarking because it can noticeably affect the accuracy",
+      "digest": "5bead0922c7f7b8c65a63445a2516a12b8ba0338fdd02baee7b4416bdacbfede"
+    },
+    "e25": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 40,
+      "end": 60,
+      "next_line": 61,
+      "text": "40:             scaler.step(optimizer)\n41:             scaler.update()\n42:         else:\n43:             loss.backward()\n44:             if args.clip_grad_norm is not None:\n45:                 nn.utils.clip_grad_norm_(model.parameters(), args.clip_grad_norm)\n46:             optimizer.step()\n47: \n48:         if model_ema and i % args.model_ema_steps == 0:\n49:             model_ema.update_parameters(model)\n50:             if epoch < args.lr_warmup_epochs:\n51:                 # Reset ema buffer to keep copying weights during warmup period\n52:                 model_ema.n_averaged.fill_(0)\n53: \n54:         acc1, acc5 = utils.accuracy(output, target, topk=(1, 5))\n55:         batch_size = image.shape[0]\n56:         metric_logger.update(loss=loss.item(), lr=optimizer.param_groups[0][\"lr\"])\n57:         metric_logger.meters[\"acc1\"].update(acc1.item(), n=batch_size)\n58:         metric_logger.meters[\"acc5\"].update(acc5.item(), n=batch_size)\n59:         metric_logger.meters[\"img/s\"].update(batch_size / (time.time() - start_time))\n60: ",
+      "digest": "c9a95e513399f5675d30a71237dfda0574d7f20f885de4880877506e04bcf214"
+    },
+    "e26": {
+      "kind": "source",
+      "revision": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "references/classification/train.py",
+      "start": 180,
+      "end": 219,
+      "next_line": 220,
+      "text": "180: \n181:         dataset_test = torchvision.datasets.ImageFolder(\n182:             valdir,\n183:             preprocessing,\n184:         )\n185:         if args.cache_dataset:\n186:             print(f\"Saving dataset_test to {cache_path}\")\n187:             utils.mkdir(os.path.dirname(cache_path))\n188:             utils.save_on_master((dataset_test, valdir), cache_path)\n189: \n190:     print(\"Creating data loaders\")\n191:     if args.distributed:\n192:         if hasattr(args, \"ra_sampler\") and args.ra_sampler:\n193:             train_sampler = RASampler(dataset, shuffle=True, repetitions=args.ra_reps)\n194:         else:\n195:             train_sampler = torch.utils.data.distributed.DistributedSampler(dataset)\n196:         test_sampler = torch.utils.data.distributed.DistributedSampler(dataset_test, shuffle=False)\n197:     else:\n198:         train_sampler = torch.utils.data.RandomSampler(dataset)\n199:         test_sampler = torch.utils.data.SequentialSampler(dataset_test)\n200: \n201:     return dataset, dataset_test, train_sampler, test_sampler\n202: \n203: \n204: def main(args):\n205:     if args.output_dir:\n206:         utils.mkdir(args.output_dir)\n207: \n208:     utils.init_distributed_mode(args)\n209:     print(args)\n210: \n211:     device = torch.device(args.device)\n212: \n213:     if args.use_deterministic_algorithms:\n214:         torch.backends.cudnn.benchmark = False\n215:         torch.use_deterministic_algorithms(True)\n216:     else:\n217:         torch.backends.cudnn.benchmark = True\n218: \n219:     train_dir = os.path.join(args.data_path, \"train\")",
+      "digest": "3f53454455962091d34cc30a8188732b0d2df5c4b24cf4a554561d87ed37940a"
+    }
+  }
+}

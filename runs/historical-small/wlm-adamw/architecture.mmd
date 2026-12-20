@@ -1,0 +1,10 @@
+flowchart TD
+  entry["entry: main.py"]
+  config["config: True"]
+  data["data: get_batch"]
+  model["model: RNNModel"]
+  output["output: model.pt"]
+  %% run.model@1: [main.py#L1-L34](https://github.com/pytorch/examples/blob/acc295dc7b90714f1bf47f06004fc19a7fe235c4/word_language_model/main.py#L1-L34), [main.py#L170-L195](https://github.com/pytorch/examples/blob/acc295dc7b90714f1bf47f06004fc19a7fe235c4/word_language_model/main.py#L170-L195)
+  entry -->|constructs | model
+  %% run.forward@1: [main.py#L170-L195](https://github.com/pytorch/examples/blob/acc295dc7b90714f1bf47f06004fc19a7fe235c4/word_language_model/main.py#L170-L195)
+  data -->|passes | model

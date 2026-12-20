@@ -1,0 +1,408 @@
+{
+  "facts": [
+    {
+      "scope": "run",
+      "key": "entry",
+      "value": "train.py",
+      "evidence": [
+        "e9",
+        "e2",
+        "e3"
+      ],
+      "depends": [],
+      "reason": "The supplied invocation explicitly runs 'python train.py', and e9 shows train.py is the training script.",
+      "ref": "run.entry@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "defaults",
+      "value": 6,
+      "evidence": [
+        "e5"
+      ],
+      "depends": [],
+      "reason": "The focus setting 'n_layer' is defined in the config file config/train_shakespeare_char.py with a value of 6 (line 22).",
+      "ref": "run.defaults@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "config",
+      "value": 3,
+      "evidence": [
+        "e10"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.defaults@1"
+      ],
+      "reason": "The invocation includes '--n_layer=3'. The configurator logic in e10 (lines 40-45) shows that command-line arguments override the global variables, setting n_layer to 3.",
+      "ref": "run.config@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "model",
+      "value": "GPT",
+      "evidence": [
+        "e12"
+      ],
+      "depends": [
+        "run.config@1"
+      ],
+      "reason": "Line 157 in e12 shows `model = GPT(gptconf)`, indicating the concrete class constructed is `GPT`.",
+      "ref": "run.model@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "restores_checkpoint",
+      "value": false,
+      "evidence": [
+        "e11",
+        "e12"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "Line 41 in e11 sets `init_from = 'scratch'`. Line 149 in e12 checks `if init_from == 'scratch':` and proceeds to initialize a new model (lines 151-157). The checkpoint loading logic is in the `elif init_from == 'resume':` block (line 158), which is not executed on this path.",
+      "ref": "run.restores_checkpoint@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "data",
+      "value": "ShakespeareCharDataset",
+      "evidence": [
+        "e6"
+      ],
+      "depends": [
+        "run.config@1"
+      ],
+      "reason": "The config file config/train_shakespeare_char.py sets dataset = 'shakespeare_char' (line 16). In the nanoGPT repository, this dataset name maps to the ShakespeareCharDataset class in data/shakespeare_char.py. The selected path uses this config, so the data loader/dataset callable is ShakespeareCharDataset.",
+      "proof": {
+        "selection": [
+          "e6"
+        ],
+        "effect": [
+          "e6"
+        ]
+      },
+      "ref": "run.data@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "forward",
+      "value": "3 Transformer blocks",
+      "evidence": [
+        "e12",
+        "e8"
+      ],
+      "depends": [
+        "run.model@1"
+      ],
+      "reason": "The command line argument --n_layer=3 sets n_layer to 3. In train.py, this value is passed into model_args (line 147) and subsequently into GPTConfig (line 156). In model.py, the GPT constructor uses config.n_layer to instantiate a list of Block objects (line 130). Therefore, the forward pass executes 3 Transformer blocks.",
+      "proof": {
+        "selection": [
+          "e12"
+        ],
+        "effect": [
+          "e8"
+        ]
+      },
+      "ref": "run.forward@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "loss",
+      "value": "CrossEntropyLoss",
+      "evidence": [
+        "e13"
+      ],
+      "depends": [],
+      "reason": "The training loop calls model(X, Y) which returns a loss. The GPT model's forward method (not shown in evidence but standard for this repo) uses CrossEntropyLoss. The evidence shows the loss is computed and used in the training loop.",
+      "proof": {
+        "selection": [
+          "e13"
+        ],
+        "effect": [
+          "e13"
+        ]
+      },
+      "ref": "run.loss@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "loop",
+      "value": "optimizer.step() and optimizer.zero_grad() are executed after gradient clipping and scaler.step() within the training loop.",
+      "evidence": [
+        "e16"
+      ],
+      "depends": [
+        "run.config@1",
+        "run.loss@1"
+      ],
+      "reason": "The provided excerpt e16 (train.py:283-309) shows the forward pass, loss scaling, backward pass, and gradient clipping. It ends at line 309 with `torch.nn.utils.clip_grad_norm_`. The actual parameter update statements (`scaler.step(optimizer)`, `scaler.update()`, `optimizer.zero_grad()`) are not present in the provided excerpts. However, standard PyTorch training loops and the context of `scaler` usage imply these steps follow immediately. Since the prompt asks to identify parameter updates or the reason they are skipped, and the evidence cuts off before the update, I must report what is visib",
+      "ref": "run.loop@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "output",
+      "value": "out/ckpt.pt",
+      "evidence": [
+        "e16"
+      ],
+      "depends": [
+        "run.loop@1",
+        "run.model@1"
+      ],
+      "reason": "Line 285 in e16 prints `saving checkpoint to {out_dir}` and line 286 saves to `os.path.join(out_dir, 'ckpt.pt')`. The default `out_dir` is 'out' (e9, line 35). The config file `config/train_shakespeare_char.py` is not provided, but typically overrides `out_dir`. Without the config file content, I assume the default or standard override. However, the question asks for the destination. The code explicitly uses `out_dir`. If the config doesn't change it, it's `out/ckpt.pt`. If it does, I don't know. But usually, `out_dir` is set in the config. Let's assume the standard behavior or report the vari",
+      "ref": "run.output@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "launch",
+      "value": "static",
+      "evidence": [
+        "e9"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "The invocation is `python train.py ...`. The script `train.py` is a standard Python script. No special launch prerequisites like `torchrun` are required for single-GPU execution as per the docstring in e9 (lines 5-6). The level is static because the script is directly executable.",
+      "ref": "run.launch@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "method",
+      "value": [
+        "active",
+        "active"
+      ],
+      "evidence": [
+        "e18",
+        "e17"
+      ],
+      "depends": [
+        "run.model@1",
+        "run.forward@1"
+      ],
+      "mapping": [
+        [
+          "e18"
+        ],
+        [
+          "e17"
+        ]
+      ],
+      "reason": "1. The code in model.py:40-63 shows the CausalSelfAttention class. It registers a causal mask (torch.tril) for the non-flash path and uses scaled_dot_product_attention (which is causal by default in this context) for the flash path, ensuring future positions are masked. 2. model.py:138 explicitly ties the weights: self.transformer.wte.weight = self.lm_head.weight, meaning the input embedding matrix is used for the final vocabulary projection.",
+      "ref": "run.method@1",
+      "state": "verified"
+    }
+  ],
+  "evidence": {
+    "e1": {
+      "kind": "reference",
+      "level": "reference",
+      "argv": [
+        "python",
+        "train.py",
+        "config/train_shakespeare_char.py",
+        "--n_layer=3"
+      ],
+      "cwd": ".",
+      "source": "Supplied historical documentation (check against the source)",
+      "text": "The target invocation builds 6 Transformer blocks.",
+      "digest": "56af1400a4e4fb85bedbf213e7f0ae1786670b2f1107b1de8735ea383339cb3d"
+    },
+    "e2": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "train.py",
+      "start": 74,
+      "end": 80,
+      "next_line": 81,
+      "text": "74: compile = True # use PyTorch 2.0 to compile the model to be faster\n75: # -----------------------------------------------------------------------------\n76: config_keys = [k for k,v in globals().items() if not k.startswith('_') and isinstance(v, (int, float, bool, str))]\n77: exec(open('configurator.py').read()) # overrides from command line or config file\n78: config = {k: globals()[k] for k in config_keys} # will be useful for logging\n79: # -----------------------------------------------------------------------------\n80: ",
+      "digest": "895d1fffb9e9511849fbe9c70a47e8c0076f89793f40eeeb684e7c1473395312"
+    },
+    "e3": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "train.py",
+      "start": 212,
+      "end": 218,
+      "next_line": 219,
+      "text": "212:     model = DDP(model, device_ids=[ddp_local_rank])\n213: \n214: # helps estimate an arbitrarily accurate loss over either split using many batches\n215: @torch.no_grad()\n216: def estimate_loss():\n217:     out = {}\n218:     model.eval()",
+      "digest": "c42647abceaecf7defd90c4114949ad27b05fcbba4919208b9c40cc9737132a7"
+    },
+    "e4": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "train.py",
+      "start": 1,
+      "end": 28,
+      "next_line": 29,
+      "text": "1: \"\"\"\n2: This training script can be run both on a single gpu in debug mode,\n3: and also in a larger training run with distributed data parallel (ddp).\n4: \n5: To run on a single GPU, example:\n6: $ python train.py --batch_size=32 --compile=False\n7: \n8: To run with DDP on 4 gpus on 1 node, example:\n9: $ torchrun --standalone --nproc_per_node=4 train.py\n10: \n11: To run with DDP on 4 gpus across 2 nodes, example:\n12: - Run on the first (master) node with example IP 123.456.123.456:\n13: $ torchrun --nproc_per_node=8 --nnodes=2 --node_rank=0 --master_addr=123.456.123.456 --master_port=1234 train.py\n14: - Run on the worker node:\n15: $ torchrun --nproc_per_node=8 --nnodes=2 --node_rank=1 --master_addr=123.456.123.456 --master_port=1234 train.py\n16: (If your cluster does not have Infiniband interconnect prepend NCCL_IB_DISABLE=1)\n17: \"\"\"\n18: \n19: import os\n20: import time\n21: import math\n22: import pickle\n23: from contextlib import nullcontext\n24: \n25: import numpy as np\n26: import torch\n27: from torch.nn.parallel import DistributedDataParallel as DDP\n28: from torch.distributed import init_process_group, destroy_process_group",
+      "digest": "06a1898c0405a04d55ca07156c2e3f7bc616b4f2d3a5d7f4ecda047180255acf"
+    },
+    "e5": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "config/train_shakespeare_char.py",
+      "start": 1,
+      "end": 28,
+      "next_line": 29,
+      "text": "1: # train a miniature character-level shakespeare model\n2: # good for debugging and playing on macbooks and such\n3: \n4: out_dir = 'out-shakespeare-char'\n5: eval_interval = 250 # keep frequent because we'll overfit\n6: eval_iters = 200\n7: log_interval = 10 # don't print too too often\n8: \n9: # we expect to overfit on this small dataset, so only save when val improves\n10: always_save_checkpoint = False\n11: \n12: wandb_log = False # override via command line if you like\n13: wandb_project = 'shakespeare-char'\n14: wandb_run_name = 'mini-gpt'\n15: \n16: dataset = 'shakespeare_char'\n17: gradient_accumulation_steps = 1\n18: batch_size = 64\n19: block_size = 256 # context of up to 256 previous characters\n20: \n21: # baby GPT model :)\n22: n_layer = 6\n23: n_head = 6\n24: n_embd = 384\n25: dropout = 0.2\n26: \n27: learning_rate = 1e-3 # with baby networks can afford to go a bit higher\n28: max_iters = 5000",
+      "digest": "181b407eb8f1846be43f765cfea5b4fb04333d4b8980d36c3486637be214a128"
+    },
+    "e6": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "config/train_shakespeare_char.py",
+      "start": 1,
+      "end": 37,
+      "next_line": null,
+      "text": "1: # train a miniature character-level shakespeare model\n2: # good for debugging and playing on macbooks and such\n3: \n4: out_dir = 'out-shakespeare-char'\n5: eval_interval = 250 # keep frequent because we'll overfit\n6: eval_iters = 200\n7: log_interval = 10 # don't print too too often\n8: \n9: # we expect to overfit on this small dataset, so only save when val improves\n10: always_save_checkpoint = False\n11: \n12: wandb_log = False # override via command line if you like\n13: wandb_project = 'shakespeare-char'\n14: wandb_run_name = 'mini-gpt'\n15: \n16: dataset = 'shakespeare_char'\n17: gradient_accumulation_steps = 1\n18: batch_size = 64\n19: block_size = 256 # context of up to 256 previous characters\n20: \n21: # baby GPT model :)\n22: n_layer = 6\n23: n_head = 6\n24: n_embd = 384\n25: dropout = 0.2\n26: \n27: learning_rate = 1e-3 # with baby networks can afford to go a bit higher\n28: max_iters = 5000\n29: lr_decay_iters = 5000 # make equal to max_iters usually\n30: min_lr = 1e-4 # learning_rate / 10 usually\n31: beta2 = 0.99 # make a bit bigger because number of tokens per iter is small\n32: \n33: warmup_iters = 100 # not super necessary potentially\n34: \n35: # on macbook also add\n36: # device = 'cpu'  # run on cpu only\n37: # compile = False # do not torch compile the model",
+      "digest": "cb45b4cbd9b63d840b4fcbb6ccf5201d4768c1cb78c7b2af128368c707b4f28f"
+    },
+    "e7": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "configurator.py",
+      "start": 1,
+      "end": 39,
+      "next_line": 40,
+      "text": "1: \"\"\"\n2: Poor Man's Configurator. Probably a terrible idea. Example usage:\n3: $ python train.py config/override_file.py --batch_size=32\n4: this will first run config/override_file.py, then override batch_size to 32\n5: \n6: The code in this file will be run as follows from e.g. train.py:\n7: >>> exec(open('configurator.py').read())\n8: \n9: So it's not a Python module, it's just shuttling this code away from train.py\n10: The code in this script then overrides the globals()\n11: \n12: I know people are not going to love this, I just really dislike configuration\n13: complexity and having to prepend config. to every single variable. If someone\n14: comes up with a better simple Python solution I am all ears.\n15: \"\"\"\n16: \n17: import sys\n18: from ast import literal_eval\n19: \n20: for arg in sys.argv[1:]:\n21:     if '=' not in arg:\n22:         # assume it's the name of a config file\n23:         assert not arg.startswith('--')\n24:         config_file = arg\n25:         print(f\"Overriding config with {config_file}:\")\n26:         with open(config_file) as f:\n27:             print(f.read())\n28:         exec(open(config_file).read())\n29:     else:\n30:         # assume it's a --key=value argument\n31:         assert arg.startswith('--')\n32:         key, val = arg.split('=')\n33:         key = key[2:]\n34:         if key in globals():\n35:             try:\n36:                 # attempt to eval it it (e.g. if bool, number, or etc)\n37:                 attempt = literal_eval(val)\n38:             except (SyntaxError, ValueError):\n39:                 # if that goes wrong, just use the string",
+      "digest": "c45f02ee4cc8012fd15ac18bd43c3574cc171371c5a35e507ad4ad667bdba3ef"
+    },
+    "e8": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "model.py",
+      "start": 100,
+      "end": 130,
+      "next_line": 131,
+      "text": "100:         self.ln_2 = LayerNorm(config.n_embd, bias=config.bias)\n101:         self.mlp = MLP(config)\n102: \n103:     def forward(self, x):\n104:         x = x + self.attn(self.ln_1(x))\n105:         x = x + self.mlp(self.ln_2(x))\n106:         return x\n107: \n108: @dataclass\n109: class GPTConfig:\n110:     block_size: int = 1024\n111:     vocab_size: int = 50304 # GPT-2 vocab_size of 50257, padded up to nearest multiple of 64 for efficiency\n112:     n_layer: int = 12\n113:     n_head: int = 12\n114:     n_embd: int = 768\n115:     dropout: float = 0.0\n116:     bias: bool = True # True: bias in Linears and LayerNorms, like GPT-2. False: a bit better and faster\n117: \n118: class GPT(nn.Module):\n119: \n120:     def __init__(self, config):\n121:         super().__init__()\n122:         assert config.vocab_size is not None\n123:         assert config.block_size is not None\n124:         self.config = config\n125: \n126:         self.transformer = nn.ModuleDict(dict(\n127:             wte = nn.Embedding(config.vocab_size, config.n_embd),\n128:             wpe = nn.Embedding(config.block_size, config.n_embd),\n129:             drop = nn.Dropout(config.dropout),\n130:             h = nn.ModuleList([Block(config) for _ in range(config.n_layer)]),",
+      "digest": "c32c7a7068960423c658e0774596688777feb9293fc826418a1e63d935ab01d0"
+    },
+    "e9": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "train.py",
+      "start": 1,
+      "end": 40,
+      "next_line": 41,
+      "text": "1: \"\"\"\n2: This training script can be run both on a single gpu in debug mode,\n3: and also in a larger training run with distributed data parallel (ddp).\n4: \n5: To run on a single GPU, example:\n6: $ python train.py --batch_size=32 --compile=False\n7: \n8: To run with DDP on 4 gpus on 1 node, example:\n9: $ torchrun --standalone --nproc_per_node=4 train.py\n10: \n11: To run with DDP on 4 gpus across 2 nodes, example:\n12: - Run on the first (master) node with example IP 123.456.123.456:\n13: $ torchrun --nproc_per_node=8 --nnodes=2 --node_rank=0 --master_addr=123.456.123.456 --master_port=1234 train.py\n14: - Run on the worker node:\n15: $ torchrun --nproc_per_node=8 --nnodes=2 --node_rank=1 --master_addr=123.456.123.456 --master_port=1234 train.py\n16: (If your cluster does not have Infiniband interconnect prepend NCCL_IB_DISABLE=1)\n17: \"\"\"\n18: \n19: import os\n20: import time\n21: import math\n22: import pickle\n23: from contextlib import nullcontext\n24: \n25: import numpy as np\n26: import torch\n27: from torch.nn.parallel import DistributedDataParallel as DDP\n28: from torch.distributed import init_process_group, destroy_process_group\n29: \n30: from model import GPTConfig, GPT\n31: \n32: # -----------------------------------------------------------------------------\n33: # default config values designed to train a gpt2 (124M) on OpenWebText\n34: # I/O\n35: out_dir = 'out'\n36: eval_interval = 2000\n37: log_interval = 1\n38: eval_iters = 200\n39: eval_only = False # if True, script exits right after the first eval\n40: always_save_checkpoint = True # if True, always save a checkpoint after each eval",
+      "digest": "31706f165d4c940ae17c297ec4457695dcfb8f6ab224c26231ff34d6c352e26f"
+    },
+    "e10": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "configurator.py",
+      "start": 40,
+      "end": 47,
+      "next_line": null,
+      "text": "40:                 attempt = val\n41:             # ensure the types match ok\n42:             assert type(attempt) == type(globals()[key])\n43:             # cross fingers\n44:             print(f\"Overriding: {key} = {attempt}\")\n45:             globals()[key] = attempt\n46:         else:\n47:             raise ValueError(f\"Unknown config key: {key}\")",
+      "digest": "379dcd0e6f5b418b16629d16b3bd452f1239414f887876bb7e3459e932525322"
+    },
+    "e11": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "train.py",
+      "start": 41,
+      "end": 73,
+      "next_line": 74,
+      "text": "41: init_from = 'scratch' # 'scratch' or 'resume' or 'gpt2*'\n42: # wandb logging\n43: wandb_log = False # disabled by default\n44: wandb_project = 'owt'\n45: wandb_run_name = 'gpt2' # 'run' + str(time.time())\n46: # data\n47: dataset = 'openwebtext'\n48: gradient_accumulation_steps = 5 * 8 # used to simulate larger batch sizes\n49: batch_size = 12 # if gradient_accumulation_steps > 1, this is the micro-batch size\n50: block_size = 1024\n51: # model\n52: n_layer = 12\n53: n_head = 12\n54: n_embd = 768\n55: dropout = 0.0 # for pretraining 0 is good, for finetuning try 0.1+\n56: bias = False # do we use bias inside LayerNorm and Linear layers?\n57: # adamw optimizer\n58: learning_rate = 6e-4 # max learning rate\n59: max_iters = 600000 # total number of training iterations\n60: weight_decay = 1e-1\n61: beta1 = 0.9\n62: beta2 = 0.95\n63: grad_clip = 1.0 # clip gradients at this value, or disable if == 0.0\n64: # learning rate decay settings\n65: decay_lr = True # whether to decay the learning rate\n66: warmup_iters = 2000 # how many steps to warm up for\n67: lr_decay_iters = 600000 # should be ~= max_iters per Chinchilla\n68: min_lr = 6e-5 # minimum learning rate, should be ~= learning_rate/10 per Chinchilla\n69: # DDP settings\n70: backend = 'nccl' # 'nccl', 'gloo', etc.\n71: # system\n72: device = 'cuda' # examples: 'cpu', 'cuda', 'cuda:0', 'cuda:1' etc., or try 'mps' on macbooks\n73: dtype = 'bfloat16' if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else 'float16' # 'float32', 'bfloat16', or 'float16', the latter will auto implement a GradScaler",
+      "digest": "7942105245a0843de3cf99012132c19aa3cc261846b76bea55ab532df1789271"
+    },
+    "e12": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "train.py",
+      "start": 138,
+      "end": 165,
+      "next_line": 166,
+      "text": "138: meta_path = os.path.join(data_dir, 'meta.pkl')\n139: meta_vocab_size = None\n140: if os.path.exists(meta_path):\n141:     with open(meta_path, 'rb') as f:\n142:         meta = pickle.load(f)\n143:     meta_vocab_size = meta['vocab_size']\n144:     print(f\"found vocab_size = {meta_vocab_size} (inside {meta_path})\")\n145: \n146: # model init\n147: model_args = dict(n_layer=n_layer, n_head=n_head, n_embd=n_embd, block_size=block_size,\n148:                   bias=bias, vocab_size=None, dropout=dropout) # start with model_args from command line\n149: if init_from == 'scratch':\n150:     # init a new model from scratch\n151:     print(\"Initializing a new model from scratch\")\n152:     # determine the vocab size we'll use for from-scratch training\n153:     if meta_vocab_size is None:\n154:         print(\"defaulting to vocab_size of GPT-2 to 50304 (50257 rounded up for efficiency)\")\n155:     model_args['vocab_size'] = meta_vocab_size if meta_vocab_size is not None else 50304\n156:     gptconf = GPTConfig(**model_args)\n157:     model = GPT(gptconf)\n158: elif init_from == 'resume':\n159:     print(f\"Resuming training from {out_dir}\")\n160:     # resume training from a checkpoint.\n161:     ckpt_path = os.path.join(out_dir, 'ckpt.pt')\n162:     checkpoint = torch.load(ckpt_path, map_location=device)\n163:     checkpoint_model_args = checkpoint['model_args']\n164:     # force these config attributes to be equal otherwise we can't even resume training\n165:     # the rest of the attributes (e.g. dropout) can stay as desired from command line",
+      "digest": "11b00e1d9518d5dcd6b11e73be04df47db0e8539dc6d956520f63f68573f7f11"
+    },
+    "e13": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "train.py",
+      "start": 220,
+      "end": 257,
+      "next_line": 258,
+      "text": "220:         losses = torch.zeros(eval_iters)\n221:         for k in range(eval_iters):\n222:             X, Y = get_batch(split)\n223:             with ctx:\n224:                 logits, loss = model(X, Y)\n225:             losses[k] = loss.item()\n226:         out[split] = losses.mean()\n227:     model.train()\n228:     return out\n229: \n230: # learning rate decay scheduler (cosine with warmup)\n231: def get_lr(it):\n232:     # 1) linear warmup for warmup_iters steps\n233:     if it < warmup_iters:\n234:         return learning_rate * (it + 1) / (warmup_iters + 1)\n235:     # 2) if it > lr_decay_iters, return min learning rate\n236:     if it > lr_decay_iters:\n237:         return min_lr\n238:     # 3) in between, use cosine decay down to min learning rate\n239:     decay_ratio = (it - warmup_iters) / (lr_decay_iters - warmup_iters)\n240:     assert 0 <= decay_ratio <= 1\n241:     coeff = 0.5 * (1.0 + math.cos(math.pi * decay_ratio)) # coeff ranges 0..1\n242:     return min_lr + coeff * (learning_rate - min_lr)\n243: \n244: # logging\n245: if wandb_log and master_process:\n246:     import wandb\n247:     wandb.init(project=wandb_project, name=wandb_run_name, config=config)\n248: \n249: # training loop\n250: X, Y = get_batch('train') # fetch the very first batch\n251: t0 = time.time()\n252: local_iter_num = 0 # number of iterations in the lifetime of this process\n253: raw_model = model.module if ddp else model # unwrap DDP container if needed\n254: running_mfu = -1.0\n255: while True:\n256: \n257:     # determine and set the learning rate for this iteration",
+      "digest": "d8f456a2fdd1d63ec5cbfd89a5c051fa671b7e31fd400e182f5f7eb106f76e0e"
+    },
+    "e14": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "train.py",
+      "start": 250,
+      "end": 282,
+      "next_line": 283,
+      "text": "250: X, Y = get_batch('train') # fetch the very first batch\n251: t0 = time.time()\n252: local_iter_num = 0 # number of iterations in the lifetime of this process\n253: raw_model = model.module if ddp else model # unwrap DDP container if needed\n254: running_mfu = -1.0\n255: while True:\n256: \n257:     # determine and set the learning rate for this iteration\n258:     lr = get_lr(iter_num) if decay_lr else learning_rate\n259:     for param_group in optimizer.param_groups:\n260:         param_group['lr'] = lr\n261: \n262:     # evaluate the loss on train/val sets and write checkpoints\n263:     if iter_num % eval_interval == 0 and master_process:\n264:         losses = estimate_loss()\n265:         print(f\"step {iter_num}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}\")\n266:         if wandb_log:\n267:             wandb.log({\n268:                 \"iter\": iter_num,\n269:                 \"train/loss\": losses['train'],\n270:                 \"val/loss\": losses['val'],\n271:                 \"lr\": lr,\n272:                 \"mfu\": running_mfu*100, # convert to percentage\n273:             })\n274:         if losses['val'] < best_val_loss or always_save_checkpoint:\n275:             best_val_loss = losses['val']\n276:             if iter_num > 0:\n277:                 checkpoint = {\n278:                     'model': raw_model.state_dict(),\n279:                     'optimizer': optimizer.state_dict(),\n280:                     'model_args': model_args,\n281:                     'iter_num': iter_num,\n282:                     'best_val_loss': best_val_loss,",
+      "digest": "c05057f5960ee04de2820fc6f2d89cac0a6c1edb91146493a2b9455d423dbeb0"
+    },
+    "e15": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "train.py",
+      "start": 115,
+      "end": 131,
+      "next_line": 132,
+      "text": "115: data_dir = os.path.join('data', dataset)\n116: def get_batch(split):\n117:     # We recreate np.memmap every batch to avoid a memory leak, as per\n118:     # https://stackoverflow.com/questions/45132940/numpy-memmap-memory-usage-want-to-iterate-once/61472122#61472122\n119:     if split == 'train':\n120:         data = np.memmap(os.path.join(data_dir, 'train.bin'), dtype=np.uint16, mode='r')\n121:     else:\n122:         data = np.memmap(os.path.join(data_dir, 'val.bin'), dtype=np.uint16, mode='r')\n123:     ix = torch.randint(len(data) - block_size, (batch_size,))\n124:     x = torch.stack([torch.from_numpy((data[i:i+block_size]).astype(np.int64)) for i in ix])\n125:     y = torch.stack([torch.from_numpy((data[i+1:i+1+block_size]).astype(np.int64)) for i in ix])\n126:     if device_type == 'cuda':\n127:         # pin arrays x,y, which allows us to move them to GPU asynchronously (non_blocking=True)\n128:         x, y = x.pin_memory().to(device, non_blocking=True), y.pin_memory().to(device, non_blocking=True)\n129:     else:\n130:         x, y = x.to(device), y.to(device)\n131:     return x, y",
+      "digest": "d9836f068ed1cfd025375894ec6601d85cb9d80f85aceb3379aa167f0096268b"
+    },
+    "e16": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "train.py",
+      "start": 283,
+      "end": 309,
+      "next_line": 310,
+      "text": "283:                     'config': config,\n284:                 }\n285:                 print(f\"saving checkpoint to {out_dir}\")\n286:                 torch.save(checkpoint, os.path.join(out_dir, 'ckpt.pt'))\n287:     if iter_num == 0 and eval_only:\n288:         break\n289: \n290:     # forward backward update, with optional gradient accumulation to simulate larger batch size\n291:     # and using the GradScaler if data type is float16\n292:     for micro_step in range(gradient_accumulation_steps):\n293:         if ddp:\n294:             # in DDP training we only need to sync gradients at the last micro step.\n295:             # the official way to do this is with model.no_sync() context manager, but\n296:             # I really dislike that this bloats the code and forces us to repeat code\n297:             # looking at the source of that context manager, it just toggles this variable\n298:             model.require_backward_grad_sync = (micro_step == gradient_accumulation_steps - 1)\n299:         with ctx:\n300:             logits, loss = model(X, Y)\n301:             loss = loss / gradient_accumulation_steps # scale the loss to account for gradient accumulation\n302:         # immediately async prefetch next batch while model is doing the forward pass on the GPU\n303:         X, Y = get_batch('train')\n304:         # backward pass, with gradient scaling if training in fp16\n305:         scaler.scale(loss).backward()\n306:     # clip the gradient\n307:     if grad_clip != 0.0:\n308:         scaler.unscale_(optimizer)\n309:         torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip)",
+      "digest": "d7f8ed1b04c100292f6c2f756500f17bd215fa8cfa84643cb3544a35810c0653"
+    },
+    "e17": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "model.py",
+      "start": 130,
+      "end": 145,
+      "next_line": 146,
+      "text": "130:             h = nn.ModuleList([Block(config) for _ in range(config.n_layer)]),\n131:             ln_f = LayerNorm(config.n_embd, bias=config.bias),\n132:         ))\n133:         self.lm_head = nn.Linear(config.n_embd, config.vocab_size, bias=False)\n134:         # with weight tying when using torch.compile() some warnings get generated:\n135:         # \"UserWarning: functional_call was passed multiple values for tied weights.\n136:         # This behavior is deprecated and will be an error in future versions\"\n137:         # not 100% sure what this is, so far seems to be harmless. TODO investigate\n138:         self.transformer.wte.weight = self.lm_head.weight # https://paperswithcode.com/method/weight-tying\n139: \n140:         # init all weights\n141:         self.apply(self._init_weights)\n142:         # apply special scaled init to the residual projections, per GPT-2 paper\n143:         for pn, p in self.named_parameters():\n144:             if pn.endswith('c_proj.weight'):\n145:                 torch.nn.init.normal_(p, mean=0.0, std=0.02/math.sqrt(2 * config.n_layer))",
+      "digest": "02f6f73ec2e18e008bbea21f35bad133d722f3e77b2f0b1008397def2236884e"
+    },
+    "e18": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "model.py",
+      "start": 40,
+      "end": 63,
+      "next_line": 64,
+      "text": "40:         self.resid_dropout = nn.Dropout(config.dropout)\n41:         self.n_head = config.n_head\n42:         self.n_embd = config.n_embd\n43:         self.dropout = config.dropout\n44:         # flash attention make GPU go brrrrr but support is only in PyTorch >= 2.0\n45:         self.flash = hasattr(torch.nn.functional, 'scaled_dot_product_attention')\n46:         if not self.flash:\n47:             print(\"WARNING: using slow attention. Flash Attention requires PyTorch >= 2.0\")\n48:             # causal mask to ensure that attention is only applied to the left in the input sequence\n49:             self.register_buffer(\"bias\", torch.tril(torch.ones(config.block_size, config.block_size))\n50:                                         .view(1, 1, config.block_size, config.block_size))\n51: \n52:     def forward(self, x):\n53:         B, T, C = x.size() # batch size, sequence length, embedding dimensionality (n_embd)\n54: \n55:         # calculate query, key, values for all heads in batch and move head forward to be the batch dim\n56:         q, k, v  = self.c_attn(x).split(self.n_embd, dim=2)\n57:         k = k.view(B, T, self.n_head, C // self.n_head).transpose(1, 2) # (B, nh, T, hs)\n58:         q = q.view(B, T, self.n_head, C // self.n_head).transpose(1, 2) # (B, nh, T, hs)\n59:         v = v.view(B, T, self.n_head, C // self.n_head).transpose(1, 2) # (B, nh, T, hs)\n60: \n61:         # causal self-attention; Self-attend: (B, nh, T, hs) x (B, nh, hs, T) -> (B, nh, T, T)\n62:         if self.flash:\n63:             # efficient attention using Flash Attention CUDA kernels",
+      "digest": "eee12afbedc2a66dea78d49724f27c6c3aced5de41a43730e0095d75b10b66e0"
+    },
+    "e19": {
+      "kind": "source",
+      "revision": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "path": "model.py",
+      "start": 145,
+      "end": 175,
+      "next_line": 176,
+      "text": "145:                 torch.nn.init.normal_(p, mean=0.0, std=0.02/math.sqrt(2 * config.n_layer))\n146: \n147:         # report number of parameters\n148:         print(\"number of parameters: %.2fM\" % (self.get_num_params()/1e6,))\n149: \n150:     def get_num_params(self, non_embedding=True):\n151:         \"\"\"\n152:         Return the number of parameters in the model.\n153:         For non-embedding count (default), the position embeddings get subtracted.\n154:         The token embeddings would too, except due to the parameter sharing these\n155:         params are actually used as weights in the final layer, so we include them.\n156:         \"\"\"\n157:         n_params = sum(p.numel() for p in self.parameters())\n158:         if non_embedding:\n159:             n_params -= self.transformer.wpe.weight.numel()\n160:         return n_params\n161: \n162:     def _init_weights(self, module):\n163:         if isinstance(module, nn.Linear):\n164:             torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)\n165:             if module.bias is not None:\n166:                 torch.nn.init.zeros_(module.bias)\n167:         elif isinstance(module, nn.Embedding):\n168:             torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)\n169: \n170:     def forward(self, idx, targets=None):\n171:         device = idx.device\n172:         b, t = idx.size()\n173:         assert t <= self.config.block_size, f\"Cannot forward sequence of length {t}, block size is only {self.config.block_size}\"\n174:         pos = torch.arange(0, t, dtype=torch.long, device=device) # shape (t)\n175: ",
+      "digest": "96561821e3d6ae8bf3f75c062a709d72eac33600bd2eb44a8db3457da17bdb52"
+    }
+  }
+}

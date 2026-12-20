@@ -1043,11 +1043,20 @@ class AgentRun:
                 for kind in issues:
                     self.state["attempt"] = 0
                     self.document(kind)
+                self.audit_documents()
                 issues = self.check_artifacts()
                 self.checkpoint(15, "unresolved" if issues else "confirmed", reason=json.dumps(issues))
-                publish(self.output, self.task, self.state["artifacts"], self.facts.active(), self.state["evidence"])
-                atomic(self.output / "facts.json", {"facts": self.state["facts"], "evidence": self.state["evidence"]})
-                self.state["completed"] = True
+                self.finalize()
             self.state["stage"], self.state["attempt"] = stage + 1, 0
             self.save()
         return self.state
+
+    def audit_documents(self):
+        """Hook for the personal assignment's document audit."""
+
+    def finalize(self, status="completed"):
+        for kind in self.check_artifacts():
+            self.state["artifacts"].pop(kind, None)
+        publish(self.output, self.task, self.state["artifacts"], self.facts.active(), self.state["evidence"])
+        atomic(self.output / "facts.json", {"facts": self.state["facts"], "evidence": self.state["evidence"]})
+        self.state.update(completed=status == "completed", status=status)

@@ -1,0 +1,11 @@
+{
+  "qwen3.8-27b": {
+    "calls": 306,
+    "input": 398139,
+    "output": 75683,
+    "reasoning": 0,
+    "retries": 5,
+    "seconds": 21300.208999999988,
+    "missing_usage": 0
+  }
+}

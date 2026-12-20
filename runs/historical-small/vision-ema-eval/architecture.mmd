@@ -1,0 +1,10 @@
+flowchart TD
+  entry["entry: references/classification/train.py"]
+  config["config: True"]
+  data["data: torchvision.datasets.ImageFolder"]
+  model["model: ResNet18"]
+  output["output: stdout"]
+  %% run.model@1: [references/classification/train.py#L244-L278](https://github.com/pytorch/vision/blob/4174d08e42fb04453a373a1208bb086913347adf/references/classification/train.py#L244-L278)
+  entry -->|constructs | model
+  %% run.data@1, run.model@1: [references/classification/train.py#L146-L178](https://github.com/pytorch/vision/blob/4174d08e42fb04453a373a1208bb086913347adf/references/classification/train.py#L146-L178), [references/classification/train.py#L244-L278](https://github.com/pytorch/vision/blob/4174d08e42fb04453a373a1208bb086913347adf/references/classification/train.py#L244-L278)
+  data -->|passes | model

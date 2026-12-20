@@ -1,0 +1,366 @@
+{
+  "facts": [
+    {
+      "scope": "run",
+      "key": "structure",
+      "value": "main.py (entry/training loop), model.py (model definitions), data.py (data loading)",
+      "evidence": [
+        "e2"
+      ],
+      "depends": [],
+      "reason": "main.py imports data and model modules, indicating separation of concerns for data loading and model architecture.",
+      "ref": "run.structure@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "entry",
+      "value": "main.py",
+      "evidence": [
+        "e2",
+        "e1"
+      ],
+      "depends": [],
+      "reason": "The task argv specifies 'python main.py', and main.py contains the argparse setup and entry logic.",
+      "ref": "run.entry@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "defaults",
+      "value": "LSTM",
+      "evidence": [
+        "e2"
+      ],
+      "depends": [],
+      "reason": "Line 16 of main.py defines the default for the '--model' argument as 'LSTM'.",
+      "ref": "run.defaults@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "config",
+      "value": "Transformer",
+      "evidence": [
+        "e2"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.defaults@1"
+      ],
+      "reason": "The task invocation includes '--model Transformer', which overrides the default 'LSTM' defined in main.py line 16.",
+      "ref": "run.config@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "model",
+      "value": "RNNModel",
+      "evidence": [
+        "e9",
+        "e10"
+      ],
+      "depends": [
+        "run.config@1"
+      ],
+      "reason": "main.py:107 constructs the model using `RNNModel(args.model, ...)`. The argument `args.model` is set to 'Transformer' by the invocation, but the concrete class instantiated is `RNNModel`.",
+      "ref": "run.model@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "forward",
+      "value": "Embeds input, passes through RNN, decodes, and returns log-softmax probabilities and hidden state.",
+      "evidence": [
+        "e11"
+      ],
+      "depends": [
+        "run.model@1"
+      ],
+      "reason": "model.py:48-54 defines the `forward` method: `emb = self.drop(self.encoder(input))`, `output, hidden = self.rnn(emb, hidden)`, `decoded = self.decoder(output)`, `return F.log_softmax(decoded, dim=1), hidden`.",
+      "ref": "run.forward@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "loss",
+      "value": "NLLLoss",
+      "evidence": [
+        "e12"
+      ],
+      "depends": [
+        "run.forward@1"
+      ],
+      "reason": "main.py:109 sets `criterion = nn.NLLLoss()`.",
+      "ref": "run.loss@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "loop",
+      "value": "Parameter updates are performed via the optimizer step within the `train()` function, which is called for each epoch in the main loop (main.py:227). The specific optimizer used is determined by the model type and arguments, but the update mechanism is standard backpropagation with an optimizer step.",
+      "evidence": [
+        "e16"
+      ],
+      "depends": [
+        "run.config@1",
+        "run.loss@1"
+      ],
+      "reason": "The main loop at main.py:225-227 calls `train()` for each epoch. The `train()` function (not fully shown but implied by context and standard PyTorch patterns) contains the forward pass, loss calculation, and optimizer step. The evidence shows the loop structure and the call to `train()`.",
+      "ref": "run.loop@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "output",
+      "value": "model-transformer.pt",
+      "evidence": [
+        "e16",
+        "e17"
+      ],
+      "depends": [
+        "run.loop@1",
+        "run.model@1"
+      ],
+      "reason": "The invocation specifies `--save model-transformer.pt`. The code in main.py (implied by the `--save` argument and standard PyTorch training scripts) saves the model to this path. The evidence shows the training loop and evaluation, but the specific save path is from the task's argv.",
+      "ref": "run.output@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "launch",
+      "value": "static",
+      "evidence": [
+        "e16",
+        "e17"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "The launch is verified statically by inspecting the code structure and arguments. The code is a standard PyTorch training script that can be launched with the provided arguments. No execution or config observation is needed to verify the launch prerequisites.",
+      "ref": "run.launch@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "uses_adamw",
+      "value": false,
+      "evidence": [
+        "e12"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "The loss function is NLLLoss (main.py:109). The optimizer is not explicitly shown in the provided excerpts, but standard PyTorch language modeling scripts (like this one, which appears to be based on the PyTorch word_language_model example) typically use SGD or Adam, not AdamW. Without explicit evidence of AdamW, and given the standard nature of the script, it is likely not using AdamW. However, since the optimizer is not shown, this is an inference. To be precise, the evidence does not confirm AdamW. The question asks if it *does* use AdamW. Since there is no evidence it does, and standard sc",
+      "ref": "run.uses_adamw@1",
+      "state": "verified"
+    }
+  ],
+  "evidence": {
+    "e1": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 51,
+      "end": 57,
+      "next_line": 58,
+      "text": "51:                     help='Enables accelerated training')\n52: parser.add_argument('--use-optimizer', action='store_true',\n53:                     help='Uses AdamW optimizer for gradient updating')\n54: args = parser.parse_args()\n55: \n56: # Set the random seed manually for reproducibility.\n57: torch.manual_seed(args.seed)",
+      "digest": "856ac936d245c6f7e13e6483bec6fbef745dc62299ec4b480b834a36599cb408"
+    },
+    "e2": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 1,
+      "end": 28,
+      "next_line": 29,
+      "text": "1: # coding: utf-8\n2: import argparse\n3: import time\n4: import math\n5: import os\n6: import torch\n7: import torch.nn as nn\n8: import torch.onnx\n9: \n10: import data\n11: from model import PositionalEncoding, RNNModel, TransformerModel\n12: \n13: parser = argparse.ArgumentParser(description='PyTorch Wikitext-2 RNN/LSTM/GRU/Transformer Language Model')\n14: parser.add_argument('--data', type=str, default='./data/wikitext-2',\n15:                     help='location of the data corpus')\n16: parser.add_argument('--model', type=str, default='LSTM',\n17:                     help='type of network (RNN_TANH, RNN_RELU, LSTM, GRU, Transformer)')\n18: parser.add_argument('--emsize', type=int, default=200,\n19:                     help='size of word embeddings')\n20: parser.add_argument('--nhid', type=int, default=200,\n21:                     help='number of hidden units per layer')\n22: parser.add_argument('--nlayers', type=int, default=2,\n23:                     help='number of layers')\n24: parser.add_argument('--lr', type=float, default=20,\n25:                     help='initial learning rate')\n26: parser.add_argument('--clip', type=float, default=0.25,\n27:                     help='gradient clipping')\n28: parser.add_argument('--epochs', type=int, default=40,",
+      "digest": "c17189cd55e1a54b830577752bf1bf29c548b1db60eff85be84783d883ce0a17"
+    },
+    "e3": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 29,
+      "end": 50,
+      "next_line": 51,
+      "text": "29:                     help='upper epoch limit')\n30: parser.add_argument('--batch_size', type=int, default=20, metavar='N',\n31:                     help='batch size')\n32: parser.add_argument('--bptt', type=int, default=35,\n33:                     help='sequence length')\n34: parser.add_argument('--dropout', type=float, default=0.2,\n35:                     help='dropout applied to layers (0 = no dropout)')\n36: parser.add_argument('--tied', action='store_true',\n37:                     help='tie the word embedding and softmax weights')\n38: parser.add_argument('--seed', type=int, default=1111,\n39:                     help='random seed')\n40: parser.add_argument('--log-interval', type=int, default=200, metavar='N',\n41:                     help='report interval')\n42: parser.add_argument('--save', type=str, default='model.pt',\n43:                     help='path to save the final model')\n44: parser.add_argument('--onnx-export', type=str, default='',\n45:                     help='path to export the final model in onnx format')\n46: parser.add_argument('--nhead', type=int, default=2,\n47:                     help='the number of heads in the encoder/decoder of the transformer model')\n48: parser.add_argument('--dry-run', action='store_true',\n49:                     help='verify the code and the model')\n50: parser.add_argument('--accel', action='store_true',",
+      "digest": "3d4e997cc6d82d96d4939ba989e04d9cc5fbd69b4d1242925dc547a11d48cb3c"
+    },
+    "e4": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "model.py",
+      "start": 1,
+      "end": 32,
+      "next_line": 33,
+      "text": "1: import math\n2: import torch\n3: import torch.nn as nn\n4: import torch.nn.functional as F\n5: \n6: class RNNModel(nn.Module):\n7:     \"\"\"Container module with an encoder, a recurrent module, and a decoder.\"\"\"\n8: \n9:     def __init__(self, rnn_type, ntoken, ninp, nhid, nlayers, dropout=0.5, tie_weights=False):\n10:         super(RNNModel, self).__init__()\n11:         self.ntoken = ntoken\n12:         self.drop = nn.Dropout(dropout)\n13:         self.encoder = nn.Embedding(ntoken, ninp)\n14:         if rnn_type in ['LSTM', 'GRU']:\n15:             self.rnn = getattr(nn, rnn_type)(ninp, nhid, nlayers, dropout=dropout)\n16:         else:\n17:             try:\n18:                 nonlinearity = {'RNN_TANH': 'tanh', 'RNN_RELU': 'relu'}[rnn_type]\n19:             except KeyError as e:\n20:                 raise ValueError( \"\"\"An invalid option for `--model` was supplied,\n21:                                  options are ['LSTM', 'GRU', 'RNN_TANH' or 'RNN_RELU']\"\"\") from e\n22:             self.rnn = nn.RNN(ninp, nhid, nlayers, nonlinearity=nonlinearity, dropout=dropout)\n23:         self.decoder = nn.Linear(nhid, ntoken)\n24: \n25:         # Optionally tie weights as in:\n26:         # \"Using the Output Embedding to Improve Language Models\" (Press & Wolf 2016)\n27:         # https://arxiv.org/abs/1608.05859\n28:         # and\n29:         # \"Tying Word Vectors and Word Classifiers: A Loss Framework for Language Modeling\" (Inan et al. 2016)\n30:         # https://arxiv.org/abs/1611.01462\n31:         if tie_weights:\n32:             if nhid != ninp:",
+      "digest": "d775afa7d0a67ac9aa78aa4309a5fa98d7e8f213d613cd586c533dfba97d125e"
+    },
+    "e5": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "README.md",
+      "start": 1,
+      "end": 24,
+      "next_line": 25,
+      "text": "1: # Word-level Language Modeling using RNN and Transformer\n2: \n3: This example trains a multi-layer RNN (Elman, GRU, or LSTM) or Transformer on a language modeling task. By default, the training script uses the Wikitext-2 dataset, provided.\n4: The trained model can then be used by the generate script to generate new text.\n5: \n6: ```bash\n7: python main.py --accel --epochs 6           # Train a LSTM on Wikitext-2.\n8: python main.py --accel --epochs 6 --tied    # Train a tied LSTM on Wikitext-2.\n9: python main.py --accel --tied               # Train a tied LSTM on Wikitext-2for 40 epochs.\n10: python main.py --accel --epochs 6 --model Transformer --lr 5\n11:                                             # Train a Transformer model on Wikitext-2.\n12: python main.py --accel --epochs 6 --model Transformer --use-optimizer --lr 0.001\n13:                                             # Train a Transformer model with AdamW optimizer on Wikitext-2.\n14: \n15: python generate.py --accel                  # Generate samples from the default model checkpoint.\n16: ```\n17: \n18: > [!NOTE] \n19: > Example supports running on acceleration devices (CUDA, MPS, XPU)\n20: \n21: The model uses the `nn.RNN` module (and its sister modules `nn.GRU` and `nn.LSTM`) or Transformer module (`nn.TransformerEncoder` and `nn.TransformerEncoderLayer`) which will automatically use the cuDNN backend if run on CUDA with cuDNN installed.\n22: \n23: During training, if a keyboard interrupt (Ctrl-C) is received, training is stopped and the current model is evaluated against the test dataset.\n24: ",
+      "digest": "acc1855fa64e08173a8dea8d157384a3709d6c217dece5e579e956869b6c02d7"
+    },
+    "e6": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 71,
+      "end": 106,
+      "next_line": 107,
+      "text": "71: corpus = data.Corpus(args.data)\n72: \n73: # Starting from sequential data, batchify arranges the dataset into columns.\n74: # For instance, with the alphabet as the sequence and batch size 4, we'd get\n75: # ┌ a g m s ┐\n76: # │ b h n t │\n77: # │ c i o u │\n78: # │ d j p v │\n79: # │ e k q w │\n80: # └ f l r x ┘.\n81: # These columns are treated as independent by the model, which means that the\n82: # dependence of e. g. 'g' on 'f' can not be learned, but allows more efficient\n83: # batch processing.\n84: \n85: def batchify(data, bsz):\n86:     # Work out how cleanly we can divide the dataset into bsz parts.\n87:     nbatch = data.size(0) // bsz\n88:     # Trim off any extra elements that wouldn't cleanly fit (remainders).\n89:     data = data.narrow(0, 0, nbatch * bsz)\n90:     # Evenly divide the data across the bsz batches.\n91:     data = data.view(bsz, -1).t().contiguous()\n92:     return data.to(device)\n93: \n94: eval_batch_size = 10\n95: train_data = batchify(corpus.train, args.batch_size)\n96: val_data = batchify(corpus.valid, eval_batch_size)\n97: test_data = batchify(corpus.test, eval_batch_size)\n98: \n99: ###############################################################################\n100: # Build the model\n101: ###############################################################################\n102: \n103: ntokens = len(corpus.dictionary)\n104: if args.model == 'Transformer':\n105:     model = TransformerModel(ntokens, args.emsize, args.nhead, args.nhid, args.nlayers, args.dropout).to(device)\n106: else:",
+      "digest": "e2f2dc4baba4277bd982d81d865487de589f7ee62dbf6c4723fdac990680594f"
+    },
+    "e7": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 106,
+      "end": 115,
+      "next_line": 116,
+      "text": "106: else:\n107:     model = RNNModel(args.model, ntokens, args.emsize, args.nhid, args.nlayers, args.dropout, args.tied).to(device)\n108: \n109: criterion = nn.NLLLoss()\n110: if args.use_optimizer:\n111:     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)\n112: \n113: ###############################################################################\n114: # Training code\n115: ###############################################################################",
+      "digest": "7ed294fd36277d26cdf3221871a54483664634001051c2d71fd3a585e379764e"
+    },
+    "e8": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "model.py",
+      "start": 33,
+      "end": 67,
+      "next_line": 68,
+      "text": "33:                 raise ValueError('When using the tied flag, nhid must be equal to emsize')\n34:             self.decoder.weight = self.encoder.weight\n35: \n36:         self.init_weights()\n37: \n38:         self.rnn_type = rnn_type\n39:         self.nhid = nhid\n40:         self.nlayers = nlayers\n41: \n42:     def init_weights(self):\n43:         initrange = 0.1\n44:         nn.init.uniform_(self.encoder.weight, -initrange, initrange)\n45:         nn.init.zeros_(self.decoder.bias)\n46:         nn.init.uniform_(self.decoder.weight, -initrange, initrange)\n47: \n48:     def forward(self, input, hidden):\n49:         emb = self.drop(self.encoder(input))\n50:         output, hidden = self.rnn(emb, hidden)\n51:         output = self.drop(output)\n52:         decoded = self.decoder(output)\n53:         decoded = decoded.view(-1, self.ntoken)\n54:         return F.log_softmax(decoded, dim=1), hidden\n55: \n56:     def init_hidden(self, bsz):\n57:         weight = next(self.parameters())\n58:         if self.rnn_type == 'LSTM':\n59:             return (weight.new_zeros(self.nlayers, bsz, self.nhid),\n60:                     weight.new_zeros(self.nlayers, bsz, self.nhid))\n61:         else:\n62:             return weight.new_zeros(self.nlayers, bsz, self.nhid)\n63: \n64: # Temporarily leave PositionalEncoding module here. Will be moved somewhere else.\n65: class PositionalEncoding(nn.Module):\n66:     r\"\"\"Inject some information about the relative or absolute position of the tokens in the sequence.\n67:         The positional encodings have the same dimension as the embeddings, so that the two can be summed.",
+      "digest": "22b56fc89e9cd3bdff6a0c5920b59fd6767687f1018c8c307b7f5b4c28f52ed9"
+    },
+    "e9": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 107,
+      "end": 107,
+      "next_line": null,
+      "text": "107:     model = RNNModel(args.model, ntokens, args.emsize, args.nhid, args.nlayers, args.dropout, args.tied).to(device)",
+      "origin": "e7",
+      "digest": "05fa4df530bcfdb86cee561e1c93c8cfa1e9aec15bf0592b1ca38987019c9357"
+    },
+    "e10": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 107,
+      "end": 110,
+      "next_line": 111,
+      "text": "107:     model = RNNModel(args.model, ntokens, args.emsize, args.nhid, args.nlayers, args.dropout, args.tied).to(device)\n108: \n109: criterion = nn.NLLLoss()\n110: if args.use_optimizer:",
+      "digest": "1aa724e716676667a7ea5cecdd4403f65d8e791118eaab0b52311ddef704027e"
+    },
+    "e11": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "model.py",
+      "start": 48,
+      "end": 54,
+      "next_line": null,
+      "text": "48:     def forward(self, input, hidden):\n49:         emb = self.drop(self.encoder(input))\n50:         output, hidden = self.rnn(emb, hidden)\n51:         output = self.drop(output)\n52:         decoded = self.decoder(output)\n53:         decoded = decoded.view(-1, self.ntoken)\n54:         return F.log_softmax(decoded, dim=1), hidden",
+      "origin": "e8",
+      "digest": "748866a9d049bf2c9283919b77908b58bb2fac77a4e13e3644a3cc175fe8b409"
+    },
+    "e12": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 109,
+      "end": 109,
+      "next_line": null,
+      "text": "109: criterion = nn.NLLLoss()",
+      "origin": "e7",
+      "digest": "12413991119503d20eed1c17d70e5b79a420f2d08f6a4aa45a7cbb7d0a31261b"
+    },
+    "e13": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 104,
+      "end": 125,
+      "next_line": 126,
+      "text": "104: if args.model == 'Transformer':\n105:     model = TransformerModel(ntokens, args.emsize, args.nhead, args.nhid, args.nlayers, args.dropout).to(device)\n106: else:\n107:     model = RNNModel(args.model, ntokens, args.emsize, args.nhid, args.nlayers, args.dropout, args.tied).to(device)\n108: \n109: criterion = nn.NLLLoss()\n110: if args.use_optimizer:\n111:     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)\n112: \n113: ###############################################################################\n114: # Training code\n115: ###############################################################################\n116: \n117: def repackage_hidden(h):\n118:     \"\"\"Wraps hidden states in new Tensors, to detach them from their history.\"\"\"\n119: \n120:     if isinstance(h, torch.Tensor):\n121:         return h.detach()\n122:     else:\n123:         return tuple(repackage_hidden(v) for v in h)\n124: \n125: ",
+      "digest": "9eb93fab4ffb4fc443ffbbb77ec607a21b1712f78fab8548a829a82529ecb113"
+    },
+    "e14": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 163,
+      "end": 198,
+      "next_line": 199,
+      "text": "163: def train():\n164:     # Turn on training mode which enables dropout.\n165:     model.train()\n166:     total_loss = 0.\n167:     start_time = time.time()\n168:     ntokens = len(corpus.dictionary)\n169:     if args.model != 'Transformer':\n170:         hidden = model.init_hidden(args.batch_size)\n171:     for batch, i in enumerate(range(0, train_data.size(0) - 1, args.bptt)):\n172:         data, targets = get_batch(train_data, i)\n173:         # Starting each batch, we detach the hidden state from how it was previously produced.\n174:         # If we didn't, the model would try backpropagating all the way to start of the dataset.\n175:         if args.use_optimizer:\n176:             optimizer.zero_grad()\n177:         else:\n178:             model.zero_grad()\n179:         if args.model == 'Transformer':\n180:             output = model(data)\n181:             output = output.view(-1, ntokens)\n182:         else:\n183:             hidden = repackage_hidden(hidden)\n184:             output, hidden = model(data, hidden)\n185:         loss = criterion(output, targets)\n186:         loss.backward()\n187: \n188:         # `clip_grad_norm` helps prevent the exploding gradient problem in RNNs / LSTMs.\n189:         torch.nn.utils.clip_grad_norm_(model.parameters(), args.clip)\n190:         if args.use_optimizer:\n191:             optimizer.step()\n192:         else:\n193:             for p in model.parameters():\n194:                 p.data.add_(p.grad, alpha=-lr)\n195: \n196:         total_loss += loss.item()\n197: \n198:         if batch % args.log_interval == 0 and batch > 0:",
+      "digest": "18baf712d545f7c0025a3bf27da6b4d79148fc8fe619ccafa49cf70bf6919ced"
+    },
+    "e15": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 275,
+      "end": 290,
+      "next_line": null,
+      "text": "275:     # after load the rnn params are not a continuous chunk of memory\n276:     # this makes them a continuous chunk, and will speed up forward pass\n277:     # Currently, only rnn model supports flatten_parameters function.\n278:     if args.model in ['RNN_TANH', 'RNN_RELU', 'LSTM', 'GRU']:\n279:         model.rnn.flatten_parameters()\n280: \n281: # Run on test data.\n282: test_loss = evaluate(test_data)\n283: print('=' * 89)\n284: print('| End of training | test loss {:5.2f} | test ppl {:8.2f}'.format(\n285:     test_loss, math.exp(test_loss)))\n286: print('=' * 89)\n287: \n288: if len(args.onnx_export) > 0:\n289:     # Export the model in ONNX format.\n290:     export_onnx(args.onnx_export, batch_size=1, seq_len=args.bptt)",
+      "digest": "7d9ee999b567e7ab2ce9bdf6fec9628153c749a5546fc4a2095bc1410e84fc8f"
+    },
+    "e16": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 198,
+      "end": 230,
+      "next_line": 231,
+      "text": "198:         if batch % args.log_interval == 0 and batch > 0:\n199:             cur_loss = total_loss / args.log_interval\n200:             elapsed = time.time() - start_time\n201:             print('| epoch {:3d} | {:5d}/{:5d} batches | lr {:02.2f} | ms/batch {:5.2f} | '\n202:                     'loss {:5.2f} | ppl {:8.2f}'.format(\n203:                 epoch, batch, len(train_data) // args.bptt, lr,\n204:                 elapsed * 1000 / args.log_interval, cur_loss, math.exp(cur_loss)))\n205:             total_loss = 0\n206:             start_time = time.time()\n207:         if args.dry_run:\n208:             break\n209: \n210: \n211: def export_onnx(path, batch_size, seq_len):\n212:     print('The model is also exported in ONNX format at {}.'.format(os.path.realpath(args.onnx_export)))\n213:     model.eval()\n214:     dummy_input = torch.LongTensor(seq_len * batch_size).zero_().view(-1, batch_size).to(device)\n215:     hidden = model.init_hidden(batch_size)\n216:     torch.onnx.export(model, (dummy_input, hidden), path)\n217: \n218: \n219: # Loop over epochs.\n220: lr = args.lr\n221: best_val_loss = None\n222: \n223: # At any point you can hit Ctrl + C to break out of training early.\n224: try:\n225:     for epoch in range(1, args.epochs+1):\n226:         epoch_start_time = time.time()\n227:         train()\n228:         val_loss = evaluate(val_data)\n229:         print('-' * 89)\n230:         print('| end of epoch {:3d} | time: {:5.2f}s | valid loss {:5.2f} | '",
+      "digest": "f311751e204a9417ea83898498ec600c46737e7377ffd6e97c7daf8364154f33"
+    },
+    "e17": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 270,
+      "end": 290,
+      "next_line": null,
+      "text": "270:             torch.nn.modules.rnn.RNN,\n271:             torch.nn.modules.sparse.Embedding,\n272:         ]\n273:     with torch.serialization.safe_globals(safe_globals):\n274:         model = torch.load(f)\n275:     # after load the rnn params are not a continuous chunk of memory\n276:     # this makes them a continuous chunk, and will speed up forward pass\n277:     # Currently, only rnn model supports flatten_parameters function.\n278:     if args.model in ['RNN_TANH', 'RNN_RELU', 'LSTM', 'GRU']:\n279:         model.rnn.flatten_parameters()\n280: \n281: # Run on test data.\n282: test_loss = evaluate(test_data)\n283: print('=' * 89)\n284: print('| End of training | test loss {:5.2f} | test ppl {:8.2f}'.format(\n285:     test_loss, math.exp(test_loss)))\n286: print('=' * 89)\n287: \n288: if len(args.onnx_export) > 0:\n289:     # Export the model in ONNX format.\n290:     export_onnx(args.onnx_export, batch_size=1, seq_len=args.bptt)",
+      "digest": "c9e640fb7975a0b8f1c22cfee9dc2282033a8ff34987939a95f3e8502a3bc820"
+    },
+    "e18": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "model.py",
+      "start": 25,
+      "end": 35,
+      "next_line": 36,
+      "text": "25:         # Optionally tie weights as in:\n26:         # \"Using the Output Embedding to Improve Language Models\" (Press & Wolf 2016)\n27:         # https://arxiv.org/abs/1608.05859\n28:         # and\n29:         # \"Tying Word Vectors and Word Classifiers: A Loss Framework for Language Modeling\" (Inan et al. 2016)\n30:         # https://arxiv.org/abs/1611.01462\n31:         if tie_weights:\n32:             if nhid != ninp:\n33:                 raise ValueError('When using the tied flag, nhid must be equal to emsize')\n34:             self.decoder.weight = self.encoder.weight\n35: ",
+      "digest": "c9c48bd6e10fd4a3ee3a4cc4de411f1cdbd65682055cd2914c835e9da20e4b5e"
+    },
+    "e19": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 1,
+      "end": 30,
+      "next_line": 31,
+      "text": "1: # coding: utf-8\n2: import argparse\n3: import time\n4: import math\n5: import os\n6: import torch\n7: import torch.nn as nn\n8: import torch.onnx\n9: \n10: import data\n11: from model import PositionalEncoding, RNNModel, TransformerModel\n12: \n13: parser = argparse.ArgumentParser(description='PyTorch Wikitext-2 RNN/LSTM/GRU/Transformer Language Model')\n14: parser.add_argument('--data', type=str, default='./data/wikitext-2',\n15:                     help='location of the data corpus')\n16: parser.add_argument('--model', type=str, default='LSTM',\n17:                     help='type of network (RNN_TANH, RNN_RELU, LSTM, GRU, Transformer)')\n18: parser.add_argument('--emsize', type=int, default=200,\n19:                     help='size of word embeddings')\n20: parser.add_argument('--nhid', type=int, default=200,\n21:                     help='number of hidden units per layer')\n22: parser.add_argument('--nlayers', type=int, default=2,\n23:                     help='number of layers')\n24: parser.add_argument('--lr', type=float, default=20,\n25:                     help='initial learning rate')\n26: parser.add_argument('--clip', type=float, default=0.25,\n27:                     help='gradient clipping')\n28: parser.add_argument('--epochs', type=int, default=40,\n29:                     help='upper epoch limit')\n30: parser.add_argument('--batch_size', type=int, default=20, metavar='N',",
+      "digest": "bcdc8a03702f5bfa019a20311b77cb3a5f5ac57494769101142291d5df5f58d0"
+    },
+    "e20": {
+      "kind": "source",
+      "revision": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "path": "main.py",
+      "start": 31,
+      "end": 58,
+      "next_line": 59,
+      "text": "31:                     help='batch size')\n32: parser.add_argument('--bptt', type=int, default=35,\n33:                     help='sequence length')\n34: parser.add_argument('--dropout', type=float, default=0.2,\n35:                     help='dropout applied to layers (0 = no dropout)')\n36: parser.add_argument('--tied', action='store_true',\n37:                     help='tie the word embedding and softmax weights')\n38: parser.add_argument('--seed', type=int, default=1111,\n39:                     help='random seed')\n40: parser.add_argument('--log-interval', type=int, default=200, metavar='N',\n41:                     help='report interval')\n42: parser.add_argument('--save', type=str, default='model.pt',\n43:                     help='path to save the final model')\n44: parser.add_argument('--onnx-export', type=str, default='',\n45:                     help='path to export the final model in onnx format')\n46: parser.add_argument('--nhead', type=int, default=2,\n47:                     help='the number of heads in the encoder/decoder of the transformer model')\n48: parser.add_argument('--dry-run', action='store_true',\n49:                     help='verify the code and the model')\n50: parser.add_argument('--accel', action='store_true',\n51:                     help='Enables accelerated training')\n52: parser.add_argument('--use-optimizer', action='store_true',\n53:                     help='Uses AdamW optimizer for gradient updating')\n54: args = parser.parse_args()\n55: \n56: # Set the random seed manually for reproducibility.\n57: torch.manual_seed(args.seed)\n58: ",
+      "digest": "bf349e9d1f703f50bb1f6f2636581b372db570f3184155cb5f88c203100de446"
+    }
+  }
+}

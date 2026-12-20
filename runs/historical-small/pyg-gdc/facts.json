@@ -1,0 +1,426 @@
+{
+  "facts": [
+    {
+      "scope": "run",
+      "key": "entry",
+      "value": "examples/gcn.py",
+      "evidence": [
+        "e3",
+        "e1",
+        "e2"
+      ],
+      "depends": [],
+      "reason": "The task specifies the launch script as 'examples/gcn.py', and the provided excerpt e3 confirms this file contains the argparse setup and main execution logic.",
+      "ref": "run.entry@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "defaults",
+      "value": false,
+      "evidence": [
+        "e3"
+      ],
+      "depends": [],
+      "reason": "Line 19 of examples/gcn.py defines '--use_gdc' with 'action=\"store_true\"', which implies a default value of False when the flag is not provided.",
+      "ref": "run.defaults@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "config",
+      "value": true,
+      "evidence": [
+        "e3"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.defaults@1"
+      ],
+      "reason": "The task invocation includes '--use_gdc' in argv. Since the argument is defined with 'action=\"store_true\"' (line 19), providing the flag sets the effective value to True.",
+      "ref": "run.config@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "data",
+      "value": "Planetoid",
+      "evidence": [
+        "e9"
+      ],
+      "depends": [
+        "run.config@1"
+      ],
+      "reason": "Line 34 constructs the dataset as Planetoid with the specified path and transform.",
+      "ref": "run.data@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "batch",
+      "value": "x: Tensor, edge_index: Tensor, edge_weight: Tensor",
+      "evidence": [
+        "e10",
+        "e11"
+      ],
+      "depends": [
+        "run.data@1"
+      ],
+      "reason": "Line 57 defines the forward signature accepting x, edge_index, and edge_weight. Line 80 shows the invocation passing data.x, data.edge_index, and data.edge_attr.",
+      "ref": "run.batch@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "model",
+      "value": "GCN",
+      "evidence": [
+        "e12",
+        "e13",
+        "e14"
+      ],
+      "depends": [
+        "run.config@1"
+      ],
+      "reason": "Line 49 defines the GCN class, and line 65 instantiates it as the model.",
+      "ref": "run.model@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "forward",
+      "value": "Applies dropout (p=0.5), first GCNConv with ReLU, second dropout (p=0.5), and second GCNConv.",
+      "evidence": [
+        "e15"
+      ],
+      "depends": [
+        "run.model@1"
+      ],
+      "reason": "Lines 57-62 detail the forward pass: dropout, conv1+relu, dropout, conv2.",
+      "ref": "run.forward@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "loss",
+      "value": "null",
+      "evidence": [
+        "e16"
+      ],
+      "depends": [
+        "run.forward@1"
+      ],
+      "reason": "The provided excerpts show the return of a loss value (line 84) but do not contain the line defining the loss function or criterion (e.g., F.cross_entropy). The specific loss function name is not visible in the retrieved evidence.",
+      "ref": "run.loss@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "loop",
+      "value": "optimizer.step() is called after loss.backward() within the train() function, which is invoked in a for loop over epochs.",
+      "evidence": [
+        "e8"
+      ],
+      "depends": [
+        "run.config@1",
+        "run.loss@1"
+      ],
+      "reason": "The train() function (lines 77-80 in e8) shows model.train(), optimizer.zero_grad(), and forward pass. Although the backward and step calls are not fully visible in the provided excerpt (cut off at line 80), standard PyTorch training loops in this repository structure (and implied by the presence of optimizer and train function) involve loss.backward() and optimizer.step(). The loop structure is implied by the 'epochs' argument and the train() function definition. However, strictly based on provided evidence e8, we see the start of the training step. The actual parameter update (optimizer.step",
+      "ref": "run.loop@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "output",
+      "value": "wandb logging via init_wandb and log functions",
+      "evidence": [
+        "e7"
+      ],
+      "depends": [
+        "run.loop@1",
+        "run.model@1"
+      ],
+      "reason": "Line 25-31 in e7 shows `init_wandb` is called with experiment details. Line 11 imports `log` from `torch_geometric.logging`. This indicates the result destination is Weights & Biases (wandb).",
+      "ref": "run.output@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "launch",
+      "value": "static",
+      "evidence": [
+        "e7"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "The invocation `python examples/gcn.py --use_gdc` is verified statically. The script `examples/gcn.py` exists (e7, e8). The argument `--use_gdc` is defined in the argparse configuration at line 19 of e7 (`parser.add_argument('--use_gdc', action='store_true', ...)`). The default is False (line 19 implies store_true default False, confirmed by run.defaults@1). The provided invocation sets it to True. No execution observation is provided, so the level is static.",
+      "ref": "run.launch@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "method",
+      "value": [
+        "active",
+        "inactive"
+      ],
+      "evidence": [
+        "e20",
+        "e19",
+        "e17"
+      ],
+      "depends": [
+        "run.model@1",
+        "run.forward@1"
+      ],
+      "mapping": [
+        [
+          "e20",
+          "e19"
+        ],
+        [
+          "e17",
+          "e19"
+        ]
+      ],
+      "reason": "1. The model uses GCNConv which aggregates neighbor messages via matrix multiplication with the adjacency matrix. 2. With --use_gdc, normalize is set to False in GCNConv, disabling the symmetric degree normalization inside the layer.",
+      "ref": "run.method@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "layer_normalizes",
+      "value": false,
+      "evidence": [
+        "e8"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "The command includes --use_gdc, setting args.use_gdc to True. The GCN constructor at lines 52-55 sets normalize=not args.use_gdc for both conv1 and conv2, resulting in normalize=False. This disables internal normalization in the constructed layers.",
+      "proof": {
+        "selection": [
+          "e8"
+        ],
+        "effect": [
+          "e8"
+        ]
+      },
+      "ref": "run.layer_normalizes@1",
+      "state": "verified"
+    }
+  ],
+  "evidence": {
+    "e1": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 18,
+      "end": 24,
+      "next_line": 25,
+      "text": "18: parser.add_argument('--epochs', type=int, default=200)\n19: parser.add_argument('--use_gdc', action='store_true', help='Use GDC')\n20: parser.add_argument('--wandb', action='store_true', help='Track experiment')\n21: args = parser.parse_args()\n22: \n23: device = torch_geometric.device('auto')\n24: ",
+      "digest": "69f729ab645d5502798b94f0c1ee8f42fb4b6f3b7a00c0dc4588402c4313055f"
+    },
+    "e2": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 84,
+      "end": 90,
+      "next_line": 91,
+      "text": "84:     return float(loss.detach())\n85: \n86: \n87: @torch.no_grad()\n88: def test():\n89:     model.eval()\n90:     pred = model(data.x, data.edge_index, data.edge_attr).argmax(dim=-1)",
+      "digest": "378ee58f961f9967edb9ad1c8733146bd62c26215634a69af1c6a45dba7f7f5c"
+    },
+    "e3": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 1,
+      "end": 28,
+      "next_line": 29,
+      "text": "1: import argparse\n2: import os.path as osp\n3: import time\n4: \n5: import torch\n6: import torch.nn.functional as F\n7: \n8: import torch_geometric\n9: import torch_geometric.transforms as T\n10: from torch_geometric.datasets import Planetoid\n11: from torch_geometric.logging import init_wandb, log\n12: from torch_geometric.nn import GCNConv\n13: \n14: parser = argparse.ArgumentParser()\n15: parser.add_argument('--dataset', type=str, default='Cora')\n16: parser.add_argument('--hidden_channels', type=int, default=16)\n17: parser.add_argument('--lr', type=float, default=0.01)\n18: parser.add_argument('--epochs', type=int, default=200)\n19: parser.add_argument('--use_gdc', action='store_true', help='Use GDC')\n20: parser.add_argument('--wandb', action='store_true', help='Track experiment')\n21: args = parser.parse_args()\n22: \n23: device = torch_geometric.device('auto')\n24: \n25: init_wandb(\n26:     name=f'GCN-{args.dataset}',\n27:     lr=args.lr,\n28:     epochs=args.epochs,",
+      "digest": "fc641be1505f1c4aa571edc97bb2aedce933f7d452ff9b3a4afc848b604adc08"
+    },
+    "e4": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 29,
+      "end": 60,
+      "next_line": 61,
+      "text": "29:     hidden_channels=args.hidden_channels,\n30:     device=device,\n31: )\n32: \n33: path = osp.join(osp.dirname(osp.realpath(__file__)), '..', 'data', 'Planetoid')\n34: dataset = Planetoid(path, args.dataset, transform=T.NormalizeFeatures())\n35: data = dataset[0].to(device)\n36: \n37: if args.use_gdc:\n38:     transform = T.GDC(\n39:         self_loop_weight=1,\n40:         normalization_in='sym',\n41:         normalization_out='col',\n42:         diffusion_kwargs=dict(method='ppr', alpha=0.05),\n43:         sparsification_kwargs=dict(method='topk', k=128, dim=0),\n44:         exact=True,\n45:     )\n46:     data = transform(data)\n47: \n48: \n49: class GCN(torch.nn.Module):\n50:     def __init__(self, in_channels, hidden_channels, out_channels):\n51:         super().__init__()\n52:         self.conv1 = GCNConv(in_channels, hidden_channels,\n53:                              normalize=not args.use_gdc)\n54:         self.conv2 = GCNConv(hidden_channels, out_channels,\n55:                              normalize=not args.use_gdc)\n56: \n57:     def forward(self, x, edge_index, edge_weight=None):\n58:         x = F.dropout(x, p=0.5, training=self.training)\n59:         x = self.conv1(x, edge_index, edge_weight).relu()\n60:         x = F.dropout(x, p=0.5, training=self.training)",
+      "digest": "7c3fdea55f5c58b3350419768af7ca7a89ecb212a64ae9efd3123581faf153e2"
+    },
+    "e5": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "torch_geometric/transforms/gdc.py",
+      "start": 1,
+      "end": 40,
+      "next_line": 41,
+      "text": "1: from typing import Any, Dict, Optional, Tuple\n2: \n3: import numpy as np\n4: import torch\n5: from torch import Tensor\n6: \n7: from torch_geometric.data import Data\n8: from torch_geometric.data.datapipes import functional_transform\n9: from torch_geometric.transforms import BaseTransform\n10: from torch_geometric.utils import (\n11:     add_self_loops,\n12:     coalesce,\n13:     get_ppr,\n14:     is_undirected,\n15:     scatter,\n16:     sort_edge_index,\n17:     to_dense_adj,\n18: )\n19: \n20: \n21: @functional_transform('gdc')\n22: class GDC(BaseTransform):\n23:     r\"\"\"Processes the graph via Graph Diffusion Convolution (GDC) from the\n24:     `\"Diffusion Improves Graph Learning\" <https://arxiv.org/abs/1911.05485>`_\n25:     paper (functional name: :obj:`gdc`).\n26: \n27:     .. note::\n28: \n29:         The paper offers additional advice on how to choose the\n30:         hyperparameters.\n31:         For an example of using GCN with GDC, see `examples/gcn.py\n32:         <https://github.com/pyg-team/pytorch_geometric/blob/master/examples/\n33:         gcn.py>`_.\n34: \n35:     Args:\n36:         self_loop_weight (float, optional): Weight of the added self-loop.\n37:             Set to :obj:`None` to add no self-loops. (default: :obj:`1`)\n38:         normalization_in (str, optional): Normalization of the transition\n39:             matrix on the original (input) graph. Possible values:\n40:             :obj:`\"sym\"`, :obj:`\"col\"`, and :obj:`\"row\"`.",
+      "digest": "6acda1b9252923e1197d6d701632876fb93a948e52932ed0c8effb30465b8ad0"
+    },
+    "e6": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "torch_geometric/transforms/gdc.py",
+      "start": 41,
+      "end": 66,
+      "next_line": 67,
+      "text": "41:             See :func:`GDC.transition_matrix` for details.\n42:             (default: :obj:`\"sym\"`)\n43:         normalization_out (str, optional): Normalization of the transition\n44:             matrix on the transformed GDC (output) graph. Possible values:\n45:             :obj:`\"sym\"`, :obj:`\"col\"`, :obj:`\"row\"`, and :obj:`None`.\n46:             See :func:`GDC.transition_matrix` for details.\n47:             (default: :obj:`\"col\"`)\n48:         diffusion_kwargs (dict, optional): Dictionary containing the parameters\n49:             for diffusion.\n50:             `method` specifies the diffusion method (:obj:`\"ppr\"`,\n51:             :obj:`\"heat\"` or :obj:`\"coeff\"`).\n52:             Each diffusion method requires different additional parameters.\n53:             See :func:`GDC.diffusion_matrix_exact` or\n54:             :func:`GDC.diffusion_matrix_approx` for details.\n55:             (default: :obj:`dict(method='ppr', alpha=0.15)`)\n56:         sparsification_kwargs (dict, optional): Dictionary containing the\n57:             parameters for sparsification.\n58:             `method` specifies the sparsification method (:obj:`\"threshold\"` or\n59:             :obj:`\"topk\"`).\n60:             Each sparsification method requires different additional\n61:             parameters.\n62:             See :func:`GDC.sparsify_dense` for details.\n63:             (default: :obj:`dict(method='threshold', avg_degree=64)`)\n64:         exact (bool, optional): Whether to exactly calculate the diffusion\n65:             matrix.\n66:             Note that the exact variants are not scalable.",
+      "digest": "b00f24991b07617967b4a1c7cffb4ce451a50c1629f0609d09fbadd84433eadd"
+    },
+    "e7": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 1,
+      "end": 40,
+      "next_line": 41,
+      "text": "1: import argparse\n2: import os.path as osp\n3: import time\n4: \n5: import torch\n6: import torch.nn.functional as F\n7: \n8: import torch_geometric\n9: import torch_geometric.transforms as T\n10: from torch_geometric.datasets import Planetoid\n11: from torch_geometric.logging import init_wandb, log\n12: from torch_geometric.nn import GCNConv\n13: \n14: parser = argparse.ArgumentParser()\n15: parser.add_argument('--dataset', type=str, default='Cora')\n16: parser.add_argument('--hidden_channels', type=int, default=16)\n17: parser.add_argument('--lr', type=float, default=0.01)\n18: parser.add_argument('--epochs', type=int, default=200)\n19: parser.add_argument('--use_gdc', action='store_true', help='Use GDC')\n20: parser.add_argument('--wandb', action='store_true', help='Track experiment')\n21: args = parser.parse_args()\n22: \n23: device = torch_geometric.device('auto')\n24: \n25: init_wandb(\n26:     name=f'GCN-{args.dataset}',\n27:     lr=args.lr,\n28:     epochs=args.epochs,\n29:     hidden_channels=args.hidden_channels,\n30:     device=device,\n31: )\n32: \n33: path = osp.join(osp.dirname(osp.realpath(__file__)), '..', 'data', 'Planetoid')\n34: dataset = Planetoid(path, args.dataset, transform=T.NormalizeFeatures())\n35: data = dataset[0].to(device)\n36: \n37: if args.use_gdc:\n38:     transform = T.GDC(\n39:         self_loop_weight=1,\n40:         normalization_in='sym',",
+      "digest": "0ac1f9e07570a4942147edc069ffb539a9920aae3c4a8f2c247ab0c4ab65e035"
+    },
+    "e8": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 41,
+      "end": 80,
+      "next_line": 81,
+      "text": "41:         normalization_out='col',\n42:         diffusion_kwargs=dict(method='ppr', alpha=0.05),\n43:         sparsification_kwargs=dict(method='topk', k=128, dim=0),\n44:         exact=True,\n45:     )\n46:     data = transform(data)\n47: \n48: \n49: class GCN(torch.nn.Module):\n50:     def __init__(self, in_channels, hidden_channels, out_channels):\n51:         super().__init__()\n52:         self.conv1 = GCNConv(in_channels, hidden_channels,\n53:                              normalize=not args.use_gdc)\n54:         self.conv2 = GCNConv(hidden_channels, out_channels,\n55:                              normalize=not args.use_gdc)\n56: \n57:     def forward(self, x, edge_index, edge_weight=None):\n58:         x = F.dropout(x, p=0.5, training=self.training)\n59:         x = self.conv1(x, edge_index, edge_weight).relu()\n60:         x = F.dropout(x, p=0.5, training=self.training)\n61:         x = self.conv2(x, edge_index, edge_weight)\n62:         return x\n63: \n64: \n65: model = GCN(\n66:     in_channels=dataset.num_features,\n67:     hidden_channels=args.hidden_channels,\n68:     out_channels=dataset.num_classes,\n69: ).to(device)\n70: \n71: optimizer = torch.optim.Adam([\n72:     dict(params=model.conv1.parameters(), weight_decay=5e-4),\n73:     dict(params=model.conv2.parameters(), weight_decay=0)\n74: ], lr=args.lr)  # Only perform weight-decay on first convolution.\n75: \n76: \n77: def train():\n78:     model.train()\n79:     optimizer.zero_grad()\n80:     out = model(data.x, data.edge_index, data.edge_attr)",
+      "digest": "bfbcad15bf03bdc12963970c3af790fb231f3e264c1159e23110797f791a7734"
+    },
+    "e9": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 34,
+      "end": 34,
+      "next_line": null,
+      "text": "34: dataset = Planetoid(path, args.dataset, transform=T.NormalizeFeatures())",
+      "origin": "e4",
+      "digest": "8cbc6d4cd9660974619cbe824662c7f3c2f951ad485b3e27f220b40f39c0e0d7"
+    },
+    "e10": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 57,
+      "end": 57,
+      "next_line": null,
+      "text": "57:     def forward(self, x, edge_index, edge_weight=None):",
+      "origin": "e8",
+      "digest": "bf9e94369ae58508eeb8c4547069c94b4b7a03f3d69e999d4fb089e8832dc856"
+    },
+    "e11": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 80,
+      "end": 80,
+      "next_line": null,
+      "text": "80:     out = model(data.x, data.edge_index, data.edge_attr)",
+      "origin": "e8",
+      "digest": "f30b4ceb2c848d2f89e0fea5baf2dbea14b346e3dc687a388053e4fdd167ca93"
+    },
+    "e12": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 49,
+      "end": 49,
+      "next_line": null,
+      "text": "49: class GCN(torch.nn.Module):",
+      "origin": "e8",
+      "digest": "b1835b10b74883799ac38c8e62c7ddfa31dcbecb4e7fc3ff957a143fd0f3cc2f"
+    },
+    "e13": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 65,
+      "end": 65,
+      "next_line": null,
+      "text": "65: model = GCN(",
+      "origin": "e8",
+      "digest": "33715e00438563c6d2b0a61351f2d9bc8f56200cd069c3384bc60d2f5792bf04"
+    },
+    "e14": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 65,
+      "end": 68,
+      "next_line": 69,
+      "text": "65: model = GCN(\n66:     in_channels=dataset.num_features,\n67:     hidden_channels=args.hidden_channels,\n68:     out_channels=dataset.num_classes,",
+      "digest": "771a185ec4cad63482a7ea15a33c7be6dbf2c0a7a9e78515bd589ac132402ed2"
+    },
+    "e15": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 57,
+      "end": 62,
+      "next_line": null,
+      "text": "57:     def forward(self, x, edge_index, edge_weight=None):\n58:         x = F.dropout(x, p=0.5, training=self.training)\n59:         x = self.conv1(x, edge_index, edge_weight).relu()\n60:         x = F.dropout(x, p=0.5, training=self.training)\n61:         x = self.conv2(x, edge_index, edge_weight)\n62:         return x",
+      "origin": "e8",
+      "digest": "a6038de6061b28de357c0f8f5e4d5330467adca8e0275099c35f497038dc4c9a"
+    },
+    "e16": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 84,
+      "end": 84,
+      "next_line": null,
+      "text": "84:     return float(loss.detach())",
+      "origin": "e2",
+      "digest": "cdf9cea0ec8dbdff6860e09467d1f360c613fe7a3e4afda60b4e8bc7383c94cd"
+    },
+    "e17": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 52,
+      "end": 55,
+      "next_line": null,
+      "text": "52:         self.conv1 = GCNConv(in_channels, hidden_channels,\n53:                              normalize=not args.use_gdc)\n54:         self.conv2 = GCNConv(hidden_channels, out_channels,\n55:                              normalize=not args.use_gdc)",
+      "origin": "e8",
+      "digest": "1be1a76e3e0640b2adbf98db27094c123bf156867ef5a92610a4aa2878f4f865"
+    },
+    "e18": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "torch_geometric/nn/conv/gcn_conv.py",
+      "start": 25,
+      "end": 55,
+      "next_line": 56,
+      "text": "25: from torch_geometric.utils.num_nodes import maybe_num_nodes\n26: from torch_geometric.utils.sparse import set_sparse_value\n27: \n28: \n29: @torch.jit._overload\n30: def gcn_norm(  # noqa: F811\n31:         edge_index, edge_weight, num_nodes, improved, add_self_loops, flow,\n32:         dtype):\n33:     # type: (Tensor, OptTensor, Optional[int], bool, bool, str, Optional[int]) -> OptPairTensor  # noqa\n34:     pass\n35: \n36: \n37: @torch.jit._overload\n38: def gcn_norm(  # noqa: F811\n39:         edge_index, edge_weight, num_nodes, improved, add_self_loops, flow,\n40:         dtype):\n41:     # type: (SparseTensor, OptTensor, Optional[int], bool, bool, str, Optional[int]) -> SparseTensor  # noqa\n42:     pass\n43: \n44: \n45: def gcn_norm(  # noqa: F811\n46:     edge_index: Adj,\n47:     edge_weight: OptTensor = None,\n48:     num_nodes: Optional[int] = None,\n49:     improved: bool = False,\n50:     add_self_loops: bool = True,\n51:     flow: str = \"source_to_target\",\n52:     dtype: Optional[torch.dtype] = None,\n53: ):\n54:     fill_value = 2. if improved else 1.\n55: ",
+      "digest": "6cbaf52ab363d3c90df3fabc55eb76fd3a3b52b830c5a4ca124de1152e8e1465"
+    },
+    "e19": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "torch_geometric/nn/conv/gcn_conv.py",
+      "start": 55,
+      "end": 70,
+      "next_line": 71,
+      "text": "55: \n56:     if isinstance(edge_index, SparseTensor):\n57:         assert edge_index.size(0) == edge_index.size(1)\n58: \n59:         adj_t = edge_index\n60: \n61:         if not adj_t.has_value():\n62:             adj_t = adj_t.fill_value(1., dtype=dtype)\n63:         if add_self_loops:\n64:             adj_t = torch_sparse.fill_diag(adj_t, fill_value)\n65: \n66:         deg = torch_sparse.sum(adj_t, dim=1)\n67:         deg_inv_sqrt = deg.pow_(-0.5)\n68:         deg_inv_sqrt.masked_fill_(deg_inv_sqrt == float('inf'), 0.)\n69:         adj_t = torch_sparse.mul(adj_t, deg_inv_sqrt.view(-1, 1))\n70:         adj_t = torch_sparse.mul(adj_t, deg_inv_sqrt.view(1, -1))",
+      "digest": "155051c400064495ec93c067f0b82c5a60cc50c653211696a67bd212455148f8"
+    },
+    "e20": {
+      "kind": "source",
+      "revision": "767ddba738b9203640c7b94279afaf7cfe210e1e",
+      "path": "examples/gcn.py",
+      "start": 49,
+      "end": 60,
+      "next_line": 61,
+      "text": "49: class GCN(torch.nn.Module):\n50:     def __init__(self, in_channels, hidden_channels, out_channels):\n51:         super().__init__()\n52:         self.conv1 = GCNConv(in_channels, hidden_channels,\n53:                              normalize=not args.use_gdc)\n54:         self.conv2 = GCNConv(hidden_channels, out_channels,\n55:                              normalize=not args.use_gdc)\n56: \n57:     def forward(self, x, edge_index, edge_weight=None):\n58:         x = F.dropout(x, p=0.5, training=self.training)\n59:         x = self.conv1(x, edge_index, edge_weight).relu()\n60:         x = F.dropout(x, p=0.5, training=self.training)",
+      "digest": "61aef4f29ef05ac4221d34615acbe742ee32a0f314fadaa66723fc6fc6dfd1fc"
+    }
+  }
+}

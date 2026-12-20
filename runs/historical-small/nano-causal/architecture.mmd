@@ -1,0 +1,10 @@
+flowchart TD
+  entry["entry: train.py"]
+  config["config: 5"]
+  data["data: get_batch"]
+  model["model: GPT"]
+  output["output: out-shakespeare-char"]
+  %% run.model@1: [train.py#L147-L172](https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/train.py#L147-L172)
+  entry -->|constructs | model
+  %% run.data@1, run.model@1: [train.py#L115-L131](https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/train.py#L115-L131), [train.py#L147-L172](https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/train.py#L147-L172)
+  data -->|passes | model

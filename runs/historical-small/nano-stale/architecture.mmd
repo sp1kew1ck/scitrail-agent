@@ -1,0 +1,10 @@
+flowchart TD
+  entry["entry: train.py"]
+  config["config: 3"]
+  data["data: ShakespeareCharDataset"]
+  model["model: GPT"]
+  output["output: out/ckpt.pt"]
+  %% run.model@1: [train.py#L138-L165](https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/train.py#L138-L165)
+  entry -->|constructs | model
+  %% run.data@1: [config/train_shakespeare_char.py#L1-L37](https://github.com/karpathy/nanoGPT/blob/3adf61e154c3fe3fca428ad6bc3818b27a3b8291/config/train_shakespeare_char.py#L1-L37)
+  data -->|passes | model

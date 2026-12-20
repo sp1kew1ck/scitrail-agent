@@ -1,0 +1,10 @@
+flowchart TD
+  entry["entry: examples/gcn.py"]
+  config["config: True"]
+  data["data: Planetoid"]
+  model["model: GCN"]
+  output["output: wandb logging via init_wandb and log functions"]
+  %% run.model@1: [examples/gcn.py#L49-L49](https://github.com/pyg-team/pytorch_geometric/blob/767ddba738b9203640c7b94279afaf7cfe210e1e/examples/gcn.py#L49-L49), [examples/gcn.py#L65-L65](https://github.com/pyg-team/pytorch_geometric/blob/767ddba738b9203640c7b94279afaf7cfe210e1e/examples/gcn.py#L65-L65), [examples/gcn.py#L65-L68](https://github.com/pyg-team/pytorch_geometric/blob/767ddba738b9203640c7b94279afaf7cfe210e1e/examples/gcn.py#L65-L68)
+  entry -->|constructs | model
+  %% run.data@1, run.model@1: [examples/gcn.py#L34-L34](https://github.com/pyg-team/pytorch_geometric/blob/767ddba738b9203640c7b94279afaf7cfe210e1e/examples/gcn.py#L34-L34), [examples/gcn.py#L49-L49](https://github.com/pyg-team/pytorch_geometric/blob/767ddba738b9203640c7b94279afaf7cfe210e1e/examples/gcn.py#L49-L49), [examples/gcn.py#L65-L65](https://github.com/pyg-team/pytorch_geometric/blob/767ddba738b9203640c7b94279afaf7cfe210e1e/examples/gcn.py#L65-L65), [examples/gcn.py#L65-L68](https://github.com/pyg-team/pytorch_geometric/blob/767ddba738b9203640c7b94279afaf7cfe210e1e/examples/gcn.py#L65-L68)
+  data -->|passes | model

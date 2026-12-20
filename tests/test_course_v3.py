@@ -87,9 +87,9 @@ class ContractTests(unittest.TestCase):
         graph["nodes"][0]["role"] = "model"
         self.assertFalse(edge_passes(graph, rule, facts))
 
-    def test_rubric_is_private_and_tasks_keep_all_thirteen_cases(self):
+    def test_rubric_is_private_and_tasks_keep_all_fifteen_cases(self):
         tasks, rubric = load(INPUT), load(RUBRIC)
-        self.assertEqual(len(tasks), 13)
+        self.assertEqual(len(tasks), 15)
         self.assertEqual({row["id"] for row in tasks}, set(rubric))
         self.assertTrue(all(row["task"].get("claims") for row in tasks))
         for row in tasks:

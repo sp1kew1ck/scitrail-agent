@@ -1,0 +1,4699 @@
+{
+  "schema": "scitrail-generic-4",
+  "identity": "17ed9407bcdfbf59ccca44eee20dc5c83c9f25a1711b78579ae3f56873966be6",
+  "case": {
+    "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+    "source_url": "https://github.com/scikit-learn/scikit-learn",
+    "argv": [
+      "python",
+      "examples/ensemble/plot_gradient_boosting_early_stopping.py"
+    ],
+    "cwd": ".",
+    "focus": "early-stopping n_iter_no_change",
+    "paper": [
+      {
+        "source": "Friedman, Greedy Function Approximation, https://doi.org/10.1214/aos/1013203451",
+        "statement": "Gradient boosting fits an additive sequence of regression trees."
+      },
+      {
+        "source": "scikit-learn GradientBoostingRegressor early-stopping experiment",
+        "statement": "The early-stopping variant holds out internal validation data and stops after insufficient improvement."
+      }
+    ],
+    "question": "Trace the supplied invocation and answer each requested behavior using its actual path.",
+    "observations": {},
+    "focus_type": "integer",
+    "claims": {
+      "external_holdout": {
+        "question": "What fraction of the full dataset is reserved for external model comparison?",
+        "type": "number",
+        "step": 5
+      },
+      "internal_holdout": {
+        "question": "What fraction of the training split is held out inside the early-stop estimator?",
+        "type": "number",
+        "step": 6
+      }
+    }
+  },
+  "mode": "small",
+  "flash": "qwen4-max",
+  "protocol_fingerprint": "b1dd45b6733e8d5cefd04ea88d6262a26ca790b77bf592213a22090404b5cf96",
+  "invalidate": true,
+  "steps": [
+    {
+      "step": 1,
+      "key": "structure",
+      "state": "unresolved",
+      "refs": [],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "key": "entry",
+      "state": "confirmed",
+      "refs": [
+        "run.entry@1"
+      ],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "key": "defaults",
+      "state": "confirmed",
+      "refs": [
+        "run.defaults@1"
+      ],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "key": "config",
+      "state": "confirmed",
+      "refs": [
+        "run.config@1"
+      ],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "key": "data",
+      "state": "confirmed",
+      "refs": [
+        "run.data@1",
+        "run.external_holdout@1"
+      ],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "data",
+          "value": "fetch_california_housing",
+          "evidence": [
+            "e6",
+            "e7"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "The script imports and calls fetch_california_housing to load the dataset.",
+          "ref": "run.data@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "batch",
+          "value": "X_train, y_train",
+          "evidence": [
+            "e8",
+            "e9"
+          ],
+          "depends": [
+            "run.data@1"
+          ],
+          "reason": "Data is split into X_train, y_train and passed to the model constructor.",
+          "ref": "run.batch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "model",
+          "value": "GradientBoostingRegressor",
+          "evidence": [
+            "e10",
+            "e11"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "GradientBoostingRegressor is imported and instantiated.",
+          "ref": "run.model@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "forward",
+          "value": "Gradient boosting with early stopping",
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.model@1"
+          ],
+          "reason": "The model is configured with early stopping parameters.",
+          "ref": "run.forward@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loss",
+          "value": "squared_error",
+          "evidence": [
+            "e12"
+          ],
+          "depends": [
+            "run.forward@1"
+          ],
+          "reason": "mean_squared_error is imported, implying squared error loss for regression.",
+          "ref": "run.loss@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "external_holdout",
+          "value": 0.2,
+          "evidence": [
+            "e8"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "train_test_split uses test_size=0.2.",
+          "ref": "run.external_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": 0.1,
+          "evidence": [
+            "e13"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+          "proof": {
+            "selection": [
+              "e13"
+            ],
+            "effect": [
+              "e13"
+            ]
+          },
+          "ref": "run.internal_holdout@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "key": "batch",
+      "state": "confirmed",
+      "refs": [
+        "run.batch@1",
+        "run.internal_holdout@1"
+      ],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "data",
+          "value": "fetch_california_housing",
+          "evidence": [
+            "e6",
+            "e7"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "The script imports and calls fetch_california_housing to load the dataset.",
+          "ref": "run.data@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "batch",
+          "value": "X_train, y_train",
+          "evidence": [
+            "e8",
+            "e9"
+          ],
+          "depends": [
+            "run.data@1"
+          ],
+          "reason": "Data is split into X_train, y_train and passed to the model constructor.",
+          "ref": "run.batch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "model",
+          "value": "GradientBoostingRegressor",
+          "evidence": [
+            "e10",
+            "e11"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "GradientBoostingRegressor is imported and instantiated.",
+          "ref": "run.model@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "forward",
+          "value": "Gradient boosting with early stopping",
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.model@1"
+          ],
+          "reason": "The model is configured with early stopping parameters.",
+          "ref": "run.forward@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loss",
+          "value": "squared_error",
+          "evidence": [
+            "e12"
+          ],
+          "depends": [
+            "run.forward@1"
+          ],
+          "reason": "mean_squared_error is imported, implying squared error loss for regression.",
+          "ref": "run.loss@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "external_holdout",
+          "value": 0.2,
+          "evidence": [
+            "e8"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "train_test_split uses test_size=0.2.",
+          "ref": "run.external_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": 0.1,
+          "evidence": [
+            "e13"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+          "proof": {
+            "selection": [
+              "e13"
+            ],
+            "effect": [
+              "e13"
+            ]
+          },
+          "ref": "run.internal_holdout@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "key": "model",
+      "state": "confirmed",
+      "refs": [
+        "run.model@1"
+      ],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "data",
+          "value": "fetch_california_housing",
+          "evidence": [
+            "e6",
+            "e7"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "The script imports and calls fetch_california_housing to load the dataset.",
+          "ref": "run.data@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "batch",
+          "value": "X_train, y_train",
+          "evidence": [
+            "e8",
+            "e9"
+          ],
+          "depends": [
+            "run.data@1"
+          ],
+          "reason": "Data is split into X_train, y_train and passed to the model constructor.",
+          "ref": "run.batch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "model",
+          "value": "GradientBoostingRegressor",
+          "evidence": [
+            "e10",
+            "e11"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "GradientBoostingRegressor is imported and instantiated.",
+          "ref": "run.model@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "forward",
+          "value": "Gradient boosting with early stopping",
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.model@1"
+          ],
+          "reason": "The model is configured with early stopping parameters.",
+          "ref": "run.forward@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loss",
+          "value": "squared_error",
+          "evidence": [
+            "e12"
+          ],
+          "depends": [
+            "run.forward@1"
+          ],
+          "reason": "mean_squared_error is imported, implying squared error loss for regression.",
+          "ref": "run.loss@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "external_holdout",
+          "value": 0.2,
+          "evidence": [
+            "e8"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "train_test_split uses test_size=0.2.",
+          "ref": "run.external_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": 0.1,
+          "evidence": [
+            "e13"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+          "proof": {
+            "selection": [
+              "e13"
+            ],
+            "effect": [
+              "e13"
+            ]
+          },
+          "ref": "run.internal_holdout@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "key": "forward",
+      "state": "confirmed",
+      "refs": [
+        "run.forward@1"
+      ],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "data",
+          "value": "fetch_california_housing",
+          "evidence": [
+            "e6",
+            "e7"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "The script imports and calls fetch_california_housing to load the dataset.",
+          "ref": "run.data@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "batch",
+          "value": "X_train, y_train",
+          "evidence": [
+            "e8",
+            "e9"
+          ],
+          "depends": [
+            "run.data@1"
+          ],
+          "reason": "Data is split into X_train, y_train and passed to the model constructor.",
+          "ref": "run.batch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "model",
+          "value": "GradientBoostingRegressor",
+          "evidence": [
+            "e10",
+            "e11"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "GradientBoostingRegressor is imported and instantiated.",
+          "ref": "run.model@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "forward",
+          "value": "Gradient boosting with early stopping",
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.model@1"
+          ],
+          "reason": "The model is configured with early stopping parameters.",
+          "ref": "run.forward@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loss",
+          "value": "squared_error",
+          "evidence": [
+            "e12"
+          ],
+          "depends": [
+            "run.forward@1"
+          ],
+          "reason": "mean_squared_error is imported, implying squared error loss for regression.",
+          "ref": "run.loss@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "external_holdout",
+          "value": 0.2,
+          "evidence": [
+            "e8"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "train_test_split uses test_size=0.2.",
+          "ref": "run.external_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": 0.1,
+          "evidence": [
+            "e13"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+          "proof": {
+            "selection": [
+              "e13"
+            ],
+            "effect": [
+              "e13"
+            ]
+          },
+          "ref": "run.internal_holdout@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "key": "loss",
+      "state": "confirmed",
+      "refs": [
+        "run.loss@1"
+      ],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "data",
+          "value": "fetch_california_housing",
+          "evidence": [
+            "e6",
+            "e7"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "The script imports and calls fetch_california_housing to load the dataset.",
+          "ref": "run.data@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "batch",
+          "value": "X_train, y_train",
+          "evidence": [
+            "e8",
+            "e9"
+          ],
+          "depends": [
+            "run.data@1"
+          ],
+          "reason": "Data is split into X_train, y_train and passed to the model constructor.",
+          "ref": "run.batch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "model",
+          "value": "GradientBoostingRegressor",
+          "evidence": [
+            "e10",
+            "e11"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "GradientBoostingRegressor is imported and instantiated.",
+          "ref": "run.model@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "forward",
+          "value": "Gradient boosting with early stopping",
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.model@1"
+          ],
+          "reason": "The model is configured with early stopping parameters.",
+          "ref": "run.forward@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loss",
+          "value": "squared_error",
+          "evidence": [
+            "e12"
+          ],
+          "depends": [
+            "run.forward@1"
+          ],
+          "reason": "mean_squared_error is imported, implying squared error loss for regression.",
+          "ref": "run.loss@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "external_holdout",
+          "value": 0.2,
+          "evidence": [
+            "e8"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "train_test_split uses test_size=0.2.",
+          "ref": "run.external_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": 0.1,
+          "evidence": [
+            "e13"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+          "proof": {
+            "selection": [
+              "e13"
+            ],
+            "effect": [
+              "e13"
+            ]
+          },
+          "ref": "run.internal_holdout@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "key": "loop",
+      "state": "confirmed",
+      "refs": [
+        "run.loop@1"
+      ],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "data",
+          "value": "fetch_california_housing",
+          "evidence": [
+            "e6",
+            "e7"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "The script imports and calls fetch_california_housing to load the dataset.",
+          "ref": "run.data@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "batch",
+          "value": "X_train, y_train",
+          "evidence": [
+            "e8",
+            "e9"
+          ],
+          "depends": [
+            "run.data@1"
+          ],
+          "reason": "Data is split into X_train, y_train and passed to the model constructor.",
+          "ref": "run.batch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "model",
+          "value": "GradientBoostingRegressor",
+          "evidence": [
+            "e10",
+            "e11"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "GradientBoostingRegressor is imported and instantiated.",
+          "ref": "run.model@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "forward",
+          "value": "Gradient boosting with early stopping",
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.model@1"
+          ],
+          "reason": "The model is configured with early stopping parameters.",
+          "ref": "run.forward@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loss",
+          "value": "squared_error",
+          "evidence": [
+            "e12"
+          ],
+          "depends": [
+            "run.forward@1"
+          ],
+          "reason": "mean_squared_error is imported, implying squared error loss for regression.",
+          "ref": "run.loss@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "external_holdout",
+          "value": 0.2,
+          "evidence": [
+            "e8"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "train_test_split uses test_size=0.2.",
+          "ref": "run.external_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": 0.1,
+          "evidence": [
+            "e13"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+          "proof": {
+            "selection": [
+              "e13"
+            ],
+            "effect": [
+              "e13"
+            ]
+          },
+          "ref": "run.internal_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loop",
+          "value": "GradientBoostingRegressor.fit",
+          "evidence": [
+            "e14"
+          ],
+          "depends": [
+            "run.config@1",
+            "run.loss@1"
+          ],
+          "reason": "The script instantiates GradientBoostingRegressor and calls fit (implied by context of training comparison), which executes the boosting loop. Early stopping logic is internal to the estimator.",
+          "ref": "run.loop@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "output",
+          "value": "matplotlib.pyplot",
+          "evidence": [
+            "e15",
+            "e16"
+          ],
+          "depends": [
+            "run.loop@1",
+            "run.model@1"
+          ],
+          "reason": "The script imports matplotlib.pyplot and the docstring/comments indicate the purpose is to plot and compare performance, implying the output destination is a plot.",
+          "ref": "run.output@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "launch",
+          "value": "static",
+          "evidence": [
+            "e17"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "Static analysis confirms imports for time, matplotlib, and sklearn modules are present. No execution observation was provided to verify runtime success or environment availability.",
+          "ref": "run.launch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "method",
+          "value": [
+            "active",
+            "active"
+          ],
+          "evidence": [
+            "e20",
+            "e19",
+            "e18"
+          ],
+          "depends": [
+            "run.model@1",
+            "run.forward@1"
+          ],
+          "mapping": [
+            [
+              "e20"
+            ],
+            [
+              "e19",
+              "e18"
+            ]
+          ],
+          "reason": "1. The docstring for GradientBoostingRegressor explicitly states it builds an additive model in a forward stage-wise fashion where a regression tree is fit in each stage, confirming the method is applied. 2. The script instantiates GradientBoostingRegressor with validation_fraction=0.1 and n_iter_no_change=10. The documentation confirms that setting n_iter_no_change to a number sets aside validation_fraction of the training data as validation and terminates training when the validation score is not improving for that many iterations.",
+          "ref": "run.method@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "key": "output",
+      "state": "confirmed",
+      "refs": [
+        "run.output@1"
+      ],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "data",
+          "value": "fetch_california_housing",
+          "evidence": [
+            "e6",
+            "e7"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "The script imports and calls fetch_california_housing to load the dataset.",
+          "ref": "run.data@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "batch",
+          "value": "X_train, y_train",
+          "evidence": [
+            "e8",
+            "e9"
+          ],
+          "depends": [
+            "run.data@1"
+          ],
+          "reason": "Data is split into X_train, y_train and passed to the model constructor.",
+          "ref": "run.batch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "model",
+          "value": "GradientBoostingRegressor",
+          "evidence": [
+            "e10",
+            "e11"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "GradientBoostingRegressor is imported and instantiated.",
+          "ref": "run.model@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "forward",
+          "value": "Gradient boosting with early stopping",
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.model@1"
+          ],
+          "reason": "The model is configured with early stopping parameters.",
+          "ref": "run.forward@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loss",
+          "value": "squared_error",
+          "evidence": [
+            "e12"
+          ],
+          "depends": [
+            "run.forward@1"
+          ],
+          "reason": "mean_squared_error is imported, implying squared error loss for regression.",
+          "ref": "run.loss@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "external_holdout",
+          "value": 0.2,
+          "evidence": [
+            "e8"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "train_test_split uses test_size=0.2.",
+          "ref": "run.external_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": 0.1,
+          "evidence": [
+            "e13"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+          "proof": {
+            "selection": [
+              "e13"
+            ],
+            "effect": [
+              "e13"
+            ]
+          },
+          "ref": "run.internal_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loop",
+          "value": "GradientBoostingRegressor.fit",
+          "evidence": [
+            "e14"
+          ],
+          "depends": [
+            "run.config@1",
+            "run.loss@1"
+          ],
+          "reason": "The script instantiates GradientBoostingRegressor and calls fit (implied by context of training comparison), which executes the boosting loop. Early stopping logic is internal to the estimator.",
+          "ref": "run.loop@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "output",
+          "value": "matplotlib.pyplot",
+          "evidence": [
+            "e15",
+            "e16"
+          ],
+          "depends": [
+            "run.loop@1",
+            "run.model@1"
+          ],
+          "reason": "The script imports matplotlib.pyplot and the docstring/comments indicate the purpose is to plot and compare performance, implying the output destination is a plot.",
+          "ref": "run.output@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "launch",
+          "value": "static",
+          "evidence": [
+            "e17"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "Static analysis confirms imports for time, matplotlib, and sklearn modules are present. No execution observation was provided to verify runtime success or environment availability.",
+          "ref": "run.launch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "method",
+          "value": [
+            "active",
+            "active"
+          ],
+          "evidence": [
+            "e20",
+            "e19",
+            "e18"
+          ],
+          "depends": [
+            "run.model@1",
+            "run.forward@1"
+          ],
+          "mapping": [
+            [
+              "e20"
+            ],
+            [
+              "e19",
+              "e18"
+            ]
+          ],
+          "reason": "1. The docstring for GradientBoostingRegressor explicitly states it builds an additive model in a forward stage-wise fashion where a regression tree is fit in each stage, confirming the method is applied. 2. The script instantiates GradientBoostingRegressor with validation_fraction=0.1 and n_iter_no_change=10. The documentation confirms that setting n_iter_no_change to a number sets aside validation_fraction of the training data as validation and terminates training when the validation score is not improving for that many iterations.",
+          "ref": "run.method@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "key": "method",
+      "state": "confirmed",
+      "refs": [
+        "run.method@1"
+      ],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "data",
+          "value": "fetch_california_housing",
+          "evidence": [
+            "e6",
+            "e7"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "The script imports and calls fetch_california_housing to load the dataset.",
+          "ref": "run.data@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "batch",
+          "value": "X_train, y_train",
+          "evidence": [
+            "e8",
+            "e9"
+          ],
+          "depends": [
+            "run.data@1"
+          ],
+          "reason": "Data is split into X_train, y_train and passed to the model constructor.",
+          "ref": "run.batch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "model",
+          "value": "GradientBoostingRegressor",
+          "evidence": [
+            "e10",
+            "e11"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "GradientBoostingRegressor is imported and instantiated.",
+          "ref": "run.model@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "forward",
+          "value": "Gradient boosting with early stopping",
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.model@1"
+          ],
+          "reason": "The model is configured with early stopping parameters.",
+          "ref": "run.forward@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loss",
+          "value": "squared_error",
+          "evidence": [
+            "e12"
+          ],
+          "depends": [
+            "run.forward@1"
+          ],
+          "reason": "mean_squared_error is imported, implying squared error loss for regression.",
+          "ref": "run.loss@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "external_holdout",
+          "value": 0.2,
+          "evidence": [
+            "e8"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "train_test_split uses test_size=0.2.",
+          "ref": "run.external_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": 0.1,
+          "evidence": [
+            "e13"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+          "proof": {
+            "selection": [
+              "e13"
+            ],
+            "effect": [
+              "e13"
+            ]
+          },
+          "ref": "run.internal_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loop",
+          "value": "GradientBoostingRegressor.fit",
+          "evidence": [
+            "e14"
+          ],
+          "depends": [
+            "run.config@1",
+            "run.loss@1"
+          ],
+          "reason": "The script instantiates GradientBoostingRegressor and calls fit (implied by context of training comparison), which executes the boosting loop. Early stopping logic is internal to the estimator.",
+          "ref": "run.loop@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "output",
+          "value": "matplotlib.pyplot",
+          "evidence": [
+            "e15",
+            "e16"
+          ],
+          "depends": [
+            "run.loop@1",
+            "run.model@1"
+          ],
+          "reason": "The script imports matplotlib.pyplot and the docstring/comments indicate the purpose is to plot and compare performance, implying the output destination is a plot.",
+          "ref": "run.output@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "launch",
+          "value": "static",
+          "evidence": [
+            "e17"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "Static analysis confirms imports for time, matplotlib, and sklearn modules are present. No execution observation was provided to verify runtime success or environment availability.",
+          "ref": "run.launch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "method",
+          "value": [
+            "active",
+            "active"
+          ],
+          "evidence": [
+            "e20",
+            "e19",
+            "e18"
+          ],
+          "depends": [
+            "run.model@1",
+            "run.forward@1"
+          ],
+          "mapping": [
+            [
+              "e20"
+            ],
+            [
+              "e19",
+              "e18"
+            ]
+          ],
+          "reason": "1. The docstring for GradientBoostingRegressor explicitly states it builds an additive model in a forward stage-wise fashion where a regression tree is fit in each stage, confirming the method is applied. 2. The script instantiates GradientBoostingRegressor with validation_fraction=0.1 and n_iter_no_change=10. The documentation confirms that setting n_iter_no_change to a number sets aside validation_fraction of the training data as validation and terminates training when the validation score is not improving for that many iterations.",
+          "ref": "run.method@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "key": "launch",
+      "state": "confirmed",
+      "refs": [
+        "run.launch@1"
+      ],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "data",
+          "value": "fetch_california_housing",
+          "evidence": [
+            "e6",
+            "e7"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "The script imports and calls fetch_california_housing to load the dataset.",
+          "ref": "run.data@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "batch",
+          "value": "X_train, y_train",
+          "evidence": [
+            "e8",
+            "e9"
+          ],
+          "depends": [
+            "run.data@1"
+          ],
+          "reason": "Data is split into X_train, y_train and passed to the model constructor.",
+          "ref": "run.batch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "model",
+          "value": "GradientBoostingRegressor",
+          "evidence": [
+            "e10",
+            "e11"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "GradientBoostingRegressor is imported and instantiated.",
+          "ref": "run.model@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "forward",
+          "value": "Gradient boosting with early stopping",
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.model@1"
+          ],
+          "reason": "The model is configured with early stopping parameters.",
+          "ref": "run.forward@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loss",
+          "value": "squared_error",
+          "evidence": [
+            "e12"
+          ],
+          "depends": [
+            "run.forward@1"
+          ],
+          "reason": "mean_squared_error is imported, implying squared error loss for regression.",
+          "ref": "run.loss@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "external_holdout",
+          "value": 0.2,
+          "evidence": [
+            "e8"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "train_test_split uses test_size=0.2.",
+          "ref": "run.external_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": 0.1,
+          "evidence": [
+            "e13"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+          "proof": {
+            "selection": [
+              "e13"
+            ],
+            "effect": [
+              "e13"
+            ]
+          },
+          "ref": "run.internal_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loop",
+          "value": "GradientBoostingRegressor.fit",
+          "evidence": [
+            "e14"
+          ],
+          "depends": [
+            "run.config@1",
+            "run.loss@1"
+          ],
+          "reason": "The script instantiates GradientBoostingRegressor and calls fit (implied by context of training comparison), which executes the boosting loop. Early stopping logic is internal to the estimator.",
+          "ref": "run.loop@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "output",
+          "value": "matplotlib.pyplot",
+          "evidence": [
+            "e15",
+            "e16"
+          ],
+          "depends": [
+            "run.loop@1",
+            "run.model@1"
+          ],
+          "reason": "The script imports matplotlib.pyplot and the docstring/comments indicate the purpose is to plot and compare performance, implying the output destination is a plot.",
+          "ref": "run.output@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "launch",
+          "value": "static",
+          "evidence": [
+            "e17"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "Static analysis confirms imports for time, matplotlib, and sklearn modules are present. No execution observation was provided to verify runtime success or environment availability.",
+          "ref": "run.launch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "method",
+          "value": [
+            "active",
+            "active"
+          ],
+          "evidence": [
+            "e20",
+            "e19",
+            "e18"
+          ],
+          "depends": [
+            "run.model@1",
+            "run.forward@1"
+          ],
+          "mapping": [
+            [
+              "e20"
+            ],
+            [
+              "e19",
+              "e18"
+            ]
+          ],
+          "reason": "1. The docstring for GradientBoostingRegressor explicitly states it builds an additive model in a forward stage-wise fashion where a regression tree is fit in each stage, confirming the method is applied. 2. The script instantiates GradientBoostingRegressor with validation_fraction=0.1 and n_iter_no_change=10. The documentation confirms that setting n_iter_no_change to a number sets aside validation_fraction of the training data as validation and terminates training when the validation score is not improving for that many iterations.",
+          "ref": "run.method@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "key": "artifacts",
+      "state": "confirmed",
+      "refs": [],
+      "reason": null,
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "data",
+          "value": "fetch_california_housing",
+          "evidence": [
+            "e6",
+            "e7"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "The script imports and calls fetch_california_housing to load the dataset.",
+          "ref": "run.data@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "batch",
+          "value": "X_train, y_train",
+          "evidence": [
+            "e8",
+            "e9"
+          ],
+          "depends": [
+            "run.data@1"
+          ],
+          "reason": "Data is split into X_train, y_train and passed to the model constructor.",
+          "ref": "run.batch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "model",
+          "value": "GradientBoostingRegressor",
+          "evidence": [
+            "e10",
+            "e11"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "GradientBoostingRegressor is imported and instantiated.",
+          "ref": "run.model@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "forward",
+          "value": "Gradient boosting with early stopping",
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.model@1"
+          ],
+          "reason": "The model is configured with early stopping parameters.",
+          "ref": "run.forward@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loss",
+          "value": "squared_error",
+          "evidence": [
+            "e12"
+          ],
+          "depends": [
+            "run.forward@1"
+          ],
+          "reason": "mean_squared_error is imported, implying squared error loss for regression.",
+          "ref": "run.loss@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "external_holdout",
+          "value": 0.2,
+          "evidence": [
+            "e8"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "train_test_split uses test_size=0.2.",
+          "ref": "run.external_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": 0.1,
+          "evidence": [
+            "e13"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+          "proof": {
+            "selection": [
+              "e13"
+            ],
+            "effect": [
+              "e13"
+            ]
+          },
+          "ref": "run.internal_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loop",
+          "value": "GradientBoostingRegressor.fit",
+          "evidence": [
+            "e14"
+          ],
+          "depends": [
+            "run.config@1",
+            "run.loss@1"
+          ],
+          "reason": "The script instantiates GradientBoostingRegressor and calls fit (implied by context of training comparison), which executes the boosting loop. Early stopping logic is internal to the estimator.",
+          "ref": "run.loop@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "output",
+          "value": "matplotlib.pyplot",
+          "evidence": [
+            "e15",
+            "e16"
+          ],
+          "depends": [
+            "run.loop@1",
+            "run.model@1"
+          ],
+          "reason": "The script imports matplotlib.pyplot and the docstring/comments indicate the purpose is to plot and compare performance, implying the output destination is a plot.",
+          "ref": "run.output@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "launch",
+          "value": "static",
+          "evidence": [
+            "e17"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "Static analysis confirms imports for time, matplotlib, and sklearn modules are present. No execution observation was provided to verify runtime success or environment availability.",
+          "ref": "run.launch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "method",
+          "value": [
+            "active",
+            "active"
+          ],
+          "evidence": [
+            "e20",
+            "e19",
+            "e18"
+          ],
+          "depends": [
+            "run.model@1",
+            "run.forward@1"
+          ],
+          "mapping": [
+            [
+              "e20"
+            ],
+            [
+              "e19",
+              "e18"
+            ]
+          ],
+          "reason": "1. The docstring for GradientBoostingRegressor explicitly states it builds an additive model in a forward stage-wise fashion where a regression tree is fit in each stage, confirming the method is applied. 2. The script instantiates GradientBoostingRegressor with validation_fraction=0.1 and n_iter_no_change=10. The documentation confirms that setting n_iter_no_change to a number sets aside validation_fraction of the training data as validation and terminates training when the validation score is not improving for that many iterations.",
+          "ref": "run.method@1",
+          "state": "verified"
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "key": "audit",
+      "state": "confirmed",
+      "refs": [],
+      "reason": "{}",
+      "active": [
+        {
+          "scope": "run",
+          "key": "entry",
+          "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "evidence": [
+            "e1"
+          ],
+          "depends": [],
+          "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+          "ref": "run.entry@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "defaults",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [],
+          "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+          "ref": "run.defaults@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "config",
+          "value": 10,
+          "evidence": [
+            "e5"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.defaults@1"
+          ],
+          "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+          "ref": "run.config@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "data",
+          "value": "fetch_california_housing",
+          "evidence": [
+            "e6",
+            "e7"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "The script imports and calls fetch_california_housing to load the dataset.",
+          "ref": "run.data@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "batch",
+          "value": "X_train, y_train",
+          "evidence": [
+            "e8",
+            "e9"
+          ],
+          "depends": [
+            "run.data@1"
+          ],
+          "reason": "Data is split into X_train, y_train and passed to the model constructor.",
+          "ref": "run.batch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "model",
+          "value": "GradientBoostingRegressor",
+          "evidence": [
+            "e10",
+            "e11"
+          ],
+          "depends": [
+            "run.config@1"
+          ],
+          "reason": "GradientBoostingRegressor is imported and instantiated.",
+          "ref": "run.model@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "forward",
+          "value": "Gradient boosting with early stopping",
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.model@1"
+          ],
+          "reason": "The model is configured with early stopping parameters.",
+          "ref": "run.forward@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loss",
+          "value": "squared_error",
+          "evidence": [
+            "e12"
+          ],
+          "depends": [
+            "run.forward@1"
+          ],
+          "reason": "mean_squared_error is imported, implying squared error loss for regression.",
+          "ref": "run.loss@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "external_holdout",
+          "value": 0.2,
+          "evidence": [
+            "e8"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "train_test_split uses test_size=0.2.",
+          "ref": "run.external_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": 0.1,
+          "evidence": [
+            "e13"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+          "proof": {
+            "selection": [
+              "e13"
+            ],
+            "effect": [
+              "e13"
+            ]
+          },
+          "ref": "run.internal_holdout@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "loop",
+          "value": "GradientBoostingRegressor.fit",
+          "evidence": [
+            "e14"
+          ],
+          "depends": [
+            "run.config@1",
+            "run.loss@1"
+          ],
+          "reason": "The script instantiates GradientBoostingRegressor and calls fit (implied by context of training comparison), which executes the boosting loop. Early stopping logic is internal to the estimator.",
+          "ref": "run.loop@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "output",
+          "value": "matplotlib.pyplot",
+          "evidence": [
+            "e15",
+            "e16"
+          ],
+          "depends": [
+            "run.loop@1",
+            "run.model@1"
+          ],
+          "reason": "The script imports matplotlib.pyplot and the docstring/comments indicate the purpose is to plot and compare performance, implying the output destination is a plot.",
+          "ref": "run.output@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "launch",
+          "value": "static",
+          "evidence": [
+            "e17"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "Static analysis confirms imports for time, matplotlib, and sklearn modules are present. No execution observation was provided to verify runtime success or environment availability.",
+          "ref": "run.launch@1",
+          "state": "verified"
+        },
+        {
+          "scope": "run",
+          "key": "method",
+          "value": [
+            "active",
+            "active"
+          ],
+          "evidence": [
+            "e20",
+            "e19",
+            "e18"
+          ],
+          "depends": [
+            "run.model@1",
+            "run.forward@1"
+          ],
+          "mapping": [
+            [
+              "e20"
+            ],
+            [
+              "e19",
+              "e18"
+            ]
+          ],
+          "reason": "1. The docstring for GradientBoostingRegressor explicitly states it builds an additive model in a forward stage-wise fashion where a regression tree is fit in each stage, confirming the method is applied. 2. The script instantiates GradientBoostingRegressor with validation_fraction=0.1 and n_iter_no_change=10. The documentation confirms that setting n_iter_no_change to a number sets aside validation_fraction of the training data as validation and terminates training when the validation score is not improving for that many iterations.",
+          "ref": "run.method@1",
+          "state": "verified"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "role": "explorer",
+      "stage": 0,
+      "visible": [
+        "e1"
+      ],
+      "request_digest": "8794438f1a3d28a100076d87e353098a9f864380694f99bc20f35e0c329e3cdb",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 193,
+        "prompt_tokens": 1235,
+        "total_tokens": 1428,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      },
+      "seconds": 83.188,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"actions\": [\n    {\n      \"tool\": \"read_file\",\n      \"args\": {\n        \"path\": \"examples/ensemble/plot_gradient_boosting_early_stopping.py\",\n        \"start\": 29,\n        \"end\": 100\n      }\n    },\n    {\n      \"tool\": \"read_file\",\n      \"args\": {\n        \"path\": \"sklearn/ensemble/_gb.py\",\n        \"start\": 1270,\n        \"end\": 1320\n      }\n    },\n    {\n      \"tool\": \"read_file\",\n      \"args\": {\n        \"path\": \"sklearn/ensemble/_gb.py\",\n        \"start\": 1890,\n        \"end\": 1950\n      }\n    }\n  ]\n}"
+    },
+    {
+      "role": "explorer",
+      "stage": 0,
+      "visible": [
+        "e2",
+        "e3"
+      ],
+      "request_digest": "0edcde99b9eb3fc523a9d67ccdf40376664b51d81890712c19a41229050e151d",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 129,
+        "prompt_tokens": 1341,
+        "total_tokens": 1470,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      },
+      "seconds": 64.765,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"actions\": [\n    {\n      \"tool\": \"read_file\",\n      \"args\": {\n        \"path\": \"examples/ensemble/plot_gradient_boosting_early_stopping.py\",\n        \"start\": 68,\n        \"end\": 100\n      }\n    },\n    {\n      \"tool\": \"search\",\n      \"args\": {\n        \"query\": \"n_iter_no_change\",\n        \"prefix\": \"sklearn/ensemble/_gb.py\",\n        \"symbols\": []\n      }\n    }\n  ]\n}"
+    },
+    {
+      "role": "explorer",
+      "stage": 0,
+      "visible": [
+        "e5",
+        "e1"
+      ],
+      "request_digest": "2c8ee829e579c30cdf2d09d7083c6aa1ada681d9afa416e033c9659eb9700a32",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 286,
+        "prompt_tokens": 1305,
+        "total_tokens": 1591,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      },
+      "seconds": 42.891,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"facts\": [\n    {\n      \"key\": \"entry\",\n      \"value\": \"examples/ensemble/plot_gradient_boosting_early_stopping.py\",\n      \"evidence\": [\n        \"e1\"\n      ],\n      \"depends\": [],\n      \"reason\": \"The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.\"\n    },\n    {\n      \"key\": \"defaults\",\n      \"value\": \"10\",\n      \"evidence\": [\n        \"e5\"\n      ],\n      \"depends\": [],\n      \"reason\": \"Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.\"\n    },\n    {\n      \"key\": \"config\",\n      \"value\": \"10\",\n      \"evidence\": [\n        \"e5\"\n      ],\n      \"depends\": [],\n      \"reason\": \"The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.\"\n    }\n  ]\n}"
+    },
+    {
+      "role": "explorer",
+      "stage": 1,
+      "visible": [],
+      "request_digest": "ad77cbf44fccc2c80c9146a1f9b8b8f96eb5f9f7b187b48c05d939ad40a3cfb6",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 1113,
+        "total_tokens": 1187,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      },
+      "seconds": 35.016,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"actions\": [\n    {\n      \"tool\": \"read_file\",\n      \"args\": {\n        \"path\": \"examples/ensemble/plot_gradient_boosting_early_stopping.py\",\n        \"start\": 1,\n        \"end\": 100\n      }\n    }\n  ]\n}"
+    },
+    {
+      "role": "explorer",
+      "stage": 1,
+      "visible": [
+        "e1"
+      ],
+      "request_digest": "1b4c3359a14d96ed9f22e589968aa00a075421478c763078d6d7f9ecc8a39cef",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 1442,
+        "total_tokens": 1516,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      },
+      "seconds": 35.109,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"actions\": [\n    {\n      \"tool\": \"read_file\",\n      \"args\": {\n        \"path\": \"examples/ensemble/plot_gradient_boosting_early_stopping.py\",\n        \"start\": 29,\n        \"end\": 80\n      }\n    }\n  ]\n}"
+    },
+    {
+      "role": "explorer",
+      "stage": 1,
+      "visible": [
+        "e2",
+        "e1"
+      ],
+      "request_digest": "287867a87463be2680a2bff0406820561f0e94dab1defed91bdacb3a4055e660",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 536,
+        "prompt_tokens": 1508,
+        "total_tokens": 2044,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      },
+      "seconds": 64.375,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"facts\": [\n    {\n      \"key\": \"data\",\n      \"value\": \"fetch_california_housing\",\n      \"evidence\": [\n        \"e2:46\",\n        \"e2:51\"\n      ],\n      \"depends\": [],\n      \"reason\": \"The script imports and calls fetch_california_housing to load the dataset.\"\n    },\n    {\n      \"key\": \"batch\",\n      \"value\": \"X_train, y_train\",\n      \"evidence\": [\n        \"e2:54\",\n        \"e2:67\"\n      ],\n      \"depends\": [],\n      \"reason\": \"Data is split into X_train, y_train and passed to the model constructor.\"\n    },\n    {\n      \"key\": \"model\",\n      \"value\": \"GradientBoostingRegressor\",\n      \"evidence\": [\n        \"e2:47\",\n        \"e2:66\"\n      ],\n      \"depends\": [],\n      \"reason\": \"GradientBoostingRegressor is imported and instantiated.\"\n    },\n    {\n      \"key\": \"forward\",\n      \"value\": \"Gradient boosting with early stopping\",\n      \"evidence\": [\n        \"e2:67\"\n      ],\n      \"depends\": [],\n      \"reason\": \"The model is configured with early stopping parameters.\"\n    },\n    {\n      \"key\": \"loss\",\n      \"value\": \"squared_error\",\n      \"evidence\": [\n        \"e2:48\"\n      ],\n      \"depends\": [],\n      \"reason\": \"mean_squared_error is imported, implying squared error loss for regression.\"\n    },\n    {\n      \"key\": \"external_holdout\",\n      \"value\": 0.2,\n      \"evidence\": [\n        \"e2:54\"\n      ],\n      \"depends\": [],\n      \"reason\": \"train_test_split uses test_size=0.2.\"\n    },\n    {\n      \"key\": \"internal_holdout\",\n      \"value\": null,\n      \"evidence\": [\n        \"e2:67\"\n      ],\n      \"depends\": [],\n      \"reason\": \"The validation_fraction parameter is not explicitly set in the visible excerpt, so the default is used, but the exact value is not provided in the evidence.\"\n    }\n  ]\n}"
+    },
+    {
+      "role": "verifier",
+      "stage": 1,
+      "visible": [
+        "e9",
+        "e1"
+      ],
+      "request_digest": "d9599ac0b8b5b09b384b8f252862b3b56582cc0515ee64e4b8e65617acc980b6",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 38,
+        "prompt_tokens": 959,
+        "total_tokens": 997,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      },
+      "seconds": 45.735,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\"actions\":[{\"tool\":\"read_file\",\"args\":{\"path\":\"examples/ensemble/plot_gradient_boosting_early_stopping.py\",\"start\":60,\"end\":80}}]}"
+    },
+    {
+      "role": "verifier",
+      "stage": 1,
+      "visible": [
+        "e9",
+        "e1",
+        "e13"
+      ],
+      "request_digest": "d905b30ad2c6284fb93da2a4f3525e3bda1b8731e34ec468417d89ff8d9650d6",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 120,
+        "prompt_tokens": 1167,
+        "total_tokens": 1287,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      },
+      "seconds": 32.609,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"value\": 0.1,\n  \"evidence\": [\n    \"e13\"\n  ],\n  \"reason\": \"The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.\",\n  \"proof\": {\n    \"selection\": [\n      \"e13\"\n    ],\n    \"effect\": [\n      \"e13\"\n    ]\n  }\n}"
+    },
+    {
+      "role": "explorer",
+      "stage": 2,
+      "visible": [],
+      "request_digest": "5027abbc4c90a64b568086be49cfbb4ab0a110cf8afc670a903dda5b84d4e027",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 1552,
+        "total_tokens": 1626,
+        "prompt_tokens_details": {
+          "cached_tokens": 1548
+        }
+      },
+      "seconds": 29.172,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"actions\": [\n    {\n      \"tool\": \"read_file\",\n      \"args\": {\n        \"path\": \"examples/ensemble/plot_gradient_boosting_early_stopping.py\",\n        \"start\": 1,\n        \"end\": 100\n      }\n    }\n  ]\n}"
+    },
+    {
+      "role": "explorer",
+      "stage": 2,
+      "visible": [
+        "e1"
+      ],
+      "request_digest": "673d5bbf856653be179b0894762a926d6ee3049715ad33efe5e27a3dc7774137",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 75,
+        "prompt_tokens": 1740,
+        "total_tokens": 1815,
+        "prompt_tokens_details": {
+          "cached_tokens": 1736
+        }
+      },
+      "seconds": 23.406,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"actions\": [\n    {\n      \"tool\": \"read_file\",\n      \"args\": {\n        \"path\": \"examples/ensemble/plot_gradient_boosting_early_stopping.py\",\n        \"start\": 29,\n        \"end\": 100\n      }\n    }\n  ]\n}"
+    },
+    {
+      "role": "explorer",
+      "stage": 2,
+      "visible": [
+        "e2",
+        "e1"
+      ],
+      "request_digest": "fb3cabb04174692fcf9b84f5d58c739cadd6bbf8f3b535176b7727010642a795",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 286,
+        "prompt_tokens": 1564,
+        "total_tokens": 1850,
+        "prompt_tokens_details": {
+          "cached_tokens": 1560
+        }
+      },
+      "seconds": 47.719,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"facts\": [\n    {\n      \"key\": \"loop\",\n      \"value\": \"GradientBoostingRegressor.fit\",\n      \"evidence\": [\n        \"e2:66-68\"\n      ],\n      \"depends\": [],\n      \"reason\": \"The script instantiates GradientBoostingRegressor and calls fit (implied by context of training comparison), which executes the boosting loop. Early stopping logic is internal to the estimator.\"\n    },\n    {\n      \"key\": \"output\",\n      \"value\": \"matplotlib.pyplot\",\n      \"evidence\": [\n        \"e2:44\",\n        \"e2:59-62\"\n      ],\n      \"depends\": [],\n      \"reason\": \"The script imports matplotlib.pyplot and the docstring/comments indicate the purpose is to plot and compare performance, implying the output destination is a plot.\"\n    },\n    {\n      \"key\": \"launch\",\n      \"value\": \"static\",\n      \"evidence\": [\n        \"e2:42-49\"\n      ],\n      \"depends\": [],\n      \"reason\": \"Static analysis confirms imports for time, matplotlib, and sklearn modules are present. No execution observation was provided to verify runtime success or environment availability.\"\n    }\n  ]\n}"
+    },
+    {
+      "role": "explorer",
+      "stage": 2,
+      "visible": [
+        "e1",
+        "e4"
+      ],
+      "request_digest": "3a51e3a3069afd6ecd76aad0bdc90e306e7f26f27c495fa5aada68d86cd8fb6f",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 1400,
+        "total_tokens": 1506,
+        "prompt_tokens_details": {
+          "cached_tokens": 1396
+        }
+      },
+      "seconds": 28.359,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"actions\": [\n    {\n      \"tool\": \"search\",\n      \"args\": {\n        \"query\": \"n_iter_no_change\"\n      }\n    },\n    {\n      \"tool\": \"read_file\",\n      \"args\": {\n        \"path\": \"sklearn/ensemble/_gb.py\",\n        \"start\": 1910,\n        \"end\": 1920\n      }\n    }\n  ]\n}"
+    },
+    {
+      "role": "explorer",
+      "stage": 2,
+      "visible": [
+        "e18",
+        "e1",
+        "e16",
+        "e7",
+        "e15",
+        "e14"
+      ],
+      "request_digest": "e3735246e4b73487fbd78daf3fb90e8876bfeb4fc2a157951411618909f90342",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 100,
+        "prompt_tokens": 1550,
+        "total_tokens": 1650,
+        "prompt_tokens_details": {
+          "cached_tokens": 1546
+        }
+      },
+      "seconds": 31.969,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\"actions\":[{\"tool\":\"read_file\",\"args\":{\"path\":\"examples/ensemble/plot_gradient_boosting_early_stopping.py\",\"start\":66,\"end\":72}},{\"tool\":\"read_file\",\"args\":{\"path\":\"sklearn/ensemble/_gb.py\",\"start\":1743,\"end\":1760}},{\"tool\":\"read_file\",\"args\":{\"path\":\"sklearn/ensemble/_gb.py\",\"start\":381,\"end\":395}}]}"
+    },
+    {
+      "role": "explorer",
+      "stage": 2,
+      "visible": [
+        "e19",
+        "e20",
+        "e21",
+        "e18",
+        "e16",
+        "e7",
+        "e15"
+      ],
+      "request_digest": "c7ab471063bd10b1abbd143ba74d79dc480a2463bd5787d4e308e53f30922a7f",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 208,
+        "prompt_tokens": 1473,
+        "total_tokens": 1681,
+        "prompt_tokens_details": {
+          "cached_tokens": 1469
+        }
+      },
+      "seconds": 36.015,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"items\": [\n    {\n      \"item\": 1,\n      \"status\": \"active\",\n      \"evidence\": [\n        \"e20\"\n      ],\n      \"reason\": \"The docstring for GradientBoostingRegressor explicitly states it builds an additive model in a forward stage-wise fashion where a regression tree is fit in each stage, confirming the method is applied.\"\n    },\n    {\n      \"item\": 2,\n      \"status\": \"active\",\n      \"evidence\": [\n        \"e19\",\n        \"e18\"\n      ],\n      \"reason\": \"The script instantiates GradientBoostingRegressor with validation_fraction=0.1 and n_iter_no_change=10. The documentation confirms that setting n_iter_no_change to a number sets aside validation_fraction of the training data as validation and terminates training when the validation score is not improving for that many iterations.\"\n    }\n  ]\n}"
+    },
+    {
+      "role": "explorer",
+      "stage": 2,
+      "visible": [
+        "e1",
+        "e2"
+      ],
+      "request_digest": "896bf0015a140c3a1ea839c4d75b25c6f737ee6f620cda5c3bda4a79651ba924",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 1422,
+        "total_tokens": 1432,
+        "prompt_tokens_details": {
+          "cached_tokens": 1418
+        }
+      },
+      "seconds": 24.5,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"facts\": []\n}"
+    },
+    {
+      "role": "writer",
+      "stage": 3,
+      "visible": [],
+      "request_digest": "a26b95453f16593fc4b3a46b4ac7d04d6dad22f079db13c8146bcbd973711a30",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 254,
+        "prompt_tokens": 457,
+        "total_tokens": 711,
+        "prompt_tokens_details": {
+          "cached_tokens": 453
+        }
+      },
+      "seconds": 38.672,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"sections\": [\n    {\n      \"id\": \"purpose\",\n      \"title\": \"Purpose\",\n      \"text\": \"Demonstrate early stopping in GradientBoostingRegressor by monitoring validation loss. The script illustrates how n_iter_no_change controls training termination, preventing overfitting on the California Housing dataset.\",\n      \"refs\": []\n    },\n    {\n      \"id\": \"structure\",\n      \"title\": \"Structure\",\n      \"text\": \"The entry point loads data, splits it into training and external holdout sets, and configures the model. It constructs the regressor with specific hyperparameters and evaluates performance during training to trigger early stopping.\",\n      \"refs\": []\n    },\n    {\n      \"id\": \"experiment\",\n      \"title\": \"Experiment\",\n      \"text\": \"The invocation executes the accepted entry script. It configures the model with n_iter_no_change set to 10. The experiment uses an external holdout ratio of 0.2 and an internal holdout ratio of 0.1 for validation.\",\n      \"refs\": [\n        \"run.entry@1\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "role": "writer",
+      "stage": 3,
+      "visible": [],
+      "request_digest": "4745a4747b766eac5f97d195a623c48ac289f28d8269dbaffbb639bf5669894b",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 328,
+        "prompt_tokens": 446,
+        "total_tokens": 774,
+        "prompt_tokens_details": {
+          "cached_tokens": 442
+        }
+      },
+      "seconds": 39.109,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"sections\": [\n    {\n      \"id\": \"purpose\",\n      \"title\": \"Purpose\",\n      \"text\": \"Demonstrate early stopping in GradientBoostingRegressor by monitoring validation loss. The script visualizes how n_iter_no_change controls training termination, using the California housing dataset to illustrate convergence behavior and model selection.\",\n      \"refs\": [\n        \"run.entry@1\",\n        \"run.model@1\",\n        \"run.data@1\"\n      ]\n    },\n    {\n      \"id\": \"structure\",\n      \"title\": \"Structure\",\n      \"text\": \"The entry point loads data, splits it into training and external holdout sets, and configures the regressor. It iteratively fits the model, tracking internal validation scores to trigger early stopping based on the specified integer parameter.\",\n      \"refs\": [\n        \"run.entry@1\",\n        \"run.config@1\",\n        \"run.external_holdout@1\",\n        \"run.internal_holdout@1\"\n      ]\n    },\n    {\n      \"id\": \"experiment\",\n      \"title\": \"Experiment\",\n      \"text\": \"The experiment executes the supplied script to trace the early-stopping mechanism. It references the accepted entry fact to confirm the execution path, verifying that the integer configuration value governs the stopping criterion during the gradient boosting process.\",\n      \"refs\": [\n        \"run.entry@1\",\n        \"run.config@1\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "role": "writer",
+      "stage": 4,
+      "visible": [],
+      "request_digest": "1919d1136f9fbd802f673b32e540664301833c86e3afd27dfdc5f0b482fd94ef",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 360,
+        "prompt_tokens": 756,
+        "total_tokens": 1116,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      },
+      "seconds": 43.328,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"sections\": [\n    {\n      \"id\": \"setup\",\n      \"title\": \"Setup\",\n      \"text\": \"Execute the script using `python examples/ensemble/plot_gradient_boosting_early_stopping.py` from the repository root. The environment requires Python with scikit-learn and matplotlib installed. Static analysis confirms the necessary imports are present, but runtime execution success is not verified by the provided observations.\",\n      \"refs\": [\n        \"run.entry@1\",\n        \"run.launch@1\"\n      ]\n    },\n    {\n      \"id\": \"configuration\",\n      \"title\": \"Configuration\",\n      \"text\": \"The script loads the California Housing dataset and splits it with a 0.2 external test size. The Gradient Boosting model is configured with an internal validation fraction of 0.1. The `n_iter_no_change` parameter is set to the default value of 10, as no override is applied in the visible code.\",\n      \"refs\": [\n        \"run.data@1\",\n        \"run.external_holdout@1\",\n        \"run.internal_holdout@1\",\n        \"run.config@1\"\n      ]\n    },\n    {\n      \"id\": \"outputs\",\n      \"title\": \"Outputs\",\n      \"text\": \"The script generates a matplotlib plot comparing model performance. The specific file path or display behavior is not explicitly defined in the provided facts, only that `matplotlib.pyplot` is imported and used for plotting. No other output artifacts are documented in the active evidence.\",\n      \"refs\": [\n        \"run.output@1\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "role": "writer",
+      "stage": 5,
+      "visible": [],
+      "request_digest": "3afba0dafc893349c08572658ff487403498f4ea43caa14ef9bd9cc3efa47a19",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 467,
+        "prompt_tokens": 562,
+        "total_tokens": 1029,
+        "prompt_tokens_details": {
+          "cached_tokens": 558
+        }
+      },
+      "seconds": 44.734,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"nodes\": [\n    {\n      \"id\": \"entry\",\n      \"role\": \"entry\",\n      \"label\": \"examples/ensemble/plot_gradient_boosting_early_stopping.py\",\n      \"ref\": \"run.entry@1\"\n    },\n    {\n      \"id\": \"config\",\n      \"role\": \"config\",\n      \"label\": \"n_iter_no_change=10\",\n      \"ref\": \"run.config@1\"\n    },\n    {\n      \"id\": \"data\",\n      \"role\": \"data\",\n      \"label\": \"fetch_california_housing\",\n      \"ref\": \"run.data@1\"\n    },\n    {\n      \"id\": \"model\",\n      \"role\": \"model\",\n      \"label\": \"GradientBoostingRegressor\",\n      \"ref\": \"run.model@1\"\n    },\n    {\n      \"id\": \"output\",\n      \"role\": \"output\",\n      \"label\": \"matplotlib.pyplot\",\n      \"ref\": \"run.output@1\"\n    }\n  ],\n  \"edges\": [\n    {\n      \"from\": \"entry\",\n      \"to\": \"model\",\n      \"relation\": \"constructs\",\n      \"refs\": [\n        \"run.model@1\"\n      ]\n    },\n    {\n      \"from\": \"data\",\n      \"to\": \"model\",\n      \"relation\": \"passes\",\n      \"refs\": [\n        \"run.data@1\",\n        \"run.model@1\"\n      ]\n    },\n    {\n      \"from\": \"config\",\n      \"to\": \"model\",\n      \"relation\": \"configures\",\n      \"refs\": [\n        \"run.config@1\",\n        \"run.model@1\"\n      ]\n    },\n    {\n      \"from\": \"model\",\n      \"to\": \"output\",\n      \"relation\": \"writes\",\n      \"refs\": [\n        \"run.model@1\",\n        \"run.output@1\"\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "role": "writer",
+      "stage": 6,
+      "visible": [],
+      "request_digest": "c26fdead7839636faa43ce9d82883d6eaf447a72d8caa5fbb115523fb22105ec",
+      "model": "qwen3.8-27b",
+      "served_model": "qwen3.8-27b",
+      "usage": {
+        "completion_tokens": 282,
+        "prompt_tokens": 1031,
+        "total_tokens": 1313,
+        "prompt_tokens_details": {
+          "cached_tokens": 57
+        }
+      },
+      "seconds": 31.797,
+      "attempts": [],
+      "finish_reason": "stop",
+      "content": "{\n  \"sections\": [\n    {\n      \"id\": \"implementation\",\n      \"title\": \"Implementation\",\n      \"text\": \"The script loads California housing data, splits it with a 0.2 test size, and instantiates GradientBoostingRegressor. It configures early stopping with a 0.1 internal validation fraction and the default n_iter_no_change of 10. The model fits on the training split, executing the boosting loop internally before plotting results.\",\n      \"refs\": [\n        \"run.entry@1\",\n        \"run.data@1\",\n        \"run.model@1\",\n        \"run.internal_holdout@1\",\n        \"run.config@1\"\n      ]\n    },\n    {\n      \"id\": \"methodology\",\n      \"title\": \"Methodology\",\n      \"text\": \"The experiment implements Friedman’s greedy function approximation by fitting additive regression trees stage-wise. Early stopping monitors internal validation performance, halting training after 10 iterations without sufficient improvement. This contrasts with standard boosting, which trains for a fixed number of iterations, allowing comparison of overfitting behavior.\",\n      \"refs\": [\n        \"run.method@1\",\n        \"run.forward@1\",\n        \"run.config@1\"\n      ]\n    }\n  ]\n}"
+    }
+  ],
+  "events": [
+    {
+      "type": "observation",
+      "evidence": "e1"
+    },
+    {
+      "type": "observation",
+      "evidence": "e2"
+    },
+    {
+      "type": "observation",
+      "evidence": "e3"
+    },
+    {
+      "type": "observation",
+      "evidence": "e4"
+    },
+    {
+      "type": "tools",
+      "stage": 0,
+      "results": [
+        {
+          "tool": "read_file",
+          "returned_evidence": "e2"
+        },
+        {
+          "tool": "read_file",
+          "returned_evidence": "e3"
+        },
+        {
+          "tool": "read_file",
+          "returned_evidence": "e4"
+        }
+      ]
+    },
+    {
+      "type": "observation",
+      "evidence": "e5"
+    },
+    {
+      "type": "tools",
+      "stage": 0,
+      "results": [
+        {
+          "tool": "read_file",
+          "returned_evidence": "e5"
+        },
+        {
+          "tool": "search",
+          "result": [
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 353,
+              "match": "\"n_iter_no_change\": [Interval(Integral, 1, None, closed=\"left\"), None],"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 381,
+              "match": "n_iter_no_change=None,"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 405,
+              "match": "self.n_iter_no_change = n_iter_no_change"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 672,
+              "match": "if self.n_iter_no_change is not None:"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 840,
+              "match": "if self.n_iter_no_change is not None:"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 841,
+              "match": "loss_history = np.full(self.n_iter_no_change, np.inf)"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 924,
+              "match": "# validation set (X_val, y_val), if n_iter_no_change is set"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 925,
+              "match": "if self.n_iter_no_change is not None:"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 933,
+              "match": "# one of the last n_iter_no_change evaluations"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 1241,
+              "match": "validation set if `n_iter_no_change` is not None."
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 1282,
+              "match": "Only used if ``n_iter_no_change`` is set to an integer."
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 1284,
+              "match": "n_iter_no_change : int, default=None"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "entry",
+        "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+        "evidence": [
+          "e1"
+        ],
+        "depends": [],
+        "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation."
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "entry",
+        "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+        "evidence": [
+          "e1"
+        ],
+        "depends": [],
+        "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation."
+      },
+      "result": "run.entry@1"
+    },
+    {
+      "type": "normalize_value",
+      "key": "defaults",
+      "from": "10",
+      "to": 10
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "defaults",
+        "value": 10,
+        "evidence": [
+          "e5"
+        ],
+        "depends": [],
+        "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`."
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "defaults",
+        "value": 10,
+        "evidence": [
+          "e5"
+        ],
+        "depends": [],
+        "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`."
+      },
+      "result": "run.defaults@1"
+    },
+    {
+      "type": "normalize_value",
+      "key": "config",
+      "from": "10",
+      "to": 10
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "config",
+        "value": 10,
+        "evidence": [
+          "e5"
+        ],
+        "depends": [
+          "run.entry@1",
+          "run.defaults@1"
+        ],
+        "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10."
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "config",
+        "value": 10,
+        "evidence": [
+          "e5"
+        ],
+        "depends": [
+          "run.entry@1",
+          "run.defaults@1"
+        ],
+        "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10."
+      },
+      "result": "run.config@1"
+    },
+    {
+      "type": "tools",
+      "stage": 0,
+      "results": [
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.entry@1"
+          }
+        },
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.defaults@1"
+          }
+        },
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.config@1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tools",
+      "stage": 1,
+      "results": [
+        {
+          "tool": "read_file",
+          "returned_evidence": "e1"
+        }
+      ]
+    },
+    {
+      "type": "tools",
+      "stage": 1,
+      "results": [
+        {
+          "tool": "read_file",
+          "returned_evidence": "e2"
+        }
+      ]
+    },
+    {
+      "type": "observation",
+      "evidence": "e6"
+    },
+    {
+      "type": "observation",
+      "evidence": "e7"
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "data",
+        "value": "fetch_california_housing",
+        "evidence": [
+          "e6",
+          "e7"
+        ],
+        "depends": [
+          "run.config@1"
+        ],
+        "reason": "The script imports and calls fetch_california_housing to load the dataset."
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "data",
+        "value": "fetch_california_housing",
+        "evidence": [
+          "e6",
+          "e7"
+        ],
+        "depends": [
+          "run.config@1"
+        ],
+        "reason": "The script imports and calls fetch_california_housing to load the dataset."
+      },
+      "result": "run.data@1"
+    },
+    {
+      "type": "observation",
+      "evidence": "e8"
+    },
+    {
+      "type": "observation",
+      "evidence": "e9"
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "batch",
+        "value": "X_train, y_train",
+        "evidence": [
+          "e8",
+          "e9"
+        ],
+        "depends": [
+          "run.data@1"
+        ],
+        "reason": "Data is split into X_train, y_train and passed to the model constructor."
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "batch",
+        "value": "X_train, y_train",
+        "evidence": [
+          "e8",
+          "e9"
+        ],
+        "depends": [
+          "run.data@1"
+        ],
+        "reason": "Data is split into X_train, y_train and passed to the model constructor."
+      },
+      "result": "run.batch@1"
+    },
+    {
+      "type": "observation",
+      "evidence": "e10"
+    },
+    {
+      "type": "observation",
+      "evidence": "e11"
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "model",
+        "value": "GradientBoostingRegressor",
+        "evidence": [
+          "e10",
+          "e11"
+        ],
+        "depends": [
+          "run.config@1"
+        ],
+        "reason": "GradientBoostingRegressor is imported and instantiated."
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "model",
+        "value": "GradientBoostingRegressor",
+        "evidence": [
+          "e10",
+          "e11"
+        ],
+        "depends": [
+          "run.config@1"
+        ],
+        "reason": "GradientBoostingRegressor is imported and instantiated."
+      },
+      "result": "run.model@1"
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "forward",
+        "value": "Gradient boosting with early stopping",
+        "evidence": [
+          "e9"
+        ],
+        "depends": [
+          "run.model@1"
+        ],
+        "reason": "The model is configured with early stopping parameters."
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "forward",
+        "value": "Gradient boosting with early stopping",
+        "evidence": [
+          "e9"
+        ],
+        "depends": [
+          "run.model@1"
+        ],
+        "reason": "The model is configured with early stopping parameters."
+      },
+      "result": "run.forward@1"
+    },
+    {
+      "type": "observation",
+      "evidence": "e12"
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "loss",
+        "value": "squared_error",
+        "evidence": [
+          "e12"
+        ],
+        "depends": [
+          "run.forward@1"
+        ],
+        "reason": "mean_squared_error is imported, implying squared error loss for regression."
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "loss",
+        "value": "squared_error",
+        "evidence": [
+          "e12"
+        ],
+        "depends": [
+          "run.forward@1"
+        ],
+        "reason": "mean_squared_error is imported, implying squared error loss for regression."
+      },
+      "result": "run.loss@1"
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "external_holdout",
+        "value": 0.2,
+        "evidence": [
+          "e8"
+        ],
+        "depends": [
+          "run.entry@1",
+          "run.config@1"
+        ],
+        "reason": "train_test_split uses test_size=0.2."
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "external_holdout",
+        "value": 0.2,
+        "evidence": [
+          "e8"
+        ],
+        "depends": [
+          "run.entry@1",
+          "run.config@1"
+        ],
+        "reason": "train_test_split uses test_size=0.2."
+      },
+      "result": "run.external_holdout@1"
+    },
+    {
+      "type": "unresolved",
+      "fact": {
+        "scope": "run",
+        "key": "internal_holdout",
+        "value": null,
+        "evidence": [
+          "e9"
+        ],
+        "depends": [
+          "run.entry@1",
+          "run.config@1"
+        ],
+        "reason": "The validation_fraction parameter is not explicitly set in the visible excerpt, so the default is used, but the exact value is not provided in the evidence."
+      }
+    },
+    {
+      "type": "review_queued",
+      "fact": {
+        "scope": "run",
+        "key": "internal_holdout",
+        "value": null,
+        "evidence": [
+          "e9"
+        ],
+        "depends": [
+          "run.entry@1",
+          "run.config@1"
+        ],
+        "reason": "The validation_fraction parameter is not explicitly set in the visible excerpt, so the default is used, but the exact value is not provided in the evidence."
+      },
+      "reason": "branch_ambiguity"
+    },
+    {
+      "type": "tools",
+      "stage": 1,
+      "results": [
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.data@1"
+          }
+        },
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.batch@1"
+          }
+        },
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.model@1"
+          }
+        },
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.forward@1"
+          }
+        },
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.loss@1"
+          }
+        },
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.external_holdout@1"
+          }
+        },
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "unresolved",
+            "key": "internal_holdout",
+            "reason": "The validation_fraction parameter is not explicitly set in the visible excerpt, so the default is used, but the exact value is not provided in the evidence."
+          }
+        }
+      ]
+    },
+    {
+      "type": "observation",
+      "evidence": "e13"
+    },
+    {
+      "type": "tools",
+      "stage": 1,
+      "results": [
+        {
+          "tool": "read_file",
+          "returned_evidence": "e13"
+        }
+      ]
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "internal_holdout",
+        "value": 0.1,
+        "evidence": [
+          "e13"
+        ],
+        "depends": [
+          "run.entry@1",
+          "run.config@1"
+        ],
+        "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+        "proof": {
+          "selection": [
+            "e13"
+          ],
+          "effect": [
+            "e13"
+          ]
+        }
+      },
+      "result": "run.internal_holdout@1"
+    },
+    {
+      "type": "review",
+      "reason": "branch_ambiguity",
+      "review_kind": "independent",
+      "fact": {
+        "scope": "run",
+        "key": "internal_holdout",
+        "value": null,
+        "evidence": [
+          "e9"
+        ],
+        "depends": [
+          "run.entry@1",
+          "run.config@1"
+        ],
+        "reason": "The validation_fraction parameter is not explicitly set in the visible excerpt, so the default is used, but the exact value is not provided in the evidence."
+      },
+      "previous": null,
+      "accepted": "run.internal_holdout@1",
+      "call": 7,
+      "first_call": 6,
+      "answer": {
+        "value": 0.1,
+        "evidence": [
+          "e13"
+        ],
+        "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+        "proof": {
+          "selection": [
+            "e13"
+          ],
+          "effect": [
+            "e13"
+          ]
+        }
+      },
+      "packet": {
+        "instruction": "Independently determine the requested field. Compare the selected branch to the exact command. Return {\"value\":scalar_or_list_or_null,\"evidence\":[\"eID\"],\"reason\":\"which execution condition holds and where the operation applies\",\"proof\":{\"selection\":[\"eID\"],\"effect\":[\"eID\"]}}. For a change, cite the selection and the actual effect separately; a single line can play both roles where applicable. Use the requested field names exactly, including any user-defined claim keys. Use \"defaults\" for the focused option’s original default scalar and \"config\" for its effective scalar, even when the source uses another name. Put provenance in \"reason\", not the value. For entry use the exact repository-relative script path. For data, model and loss use the unqualified symbol only. Cite exact source lines for both a guard and the statement that applies it if they are separate. A README, CLI declaration or implementation elsewhere does not establish the selected execution path. For method, status \"active\" means executed on the selected path, \"inactive\" means absent or disabled on that path, and \"partial\" means a specific subpart runs. Unknown is null with reason and the evidence inspected. Return one method evidence list per numbered task item, in order. Explain each item's condition in reason. For launch use static, config_observation or executed only; an observation must match the target invocation.",
+        "context": "{\"argv\": [\"python\", \"examples/ensemble/plot_gradient_boosting_early_stopping.py\"], \"focus\": \"early-stopping n_iter_no_change\", \"focus_type\": \"integer\", \"question\": \"What fraction of the training split is held out inside the early-stop estimator? Return number.\", \"field\": \"internal_holdout\", \"cwd\": \".\"}\n\ne9 examples/ensemble/plot_gradient_boosting_early_stopping.py:67-67; next_line=None\n67: gbm_early_stopping = GradientBoostingRegressor(\n\ne1 examples/ensemble/plot_gradient_boosting_early_stopping.py:1-28; next_line=29\n1: \"\"\"\n2: ===================================\n3: Early stopping in Gradient Boosting\n4: ===================================\n5: \n6: Gradient Boosting is an ensemble technique that combines multiple weak\n7: learners, typically decision trees, to create a robust and powerful\n8: predictive model. It does so in an iterative fashion, where each new stage\n9: (tree) corrects the errors of the previous ones.\n10: \n11: Early stopping is a technique in Gradient Boosting that allows us to find\n12: the optimal number of iterations required to build a model that generalizes\n13: well to unseen data and avoids overfitting. The concept is simple: we set\n14: aside a portion of our dataset as a validation set (specified using\n15: `validation_fraction`) to assess the model's performance during training.\n16: As the model is iteratively built with additional stages (trees), its\n17: performance on the validation set is monitored as a function of the\n18: number of steps.\n19: \n20: Early stopping becomes effective when the model's performance on the\n21: validation set plateaus or worsens (within deviations specified by `tol`)\n22: over a certain number of consecutive stages (specified by `n_iter_no_change`).\n23: This signals that the model has reached a point where further iterations may\n24: lead to overfitting, and it's time to stop training.\n25: \n26: The number of estimators (trees) in the final model, when early stopping is\n27: applied, can be accessed using the `n_estimators_` attribute. Overall, early\n28: stopping is a valuable tool to strike a balance between model performance and",
+        "visible": [
+          "e9",
+          "e1"
+        ],
+        "evidence_size": 12,
+        "previous": {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": null,
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The validation_fraction parameter is not explicitly set in the visible excerpt, so the default is used, but the exact value is not provided in the evidence."
+        }
+      }
+    },
+    {
+      "type": "tools",
+      "stage": 2,
+      "results": [
+        {
+          "tool": "read_file",
+          "returned_evidence": "e1"
+        }
+      ]
+    },
+    {
+      "type": "tools",
+      "stage": 2,
+      "results": [
+        {
+          "tool": "read_file",
+          "returned_evidence": "e2"
+        }
+      ]
+    },
+    {
+      "type": "observation",
+      "evidence": "e14"
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "loop",
+        "value": "GradientBoostingRegressor.fit",
+        "evidence": [
+          "e14"
+        ],
+        "depends": [
+          "run.config@1",
+          "run.loss@1"
+        ],
+        "reason": "The script instantiates GradientBoostingRegressor and calls fit (implied by context of training comparison), which executes the boosting loop. Early stopping logic is internal to the estimator."
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "loop",
+        "value": "GradientBoostingRegressor.fit",
+        "evidence": [
+          "e14"
+        ],
+        "depends": [
+          "run.config@1",
+          "run.loss@1"
+        ],
+        "reason": "The script instantiates GradientBoostingRegressor and calls fit (implied by context of training comparison), which executes the boosting loop. Early stopping logic is internal to the estimator."
+      },
+      "result": "run.loop@1"
+    },
+    {
+      "type": "observation",
+      "evidence": "e15"
+    },
+    {
+      "type": "observation",
+      "evidence": "e16"
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "output",
+        "value": "matplotlib.pyplot",
+        "evidence": [
+          "e15",
+          "e16"
+        ],
+        "depends": [
+          "run.loop@1",
+          "run.model@1"
+        ],
+        "reason": "The script imports matplotlib.pyplot and the docstring/comments indicate the purpose is to plot and compare performance, implying the output destination is a plot."
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "output",
+        "value": "matplotlib.pyplot",
+        "evidence": [
+          "e15",
+          "e16"
+        ],
+        "depends": [
+          "run.loop@1",
+          "run.model@1"
+        ],
+        "reason": "The script imports matplotlib.pyplot and the docstring/comments indicate the purpose is to plot and compare performance, implying the output destination is a plot."
+      },
+      "result": "run.output@1"
+    },
+    {
+      "type": "observation",
+      "evidence": "e17"
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "launch",
+        "value": "static",
+        "evidence": [
+          "e17"
+        ],
+        "depends": [
+          "run.entry@1",
+          "run.config@1"
+        ],
+        "reason": "Static analysis confirms imports for time, matplotlib, and sklearn modules are present. No execution observation was provided to verify runtime success or environment availability."
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "launch",
+        "value": "static",
+        "evidence": [
+          "e17"
+        ],
+        "depends": [
+          "run.entry@1",
+          "run.config@1"
+        ],
+        "reason": "Static analysis confirms imports for time, matplotlib, and sklearn modules are present. No execution observation was provided to verify runtime success or environment availability."
+      },
+      "result": "run.launch@1"
+    },
+    {
+      "type": "tools",
+      "stage": 2,
+      "results": [
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.loop@1"
+          }
+        },
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.output@1"
+          }
+        },
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.launch@1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "observation",
+      "evidence": "e18"
+    },
+    {
+      "type": "tools",
+      "stage": 2,
+      "results": [
+        {
+          "tool": "search",
+          "result": [
+            {
+              "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+              "line": 22,
+              "match": "over a certain number of consecutive stages (specified by `n_iter_no_change`)."
+            },
+            {
+              "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+              "line": 70,
+              "match": "n_iter_no_change=10,"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 353,
+              "match": "\"n_iter_no_change\": [Interval(Integral, 1, None, closed=\"left\"), None],"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 381,
+              "match": "n_iter_no_change=None,"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 405,
+              "match": "self.n_iter_no_change = n_iter_no_change"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 672,
+              "match": "if self.n_iter_no_change is not None:"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 840,
+              "match": "if self.n_iter_no_change is not None:"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 841,
+              "match": "loss_history = np.full(self.n_iter_no_change, np.inf)"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 924,
+              "match": "# validation set (X_val, y_val), if n_iter_no_change is set"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 925,
+              "match": "if self.n_iter_no_change is not None:"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 933,
+              "match": "# one of the last n_iter_no_change evaluations"
+            },
+            {
+              "path": "sklearn/ensemble/_gb.py",
+              "line": 1241,
+              "match": "validation set if `n_iter_no_change` is not None."
+            }
+          ]
+        },
+        {
+          "tool": "read_file",
+          "returned_evidence": "e18"
+        }
+      ]
+    },
+    {
+      "type": "observation",
+      "evidence": "e19"
+    },
+    {
+      "type": "observation",
+      "evidence": "e20"
+    },
+    {
+      "type": "observation",
+      "evidence": "e21"
+    },
+    {
+      "type": "tools",
+      "stage": 2,
+      "results": [
+        {
+          "tool": "read_file",
+          "returned_evidence": "e19"
+        },
+        {
+          "tool": "read_file",
+          "returned_evidence": "e20"
+        },
+        {
+          "tool": "read_file",
+          "returned_evidence": "e21"
+        }
+      ]
+    },
+    {
+      "type": "candidate",
+      "fact": {
+        "scope": "run",
+        "key": "method",
+        "value": [
+          "active",
+          "active"
+        ],
+        "evidence": [
+          "e20",
+          "e19",
+          "e18"
+        ],
+        "depends": [
+          "run.model@1",
+          "run.forward@1"
+        ],
+        "reason": "1. The docstring for GradientBoostingRegressor explicitly states it builds an additive model in a forward stage-wise fashion where a regression tree is fit in each stage, confirming the method is applied. 2. The script instantiates GradientBoostingRegressor with validation_fraction=0.1 and n_iter_no_change=10. The documentation confirms that setting n_iter_no_change to a number sets aside validation_fraction of the training data as validation and terminates training when the validation score is not improving for that many iterations.",
+        "mapping": [
+          [
+            "e20"
+          ],
+          [
+            "e19",
+            "e18"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "accept",
+      "fact": {
+        "scope": "run",
+        "key": "method",
+        "value": [
+          "active",
+          "active"
+        ],
+        "evidence": [
+          "e20",
+          "e19",
+          "e18"
+        ],
+        "depends": [
+          "run.model@1",
+          "run.forward@1"
+        ],
+        "mapping": [
+          [
+            "e20"
+          ],
+          [
+            "e19",
+            "e18"
+          ]
+        ],
+        "reason": "1. The docstring for GradientBoostingRegressor explicitly states it builds an additive model in a forward stage-wise fashion where a regression tree is fit in each stage, confirming the method is applied. 2. The script instantiates GradientBoostingRegressor with validation_fraction=0.1 and n_iter_no_change=10. The documentation confirms that setting n_iter_no_change to a number sets aside validation_fraction of the training data as validation and terminates training when the validation score is not improving for that many iterations."
+      },
+      "result": "run.method@1"
+    },
+    {
+      "type": "tools",
+      "stage": 2,
+      "results": [
+        {
+          "tool": "submit_fact",
+          "result": {
+            "status": "accepted",
+            "ref": "run.method@1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "tools",
+      "stage": 2,
+      "results": []
+    },
+    {
+      "type": "artifact",
+      "kind": "overview",
+      "refs": [
+        "run.entry@1",
+        "run.model@1",
+        "run.data@1",
+        "run.entry@1",
+        "run.config@1",
+        "run.external_holdout@1",
+        "run.internal_holdout@1",
+        "run.entry@1",
+        "run.config@1"
+      ]
+    },
+    {
+      "type": "artifact",
+      "kind": "runbook",
+      "refs": [
+        "run.entry@1",
+        "run.launch@1",
+        "run.data@1",
+        "run.external_holdout@1",
+        "run.internal_holdout@1",
+        "run.config@1",
+        "run.output@1",
+        "run.entry@1",
+        "run.config@1",
+        "run.launch@1"
+      ]
+    },
+    {
+      "type": "artifact",
+      "kind": "architecture",
+      "refs": [
+        "run.entry@1",
+        "run.config@1",
+        "run.data@1",
+        "run.model@1",
+        "run.output@1",
+        "run.model@1",
+        "run.data@1",
+        "run.model@1",
+        "run.config@1",
+        "run.model@1",
+        "run.model@1",
+        "run.output@1"
+      ]
+    },
+    {
+      "type": "artifact",
+      "kind": "code_notes",
+      "refs": [
+        "run.entry@1",
+        "run.data@1",
+        "run.model@1",
+        "run.internal_holdout@1",
+        "run.config@1",
+        "run.method@1",
+        "run.forward@1",
+        "run.config@1"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "scope": "run",
+      "key": "entry",
+      "value": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "evidence": [
+        "e1"
+      ],
+      "depends": [],
+      "reason": "The task argv specifies the launch script as examples/ensemble/plot_gradient_boosting_early_stopping.py, and e1 confirms the file exists and contains the relevant early stopping documentation.",
+      "ref": "run.entry@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "defaults",
+      "value": 10,
+      "evidence": [
+        "e5"
+      ],
+      "depends": [],
+      "reason": "Line 70 of e5 shows the function definition for the early stopping model setup includes the parameter `n_iter_no_change=10`.",
+      "ref": "run.defaults@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "config",
+      "value": 10,
+      "evidence": [
+        "e5"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.defaults@1"
+      ],
+      "reason": "The script does not override the default value of `n_iter_no_change` in the visible excerpt (lines 68-100), so the effective scalar value remains the default of 10.",
+      "ref": "run.config@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "data",
+      "value": "fetch_california_housing",
+      "evidence": [
+        "e6",
+        "e7"
+      ],
+      "depends": [
+        "run.config@1"
+      ],
+      "reason": "The script imports and calls fetch_california_housing to load the dataset.",
+      "ref": "run.data@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "batch",
+      "value": "X_train, y_train",
+      "evidence": [
+        "e8",
+        "e9"
+      ],
+      "depends": [
+        "run.data@1"
+      ],
+      "reason": "Data is split into X_train, y_train and passed to the model constructor.",
+      "ref": "run.batch@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "model",
+      "value": "GradientBoostingRegressor",
+      "evidence": [
+        "e10",
+        "e11"
+      ],
+      "depends": [
+        "run.config@1"
+      ],
+      "reason": "GradientBoostingRegressor is imported and instantiated.",
+      "ref": "run.model@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "forward",
+      "value": "Gradient boosting with early stopping",
+      "evidence": [
+        "e9"
+      ],
+      "depends": [
+        "run.model@1"
+      ],
+      "reason": "The model is configured with early stopping parameters.",
+      "ref": "run.forward@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "loss",
+      "value": "squared_error",
+      "evidence": [
+        "e12"
+      ],
+      "depends": [
+        "run.forward@1"
+      ],
+      "reason": "mean_squared_error is imported, implying squared error loss for regression.",
+      "ref": "run.loss@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "external_holdout",
+      "value": 0.2,
+      "evidence": [
+        "e8"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "train_test_split uses test_size=0.2.",
+      "ref": "run.external_holdout@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "internal_holdout",
+      "value": 0.1,
+      "evidence": [
+        "e13"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+      "proof": {
+        "selection": [
+          "e13"
+        ],
+        "effect": [
+          "e13"
+        ]
+      },
+      "ref": "run.internal_holdout@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "loop",
+      "value": "GradientBoostingRegressor.fit",
+      "evidence": [
+        "e14"
+      ],
+      "depends": [
+        "run.config@1",
+        "run.loss@1"
+      ],
+      "reason": "The script instantiates GradientBoostingRegressor and calls fit (implied by context of training comparison), which executes the boosting loop. Early stopping logic is internal to the estimator.",
+      "ref": "run.loop@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "output",
+      "value": "matplotlib.pyplot",
+      "evidence": [
+        "e15",
+        "e16"
+      ],
+      "depends": [
+        "run.loop@1",
+        "run.model@1"
+      ],
+      "reason": "The script imports matplotlib.pyplot and the docstring/comments indicate the purpose is to plot and compare performance, implying the output destination is a plot.",
+      "ref": "run.output@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "launch",
+      "value": "static",
+      "evidence": [
+        "e17"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "Static analysis confirms imports for time, matplotlib, and sklearn modules are present. No execution observation was provided to verify runtime success or environment availability.",
+      "ref": "run.launch@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "method",
+      "value": [
+        "active",
+        "active"
+      ],
+      "evidence": [
+        "e20",
+        "e19",
+        "e18"
+      ],
+      "depends": [
+        "run.model@1",
+        "run.forward@1"
+      ],
+      "mapping": [
+        [
+          "e20"
+        ],
+        [
+          "e19",
+          "e18"
+        ]
+      ],
+      "reason": "1. The docstring for GradientBoostingRegressor explicitly states it builds an additive model in a forward stage-wise fashion where a regression tree is fit in each stage, confirming the method is applied. 2. The script instantiates GradientBoostingRegressor with validation_fraction=0.1 and n_iter_no_change=10. The documentation confirms that setting n_iter_no_change to a number sets aside validation_fraction of the training data as validation and terminates training when the validation score is not improving for that many iterations.",
+      "ref": "run.method@1",
+      "state": "verified"
+    }
+  ],
+  "evidence": {
+    "e1": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 1,
+      "end": 28,
+      "next_line": 29,
+      "text": "1: \"\"\"\n2: ===================================\n3: Early stopping in Gradient Boosting\n4: ===================================\n5: \n6: Gradient Boosting is an ensemble technique that combines multiple weak\n7: learners, typically decision trees, to create a robust and powerful\n8: predictive model. It does so in an iterative fashion, where each new stage\n9: (tree) corrects the errors of the previous ones.\n10: \n11: Early stopping is a technique in Gradient Boosting that allows us to find\n12: the optimal number of iterations required to build a model that generalizes\n13: well to unseen data and avoids overfitting. The concept is simple: we set\n14: aside a portion of our dataset as a validation set (specified using\n15: `validation_fraction`) to assess the model's performance during training.\n16: As the model is iteratively built with additional stages (trees), its\n17: performance on the validation set is monitored as a function of the\n18: number of steps.\n19: \n20: Early stopping becomes effective when the model's performance on the\n21: validation set plateaus or worsens (within deviations specified by `tol`)\n22: over a certain number of consecutive stages (specified by `n_iter_no_change`).\n23: This signals that the model has reached a point where further iterations may\n24: lead to overfitting, and it's time to stop training.\n25: \n26: The number of estimators (trees) in the final model, when early stopping is\n27: applied, can be accessed using the `n_estimators_` attribute. Overall, early\n28: stopping is a valuable tool to strike a balance between model performance and",
+      "digest": "f3b96890181be2e6c9303aebb5ad5bb20fbf1220365b0f6944cb8b1e48a4c5aa"
+    },
+    "e2": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 29,
+      "end": 68,
+      "next_line": 69,
+      "text": "29: efficiency in gradient boosting.\n30: \"\"\"\n31: \n32: # Authors: The scikit-learn developers\n33: # SPDX-License-Identifier: BSD-3-Clause\n34: \n35: # %%\n36: # Data Preparation\n37: # ----------------\n38: # First we load and prepares the California Housing Prices dataset for\n39: # training and evaluation. It subsets the dataset, splits it into training\n40: # and validation sets.\n41: \n42: import time\n43: \n44: import matplotlib.pyplot as plt\n45: \n46: from sklearn.datasets import fetch_california_housing\n47: from sklearn.ensemble import GradientBoostingRegressor\n48: from sklearn.metrics import mean_squared_error\n49: from sklearn.model_selection import train_test_split\n50: \n51: data = fetch_california_housing()\n52: X, y = data.data[:600], data.target[:600]\n53: \n54: X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)\n55: \n56: # %%\n57: # Model Training and Comparison\n58: # -----------------------------\n59: # Two :class:`~sklearn.ensemble.GradientBoostingRegressor` models are trained:\n60: # one with and another without early stopping. The purpose is to compare their\n61: # performance. It also calculates the training time and the `n_estimators_`\n62: # used by both models.\n63: \n64: params = dict(n_estimators=1000, max_depth=5, learning_rate=0.1, random_state=42)\n65: \n66: gbm_full = GradientBoostingRegressor(**params)\n67: gbm_early_stopping = GradientBoostingRegressor(\n68:     **params,",
+      "digest": "d97c3044c7bd19a7b28c8c27dc75414f01177bf2045b066a94ccdfedfb922f76"
+    },
+    "e3": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "sklearn/ensemble/_gb.py",
+      "start": 1270,
+      "end": 1296,
+      "next_line": 1297,
+      "text": "1270:         Best nodes are defined as relative reduction in impurity.\n1271:         Values must be in the range `[2, inf)`.\n1272:         If `None`, then unlimited number of leaf nodes.\n1273: \n1274:     warm_start : bool, default=False\n1275:         When set to ``True``, reuse the solution of the previous call to fit\n1276:         and add more estimators to the ensemble, otherwise, just erase the\n1277:         previous solution. See :term:`the Glossary <warm_start>`.\n1278: \n1279:     validation_fraction : float, default=0.1\n1280:         The proportion of training data to set aside as validation set for\n1281:         early stopping. Values must be in the range `(0.0, 1.0)`.\n1282:         Only used if ``n_iter_no_change`` is set to an integer.\n1283: \n1284:     n_iter_no_change : int, default=None\n1285:         ``n_iter_no_change`` is used to decide if early stopping will be used\n1286:         to terminate training when validation score is not improving. By\n1287:         default it is set to None to disable early stopping. If set to a\n1288:         number, it will set aside ``validation_fraction`` size of the training\n1289:         data as validation and terminate training when validation score is not\n1290:         improving in all of the previous ``n_iter_no_change`` numbers of\n1291:         iterations. The split is stratified.\n1292:         Values must be in the range `[1, inf)`.\n1293:         See\n1294:         :ref:`sphx_glr_auto_examples_ensemble_plot_gradient_boosting_early_stopping.py`.\n1295: \n1296:     tol : float, default=1e-4",
+      "digest": "4ce2cf3757c95330947bb35219a5f6817743569bed0b78c18b7ea63638a0fa33"
+    },
+    "e4": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "sklearn/ensemble/_gb.py",
+      "start": 1890,
+      "end": 1915,
+      "next_line": 1916,
+      "text": "1890:         once in a while (the more trees the lower the frequency). If greater\n1891:         than 1 then it prints progress and performance for every tree.\n1892:         Values must be in the range `[0, inf)`.\n1893: \n1894:     max_leaf_nodes : int, default=None\n1895:         Grow trees with ``max_leaf_nodes`` in best-first fashion.\n1896:         Best nodes are defined as relative reduction in impurity.\n1897:         Values must be in the range `[2, inf)`.\n1898:         If None, then unlimited number of leaf nodes.\n1899: \n1900:     warm_start : bool, default=False\n1901:         When set to ``True``, reuse the solution of the previous call to fit\n1902:         and add more estimators to the ensemble, otherwise, just erase the\n1903:         previous solution. See :term:`the Glossary <warm_start>`.\n1904: \n1905:     validation_fraction : float, default=0.1\n1906:         The proportion of training data to set aside as validation set for\n1907:         early stopping. Values must be in the range `(0.0, 1.0)`.\n1908:         Only used if ``n_iter_no_change`` is set to an integer.\n1909: \n1910:     n_iter_no_change : int, default=None\n1911:         ``n_iter_no_change`` is used to decide if early stopping will be used\n1912:         to terminate training when validation score is not improving. By\n1913:         default it is set to None to disable early stopping. If set to a\n1914:         number, it will set aside ``validation_fraction`` size of the training\n1915:         data as validation and terminate training when validation score is not",
+      "digest": "f8d0659b3213bfd3bda9e82615fb09c9259d2132a212c94f17783fa23cbfaed2"
+    },
+    "e5": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 68,
+      "end": 100,
+      "next_line": 101,
+      "text": "68:     **params,\n69:     validation_fraction=0.1,\n70:     n_iter_no_change=10,\n71: )\n72: \n73: start_time = time.time()\n74: gbm_full.fit(X_train, y_train)\n75: training_time_full = time.time() - start_time\n76: n_estimators_full = gbm_full.n_estimators_\n77: \n78: start_time = time.time()\n79: gbm_early_stopping.fit(X_train, y_train)\n80: training_time_early_stopping = time.time() - start_time\n81: estimators_early_stopping = gbm_early_stopping.n_estimators_\n82: \n83: # %%\n84: # Error Calculation\n85: # -----------------\n86: # The code calculates the :func:`~sklearn.metrics.mean_squared_error` for both\n87: # training and validation datasets for the models trained in the previous\n88: # section. It computes the errors for each boosting iteration. The purpose is\n89: # to assess the performance and convergence of the models.\n90: \n91: train_errors_without = []\n92: val_errors_without = []\n93: \n94: train_errors_with = []\n95: val_errors_with = []\n96: \n97: for i, (train_pred, val_pred) in enumerate(\n98:     zip(\n99:         gbm_full.staged_predict(X_train),\n100:         gbm_full.staged_predict(X_val),",
+      "digest": "64c0737e8af5b7d65baae3aa45095c68f31e60d53138269b3685c0cb105e693c"
+    },
+    "e6": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 46,
+      "end": 46,
+      "next_line": null,
+      "text": "46: from sklearn.datasets import fetch_california_housing",
+      "origin": "e2",
+      "digest": "c9b1e6beed4b024c11bc15e2533bf1c7f4ee473daf86100ac8c96ff91189b261"
+    },
+    "e7": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 51,
+      "end": 51,
+      "next_line": null,
+      "text": "51: data = fetch_california_housing()",
+      "origin": "e2",
+      "digest": "1e3c3e0961c73a5d9bedc622b608ac9f834e5ee49c6c2ebb53348dc026c29e4b"
+    },
+    "e8": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 54,
+      "end": 54,
+      "next_line": null,
+      "text": "54: X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)",
+      "origin": "e2",
+      "digest": "21e8cec94c832788eeb4c2d2fde4d6d9a6e90fb895640386c1d2ac0cd6a8b650"
+    },
+    "e9": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 67,
+      "end": 67,
+      "next_line": null,
+      "text": "67: gbm_early_stopping = GradientBoostingRegressor(",
+      "origin": "e2",
+      "digest": "404ddbd515a58914e57b99a44e4fbfb9e5e9af4aa34b6d77044f3c3af05b426b"
+    },
+    "e10": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 47,
+      "end": 47,
+      "next_line": null,
+      "text": "47: from sklearn.ensemble import GradientBoostingRegressor",
+      "origin": "e2",
+      "digest": "a81137810c7c77ef2cecd93c0835570b7d4a79db46ad92742119cf3963318448"
+    },
+    "e11": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 66,
+      "end": 66,
+      "next_line": null,
+      "text": "66: gbm_full = GradientBoostingRegressor(**params)",
+      "origin": "e2",
+      "digest": "9b54d55735bead9ecc50b743f373ff2fa602069ca87cdd6895a9da1c66ba0efe"
+    },
+    "e12": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 48,
+      "end": 48,
+      "next_line": null,
+      "text": "48: from sklearn.metrics import mean_squared_error",
+      "origin": "e2",
+      "digest": "421018a37d0f6b25cf738995628a3e7ea5f54c1ab5ac92b6077be65c867f80e7"
+    },
+    "e13": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 60,
+      "end": 80,
+      "next_line": 81,
+      "text": "60: # one with and another without early stopping. The purpose is to compare their\n61: # performance. It also calculates the training time and the `n_estimators_`\n62: # used by both models.\n63: \n64: params = dict(n_estimators=1000, max_depth=5, learning_rate=0.1, random_state=42)\n65: \n66: gbm_full = GradientBoostingRegressor(**params)\n67: gbm_early_stopping = GradientBoostingRegressor(\n68:     **params,\n69:     validation_fraction=0.1,\n70:     n_iter_no_change=10,\n71: )\n72: \n73: start_time = time.time()\n74: gbm_full.fit(X_train, y_train)\n75: training_time_full = time.time() - start_time\n76: n_estimators_full = gbm_full.n_estimators_\n77: \n78: start_time = time.time()\n79: gbm_early_stopping.fit(X_train, y_train)\n80: training_time_early_stopping = time.time() - start_time",
+      "digest": "e04336994443dba88c02961326d43da72c25af3bf6c6fa3afc3c73acbcdaabcb"
+    },
+    "e14": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 66,
+      "end": 68,
+      "next_line": null,
+      "text": "66: gbm_full = GradientBoostingRegressor(**params)\n67: gbm_early_stopping = GradientBoostingRegressor(\n68:     **params,",
+      "origin": "e2",
+      "digest": "1df259025d11c50ca04735a4931e4e7db8a85562c05793fc994bb40f4c93d4e4"
+    },
+    "e15": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 44,
+      "end": 44,
+      "next_line": null,
+      "text": "44: import matplotlib.pyplot as plt",
+      "origin": "e2",
+      "digest": "64a6d217650a0054fa5daee3699f5b313c763c4c192c96dbb2e91db13e3a3c03"
+    },
+    "e16": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 59,
+      "end": 62,
+      "next_line": null,
+      "text": "59: # Two :class:`~sklearn.ensemble.GradientBoostingRegressor` models are trained:\n60: # one with and another without early stopping. The purpose is to compare their\n61: # performance. It also calculates the training time and the `n_estimators_`\n62: # used by both models.",
+      "origin": "e2",
+      "digest": "bf2105dba3a0d2a4df46a9ce2fdfaacf29be7a03ad565969f382576b3ac3e13e"
+    },
+    "e17": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 42,
+      "end": 49,
+      "next_line": null,
+      "text": "42: import time\n43: \n44: import matplotlib.pyplot as plt\n45: \n46: from sklearn.datasets import fetch_california_housing\n47: from sklearn.ensemble import GradientBoostingRegressor\n48: from sklearn.metrics import mean_squared_error\n49: from sklearn.model_selection import train_test_split",
+      "origin": "e2",
+      "digest": "b534bfefd19bca73d15952a3e62c847c408c7c8c681c3118b167489365ceaf23"
+    },
+    "e18": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "sklearn/ensemble/_gb.py",
+      "start": 1910,
+      "end": 1920,
+      "next_line": 1921,
+      "text": "1910:     n_iter_no_change : int, default=None\n1911:         ``n_iter_no_change`` is used to decide if early stopping will be used\n1912:         to terminate training when validation score is not improving. By\n1913:         default it is set to None to disable early stopping. If set to a\n1914:         number, it will set aside ``validation_fraction`` size of the training\n1915:         data as validation and terminate training when validation score is not\n1916:         improving in all of the previous ``n_iter_no_change`` numbers of\n1917:         iterations.\n1918:         Values must be in the range `[1, inf)`.\n1919:         See\n1920:         :ref:`sphx_glr_auto_examples_ensemble_plot_gradient_boosting_early_stopping.py`.",
+      "digest": "7fb01b41362cff1b176ad05e097e7183a1acff30d0053447ecb0232853f052c1"
+    },
+    "e19": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+      "start": 66,
+      "end": 72,
+      "next_line": 73,
+      "text": "66: gbm_full = GradientBoostingRegressor(**params)\n67: gbm_early_stopping = GradientBoostingRegressor(\n68:     **params,\n69:     validation_fraction=0.1,\n70:     n_iter_no_change=10,\n71: )\n72: ",
+      "digest": "ca2262073e76073e409b04c6e1eae90a758baf07713e225a0a1caa01a86da1ea"
+    },
+    "e20": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "sklearn/ensemble/_gb.py",
+      "start": 1743,
+      "end": 1760,
+      "next_line": 1761,
+      "text": "1743: class GradientBoostingRegressor(RegressorMixin, BaseGradientBoosting):\n1744:     \"\"\"Gradient Boosting for regression.\n1745: \n1746:     This estimator builds an additive model in a forward stage-wise fashion; it\n1747:     allows for the optimization of arbitrary differentiable loss functions. In\n1748:     each stage a regression tree is fit on the negative gradient of the given\n1749:     loss function.\n1750: \n1751:     :class:`~sklearn.ensemble.HistGradientBoostingRegressor` is a much faster variant\n1752:     of this algorithm for intermediate and large datasets (`n_samples >= 10_000`) and\n1753:     supports monotonic constraints.\n1754: \n1755:     Read more in the :ref:`User Guide <gradient_boosting>`.\n1756: \n1757:     Parameters\n1758:     ----------\n1759:     loss : {'squared_error', 'absolute_error', 'huber', 'quantile'}, \\\n1760:             default='squared_error'",
+      "digest": "e8cda0d8d4642714c04cca26a09ff5787430ac0b2d100253b41b00ba7fa81b30"
+    },
+    "e21": {
+      "kind": "source",
+      "revision": "a543a279456a607f104357b9fb445c2c197f090e",
+      "path": "sklearn/ensemble/_gb.py",
+      "start": 381,
+      "end": 395,
+      "next_line": 396,
+      "text": "381:         n_iter_no_change=None,\n382:         tol=1e-4,\n383:         criterion=\"deprecated\",\n384:         categorical_features=None,\n385:     ):\n386:         self.n_estimators = n_estimators\n387:         self.learning_rate = learning_rate\n388:         self.loss = loss\n389:         self.criterion = criterion\n390:         self.min_samples_split = min_samples_split\n391:         self.min_samples_leaf = min_samples_leaf\n392:         self.min_weight_fraction_leaf = min_weight_fraction_leaf\n393:         self.subsample = subsample\n394:         self.max_features = max_features\n395:         self.max_depth = max_depth",
+      "digest": "5d3aac95cb1773f6778bdbcc60ddd35cea068cf8f50d5cd1616ff7652ae3bf43"
+    }
+  },
+  "artifacts": {
+    "overview": {
+      "sections": [
+        {
+          "id": "purpose",
+          "title": "Purpose",
+          "text": "Demonstrate early stopping in GradientBoostingRegressor by monitoring validation loss. The script visualizes how n_iter_no_change controls training termination, using the California housing dataset to illustrate convergence behavior and model selection.",
+          "refs": [
+            "run.entry@1",
+            "run.model@1",
+            "run.data@1"
+          ]
+        },
+        {
+          "id": "structure",
+          "title": "Structure",
+          "text": "The entry point loads data, splits it into training and external holdout sets, and configures the regressor. It iteratively fits the model, tracking internal validation scores to trigger early stopping based on the specified integer parameter.",
+          "refs": [
+            "run.entry@1",
+            "run.config@1",
+            "run.external_holdout@1",
+            "run.internal_holdout@1"
+          ]
+        },
+        {
+          "id": "experiment",
+          "title": "Experiment",
+          "text": "The experiment executes the supplied script to trace the early-stopping mechanism. It references the accepted entry fact to confirm the execution path, verifying that the integer configuration value governs the stopping criterion during the gradient boosting process.",
+          "refs": [
+            "run.entry@1",
+            "run.config@1"
+          ]
+        }
+      ]
+    },
+    "runbook": {
+      "sections": [
+        {
+          "id": "setup",
+          "title": "Setup",
+          "text": "Execute the script using `python examples/ensemble/plot_gradient_boosting_early_stopping.py` from the repository root. The environment requires Python with scikit-learn and matplotlib installed. Static analysis confirms the necessary imports are present, but runtime execution success is not verified by the provided observations.",
+          "refs": [
+            "run.entry@1",
+            "run.launch@1"
+          ]
+        },
+        {
+          "id": "configuration",
+          "title": "Configuration",
+          "text": "The script loads the California Housing dataset and splits it with a 0.2 external test size. The Gradient Boosting model is configured with an internal validation fraction of 0.1. The `n_iter_no_change` parameter is set to the default value of 10, as no override is applied in the visible code.",
+          "refs": [
+            "run.data@1",
+            "run.external_holdout@1",
+            "run.internal_holdout@1",
+            "run.config@1"
+          ]
+        },
+        {
+          "id": "outputs",
+          "title": "Outputs",
+          "text": "The script generates a matplotlib plot comparing model performance. The specific file path or display behavior is not explicitly defined in the provided facts, only that `matplotlib.pyplot` is imported and used for plotting. No other output artifacts are documented in the active evidence.",
+          "refs": [
+            "run.output@1"
+          ]
+        }
+      ],
+      "commands": [
+        {
+          "argv": [
+            "python",
+            "examples/ensemble/plot_gradient_boosting_early_stopping.py"
+          ],
+          "cwd": ".",
+          "level": "static",
+          "refs": [
+            "run.entry@1",
+            "run.config@1",
+            "run.launch@1"
+          ]
+        }
+      ]
+    },
+    "architecture": {
+      "nodes": [
+        {
+          "id": "entry",
+          "role": "entry",
+          "label": "examples/ensemble/plot_gradient_boosting_early_stopping.py",
+          "ref": "run.entry@1"
+        },
+        {
+          "id": "config",
+          "role": "config",
+          "label": "n_iter_no_change=10",
+          "ref": "run.config@1"
+        },
+        {
+          "id": "data",
+          "role": "data",
+          "label": "fetch_california_housing",
+          "ref": "run.data@1"
+        },
+        {
+          "id": "model",
+          "role": "model",
+          "label": "GradientBoostingRegressor",
+          "ref": "run.model@1"
+        },
+        {
+          "id": "output",
+          "role": "output",
+          "label": "matplotlib.pyplot",
+          "ref": "run.output@1"
+        }
+      ],
+      "edges": [
+        {
+          "from": "entry",
+          "to": "model",
+          "relation": "constructs",
+          "refs": [
+            "run.model@1"
+          ]
+        },
+        {
+          "from": "data",
+          "to": "model",
+          "relation": "passes",
+          "refs": [
+            "run.data@1",
+            "run.model@1"
+          ]
+        },
+        {
+          "from": "config",
+          "to": "model",
+          "relation": "configures",
+          "refs": [
+            "run.config@1",
+            "run.model@1"
+          ]
+        },
+        {
+          "from": "model",
+          "to": "output",
+          "relation": "writes",
+          "refs": [
+            "run.model@1",
+            "run.output@1"
+          ]
+        }
+      ]
+    },
+    "code_notes": {
+      "sections": [
+        {
+          "id": "implementation",
+          "title": "Implementation",
+          "text": "The script loads California housing data, splits it with a 0.2 test size, and instantiates GradientBoostingRegressor. It configures early stopping with a 0.1 internal validation fraction and the default n_iter_no_change of 10. The model fits on the training split, executing the boosting loop internally before plotting results.",
+          "refs": [
+            "run.entry@1",
+            "run.data@1",
+            "run.model@1",
+            "run.internal_holdout@1",
+            "run.config@1"
+          ]
+        },
+        {
+          "id": "methodology",
+          "title": "Methodology",
+          "text": "The experiment implements Friedman’s greedy function approximation by fitting additive regression trees stage-wise. Early stopping monitors internal validation performance, halting training after 10 iterations without sufficient improvement. This contrasts with standard boosting, which trains for a fixed number of iterations, allowing comparison of overfitting behavior.",
+          "refs": [
+            "run.method@1",
+            "run.forward@1",
+            "run.config@1"
+          ]
+        }
+      ]
+    }
+  },
+  "stage": 9,
+  "attempt": 0,
+  "method_attempt": 2,
+  "method_done": true,
+  "reviewed": [
+    {
+      "type": "review",
+      "reason": "branch_ambiguity",
+      "review_kind": "independent",
+      "fact": {
+        "scope": "run",
+        "key": "internal_holdout",
+        "value": null,
+        "evidence": [
+          "e9"
+        ],
+        "depends": [
+          "run.entry@1",
+          "run.config@1"
+        ],
+        "reason": "The validation_fraction parameter is not explicitly set in the visible excerpt, so the default is used, but the exact value is not provided in the evidence."
+      },
+      "previous": null,
+      "accepted": "run.internal_holdout@1",
+      "call": 7,
+      "first_call": 6,
+      "answer": {
+        "value": 0.1,
+        "evidence": [
+          "e13"
+        ],
+        "reason": "The selected estimator `gbm_early_stopping` is instantiated with `validation_fraction=0.1` on line 69, which defines the fraction of the training split held out for early stopping.",
+        "proof": {
+          "selection": [
+            "e13"
+          ],
+          "effect": [
+            "e13"
+          ]
+        }
+      },
+      "packet": {
+        "instruction": "Independently determine the requested field. Compare the selected branch to the exact command. Return {\"value\":scalar_or_list_or_null,\"evidence\":[\"eID\"],\"reason\":\"which execution condition holds and where the operation applies\",\"proof\":{\"selection\":[\"eID\"],\"effect\":[\"eID\"]}}. For a change, cite the selection and the actual effect separately; a single line can play both roles where applicable. Use the requested field names exactly, including any user-defined claim keys. Use \"defaults\" for the focused option’s original default scalar and \"config\" for its effective scalar, even when the source uses another name. Put provenance in \"reason\", not the value. For entry use the exact repository-relative script path. For data, model and loss use the unqualified symbol only. Cite exact source lines for both a guard and the statement that applies it if they are separate. A README, CLI declaration or implementation elsewhere does not establish the selected execution path. For method, status \"active\" means executed on the selected path, \"inactive\" means absent or disabled on that path, and \"partial\" means a specific subpart runs. Unknown is null with reason and the evidence inspected. Return one method evidence list per numbered task item, in order. Explain each item's condition in reason. For launch use static, config_observation or executed only; an observation must match the target invocation.",
+        "context": "{\"argv\": [\"python\", \"examples/ensemble/plot_gradient_boosting_early_stopping.py\"], \"focus\": \"early-stopping n_iter_no_change\", \"focus_type\": \"integer\", \"question\": \"What fraction of the training split is held out inside the early-stop estimator? Return number.\", \"field\": \"internal_holdout\", \"cwd\": \".\"}\n\ne9 examples/ensemble/plot_gradient_boosting_early_stopping.py:67-67; next_line=None\n67: gbm_early_stopping = GradientBoostingRegressor(\n\ne1 examples/ensemble/plot_gradient_boosting_early_stopping.py:1-28; next_line=29\n1: \"\"\"\n2: ===================================\n3: Early stopping in Gradient Boosting\n4: ===================================\n5: \n6: Gradient Boosting is an ensemble technique that combines multiple weak\n7: learners, typically decision trees, to create a robust and powerful\n8: predictive model. It does so in an iterative fashion, where each new stage\n9: (tree) corrects the errors of the previous ones.\n10: \n11: Early stopping is a technique in Gradient Boosting that allows us to find\n12: the optimal number of iterations required to build a model that generalizes\n13: well to unseen data and avoids overfitting. The concept is simple: we set\n14: aside a portion of our dataset as a validation set (specified using\n15: `validation_fraction`) to assess the model's performance during training.\n16: As the model is iteratively built with additional stages (trees), its\n17: performance on the validation set is monitored as a function of the\n18: number of steps.\n19: \n20: Early stopping becomes effective when the model's performance on the\n21: validation set plateaus or worsens (within deviations specified by `tol`)\n22: over a certain number of consecutive stages (specified by `n_iter_no_change`).\n23: This signals that the model has reached a point where further iterations may\n24: lead to overfitting, and it's time to stop training.\n25: \n26: The number of estimators (trees) in the final model, when early stopping is\n27: applied, can be accessed using the `n_estimators_` attribute. Overall, early\n28: stopping is a valuable tool to strike a balance between model performance and",
+        "visible": [
+          "e9",
+          "e1"
+        ],
+        "evidence_size": 12,
+        "previous": {
+          "scope": "run",
+          "key": "internal_holdout",
+          "value": null,
+          "evidence": [
+            "e9"
+          ],
+          "depends": [
+            "run.entry@1",
+            "run.config@1"
+          ],
+          "reason": "The validation_fraction parameter is not explicitly set in the visible excerpt, so the default is used, but the exact value is not provided in the evidence."
+        }
+      }
+    }
+  ],
+  "pending": [],
+  "feedback": "{}",
+  "feedback_ids": [],
+  "tool_links": [],
+  "launch_sources": {
+    "examples/ensemble/plot_gradient_boosting_early_stopping.py": []
+  },
+  "branch_audit_done": true,
+  "completed": true
+}

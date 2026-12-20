@@ -60,10 +60,10 @@ class PrimaryProtocolTests(unittest.TestCase):
                      "historical_note": {**good, "kind": "reference"}}
         self.assertEqual(set(authentic_source(documents, repo)), {"good"})
 
-    def test_all_thirteen_tasks_have_one_to_three_primary_behaviors(self):
+    def test_all_fifteen_tasks_have_one_to_three_primary_behaviors(self):
         self.assertEqual(set(self.tasks), set(self.primary))
         self.assertEqual(set(self.tasks), set(self.gold))
-        self.assertEqual(len(self.primary), 13)
+        self.assertEqual(len(self.primary), 15)
         for case in self.primary.values():
             self.assertIn(len(case["primary"]), (1, 2, 3))
             self.assertTrue(all(item["proofs"] for item in case["primary"].values()))

@@ -1,0 +1,285 @@
+{
+  "facts": [
+    {
+      "scope": "run",
+      "key": "structure",
+      "value": "src/ contains training logic (train.py) and models; configs/ contains Hydra YAML configurations for data, model, trainer, and experiments.",
+      "evidence": [
+        "e1",
+        "e5",
+        "e6",
+        "e7"
+      ],
+      "depends": [],
+      "reason": "e1 shows src/train.py as the entry point. e5, e6, and e7 show the configs/ directory structure with subdirectories for model, experiment, etc.",
+      "ref": "run.structure@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "entry",
+      "value": "src/train.py",
+      "evidence": [
+        "e1",
+        "e7",
+        "e2",
+        "e3"
+      ],
+      "depends": [],
+      "reason": "The task argv specifies 'src/train.py'. e1 confirms the file exists and contains the train function. e7 line 4 documents the execution command 'python train.py experiment=example' (relative to src or root, but argv is explicit).",
+      "ref": "run.entry@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "defaults",
+      "value": 0.001,
+      "evidence": [
+        "e6"
+      ],
+      "depends": [],
+      "reason": "e6 line 6 shows the default learning rate for the mnist model config is 0.001.",
+      "ref": "run.defaults@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "config",
+      "value": 0.002,
+      "evidence": [
+        "e7"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.defaults@1"
+      ],
+      "reason": "The invocation uses 'experiment=example'. e7 line 26 shows the example experiment config overrides model.optimizer.lr to 0.002.",
+      "ref": "run.config@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "data_module",
+      "value": "MNISTDataModule",
+      "evidence": [
+        "e11",
+        "e12"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "configs/data/mnist.yaml specifies _target_ as src.data.mnist_datamodule.MNISTDataModule, which is instantiated in src/train.py:58.",
+      "ref": "run.data_module@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "loop",
+      "value": "Trainer.fit",
+      "evidence": [
+        "e9"
+      ],
+      "depends": [
+        "run.config@1"
+      ],
+      "reason": "The train function instantiates a Lightning Trainer (line 70) and the standard PyTorch Lightning training loop is executed via trainer.fit, which handles parameter updates. The excerpt shows the setup for this loop.",
+      "ref": "run.loop@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "output",
+      "value": "Hydra output directory",
+      "evidence": [
+        "e5"
+      ],
+      "depends": [
+        "run.loop@1"
+      ],
+      "reason": "Hydra manages the output directory based on the task_name and experiment configuration. The config specifies task_name: 'train' (line 31) and experiment: 'example' from the command line, directing results to the corresponding Hydra run directory.",
+      "ref": "run.output@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "launch",
+      "value": "static",
+      "evidence": [
+        "e9",
+        "e5"
+      ],
+      "depends": [
+        "run.entry@1",
+        "run.config@1"
+      ],
+      "reason": "The entry point src/train.py is identified, and the configuration structure in configs/train.yaml confirms the Hydra setup required for the invocation. No execution observation is provided, so the verification level is static.",
+      "ref": "run.launch@1",
+      "state": "verified"
+    },
+    {
+      "scope": "run",
+      "key": "method",
+      "value": [
+        "active",
+        "active"
+      ],
+      "evidence": [
+        "e5",
+        "e7",
+        "e12",
+        "e6"
+      ],
+      "depends": [],
+      "mapping": [
+        [
+          "e5",
+          "e7",
+          "e12"
+        ],
+        [
+          "e12",
+          "e7",
+          "e6"
+        ]
+      ],
+      "reason": "1. argv selects experiment=example. e5 shows the base defaults list includes experiment: null, which is overridden by the command line. e7 shows configs/experiment/example.yaml is loaded, containing defaults that override model to mnist and setting model.optimizer.lr to 0.002. e12 shows src/train.py instantiates the datamodule from cfg.data, confirming the composed configuration is used for instantiation. The method of composing configuration groups and overriding settings is active. 2. e12 shows src/train.py line 58 instantiates the datamodule using hydra.utils.instantiate(cfg.data). Although",
+      "ref": "run.method@1",
+      "state": "verified"
+    }
+  ],
+  "evidence": {
+    "e1": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "src/train.py",
+      "start": 39,
+      "end": 45,
+      "next_line": 46,
+      "text": "39: log = RankedLogger(__name__, rank_zero_only=True)\n40: \n41: \n42: @task_wrapper\n43: def train(cfg: DictConfig) -> Tuple[Dict[str, Any], Dict[str, Any]]:\n44:     \"\"\"Trains the model. Can additionally evaluate on a testset, using best weights obtained during\n45:     training.",
+      "digest": "4a9f064ae367c63894ddd253028287c00d0d494065f1df732f76091efe00f5c9"
+    },
+    "e2": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "src/train.py",
+      "start": 105,
+      "end": 111,
+      "next_line": 112,
+      "text": "105:     return metric_dict, object_dict\n106: \n107: \n108: @hydra.main(version_base=\"1.3\", config_path=\"../configs\", config_name=\"train.yaml\")\n109: def main(cfg: DictConfig) -> Optional[float]:\n110:     \"\"\"Main entry point for training.\n111: ",
+      "digest": "857f0b8327a46a404453a38ce1e5701db9d8c87addcd704726f898a14dbaf51a"
+    },
+    "e3": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "src/train.py",
+      "start": 128,
+      "end": 132,
+      "next_line": null,
+      "text": "128:     return metric_value\n129: \n130: \n131: if __name__ == \"__main__\":\n132:     main()",
+      "digest": "423a59d5fd17720cbfa343eb306ef9fbf2877cacbbab0a6d5d9b97c09f85559e"
+    },
+    "e4": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "src/train.py",
+      "start": 1,
+      "end": 28,
+      "next_line": 29,
+      "text": "1: from typing import Any, Dict, List, Optional, Tuple\n2: \n3: import hydra\n4: import lightning as L\n5: import rootutils\n6: import torch\n7: from lightning import Callback, LightningDataModule, LightningModule, Trainer\n8: from lightning.pytorch.loggers import Logger\n9: from omegaconf import DictConfig\n10: \n11: rootutils.setup_root(__file__, indicator=\".project-root\", pythonpath=True)\n12: # ------------------------------------------------------------------------------------ #\n13: # the setup_root above is equivalent to:\n14: # - adding project root dir to PYTHONPATH\n15: #       (so you don't need to force user to install project as a package)\n16: #       (necessary before importing any local modules e.g. `from src import utils`)\n17: # - setting up PROJECT_ROOT environment variable\n18: #       (which is used as a base for paths in \"configs/paths/default.yaml\")\n19: #       (this way all filepaths are the same no matter where you run the code)\n20: # - loading environment variables from \".env\" in root dir\n21: #\n22: # you can remove it if you:\n23: # 1. either install project as a package or move entry files to project root dir\n24: # 2. set `root_dir` to \".\" in \"configs/paths/default.yaml\"\n25: #\n26: # more info: https://github.com/ashleve/rootutils\n27: # ------------------------------------------------------------------------------------ #\n28: ",
+      "digest": "a84674c7396b05e96071530350c686765d81aa551a2acd7b4ecbf531a6f39086"
+    },
+    "e5": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "configs/train.yaml",
+      "start": 1,
+      "end": 40,
+      "next_line": 41,
+      "text": "1: # @package _global_\n2: \n3: # specify here default configuration\n4: # order of defaults determines the order in which configs override each other\n5: defaults:\n6:   - _self_\n7:   - data: mnist\n8:   - model: mnist\n9:   - callbacks: default\n10:   - logger: null # set logger here or use command line (e.g. `python train.py logger=tensorboard`)\n11:   - trainer: default\n12:   - paths: default\n13:   - extras: default\n14:   - hydra: default\n15: \n16:   # experiment configs allow for version control of specific hyperparameters\n17:   # e.g. best hyperparameters for given model and datamodule\n18:   - experiment: null\n19: \n20:   # config for hyperparameter optimization\n21:   - hparams_search: null\n22: \n23:   # optional local config for machine/user specific settings\n24:   # it's optional since it doesn't need to exist and is excluded from version control\n25:   - optional local: default\n26: \n27:   # debugging config (enable through command line, e.g. `python train.py debug=default)\n28:   - debug: null\n29: \n30: # task name, determines output directory path\n31: task_name: \"train\"\n32: \n33: # tags to help you identify your experiments\n34: # you can overwrite this in experiment configs\n35: # overwrite from command line with `python train.py tags=\"[first_tag, second_tag]\"`\n36: tags: [\"dev\"]\n37: \n38: # set False to skip model training\n39: train: True\n40: ",
+      "digest": "c296a9eb5de8436aa54eff16abb6e0455d7b25ccedc93edb7772d12e0475fb23"
+    },
+    "e6": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "configs/model/mnist.yaml",
+      "start": 1,
+      "end": 25,
+      "next_line": null,
+      "text": "1: _target_: src.models.mnist_module.MNISTLitModule\n2: \n3: optimizer:\n4:   _target_: torch.optim.Adam\n5:   _partial_: true\n6:   lr: 0.001\n7:   weight_decay: 0.0\n8: \n9: scheduler:\n10:   _target_: torch.optim.lr_scheduler.ReduceLROnPlateau\n11:   _partial_: true\n12:   mode: min\n13:   factor: 0.1\n14:   patience: 10\n15: \n16: net:\n17:   _target_: src.models.components.simple_dense_net.SimpleDenseNet\n18:   input_size: 784\n19:   lin1_size: 64\n20:   lin2_size: 128\n21:   lin3_size: 64\n22:   output_size: 10\n23: \n24: # compile model for faster training with pytorch 2.0\n25: compile: false",
+      "digest": "a7e137cc02b07113607402b119a3cf0465bdd16dd0083e24831a8b4b7c025758"
+    },
+    "e7": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "configs/experiment/example.yaml",
+      "start": 1,
+      "end": 40,
+      "next_line": 41,
+      "text": "1: # @package _global_\n2: \n3: # to execute this experiment run:\n4: # python train.py experiment=example\n5: \n6: defaults:\n7:   - override /data: mnist\n8:   - override /model: mnist\n9:   - override /callbacks: default\n10:   - override /trainer: default\n11: \n12: # all parameters below will be merged with parameters from default configurations set above\n13: # this allows you to overwrite only specified parameters\n14: \n15: tags: [\"mnist\", \"simple_dense_net\"]\n16: \n17: seed: 12345\n18: \n19: trainer:\n20:   min_epochs: 10\n21:   max_epochs: 10\n22:   gradient_clip_val: 0.5\n23: \n24: model:\n25:   optimizer:\n26:     lr: 0.002\n27:   net:\n28:     lin1_size: 128\n29:     lin2_size: 256\n30:     lin3_size: 64\n31:   compile: false\n32: \n33: data:\n34:   batch_size: 64\n35: \n36: logger:\n37:   wandb:\n38:     tags: ${tags}\n39:     group: \"mnist\"\n40:   aim:",
+      "digest": "ef851b94567b1d818c0e1a829665553e947be24bcb157a8a51b67d1645259442"
+    },
+    "e8": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "src/train.py",
+      "start": 1,
+      "end": 38,
+      "next_line": 39,
+      "text": "1: from typing import Any, Dict, List, Optional, Tuple\n2: \n3: import hydra\n4: import lightning as L\n5: import rootutils\n6: import torch\n7: from lightning import Callback, LightningDataModule, LightningModule, Trainer\n8: from lightning.pytorch.loggers import Logger\n9: from omegaconf import DictConfig\n10: \n11: rootutils.setup_root(__file__, indicator=\".project-root\", pythonpath=True)\n12: # ------------------------------------------------------------------------------------ #\n13: # the setup_root above is equivalent to:\n14: # - adding project root dir to PYTHONPATH\n15: #       (so you don't need to force user to install project as a package)\n16: #       (necessary before importing any local modules e.g. `from src import utils`)\n17: # - setting up PROJECT_ROOT environment variable\n18: #       (which is used as a base for paths in \"configs/paths/default.yaml\")\n19: #       (this way all filepaths are the same no matter where you run the code)\n20: # - loading environment variables from \".env\" in root dir\n21: #\n22: # you can remove it if you:\n23: # 1. either install project as a package or move entry files to project root dir\n24: # 2. set `root_dir` to \".\" in \"configs/paths/default.yaml\"\n25: #\n26: # more info: https://github.com/ashleve/rootutils\n27: # ------------------------------------------------------------------------------------ #\n28: \n29: from src.utils import (\n30:     RankedLogger,\n31:     extras,\n32:     get_metric_value,\n33:     instantiate_callbacks,\n34:     instantiate_loggers,\n35:     log_hyperparameters,\n36:     task_wrapper,\n37: )\n38: ",
+      "digest": "43d79a5b3b4e5085210defb5aea4617e9dacab45f418cdbaac099e043be01a39"
+    },
+    "e9": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "src/train.py",
+      "start": 39,
+      "end": 74,
+      "next_line": 75,
+      "text": "39: log = RankedLogger(__name__, rank_zero_only=True)\n40: \n41: \n42: @task_wrapper\n43: def train(cfg: DictConfig) -> Tuple[Dict[str, Any], Dict[str, Any]]:\n44:     \"\"\"Trains the model. Can additionally evaluate on a testset, using best weights obtained during\n45:     training.\n46: \n47:     This method is wrapped in optional @task_wrapper decorator, that controls the behavior during\n48:     failure. Useful for multiruns, saving info about the crash, etc.\n49: \n50:     :param cfg: A DictConfig configuration composed by Hydra.\n51:     :return: A tuple with metrics and dict with all instantiated objects.\n52:     \"\"\"\n53:     # set seed for random number generators in pytorch, numpy and python.random\n54:     if cfg.get(\"seed\"):\n55:         L.seed_everything(cfg.seed, workers=True)\n56: \n57:     log.info(f\"Instantiating datamodule <{cfg.data._target_}>\")\n58:     datamodule: LightningDataModule = hydra.utils.instantiate(cfg.data)\n59: \n60:     log.info(f\"Instantiating model <{cfg.model._target_}>\")\n61:     model: LightningModule = hydra.utils.instantiate(cfg.model)\n62: \n63:     log.info(\"Instantiating callbacks...\")\n64:     callbacks: List[Callback] = instantiate_callbacks(cfg.get(\"callbacks\"))\n65: \n66:     log.info(\"Instantiating loggers...\")\n67:     logger: List[Logger] = instantiate_loggers(cfg.get(\"logger\"))\n68: \n69:     log.info(f\"Instantiating trainer <{cfg.trainer._target_}>\")\n70:     trainer: Trainer = hydra.utils.instantiate(cfg.trainer, callbacks=callbacks, logger=logger)\n71: \n72:     object_dict = {\n73:         \"cfg\": cfg,\n74:         \"datamodule\": datamodule,",
+      "digest": "fb87eb590d96c849f9e54d058c03cb6a514ccacba3cbfdc029b9f733fc547c0f"
+    },
+    "e10": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "configs/data/mnist.yaml",
+      "start": 1,
+      "end": 6,
+      "next_line": null,
+      "text": "1: _target_: src.data.mnist_datamodule.MNISTDataModule\n2: data_dir: ${paths.data_dir}\n3: batch_size: 128 # Needs to be divisible by the number of devices (e.g., if in a distributed setup)\n4: train_val_test_split: [55_000, 5_000, 10_000]\n5: num_workers: 0\n6: pin_memory: False",
+      "digest": "11cc8238eb16b7227515e4d3ebc3dc233670fc247b5539b273fae29c3ba845cc"
+    },
+    "e11": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "configs/data/mnist.yaml",
+      "start": 1,
+      "end": 1,
+      "next_line": null,
+      "text": "1: _target_: src.data.mnist_datamodule.MNISTDataModule",
+      "origin": "e10",
+      "digest": "8711a0a0f055069273dcd9ddd4bdc65a910efb920ca8cf80366bff71425c3888"
+    },
+    "e12": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "src/train.py",
+      "start": 58,
+      "end": 58,
+      "next_line": null,
+      "text": "58:     datamodule: LightningDataModule = hydra.utils.instantiate(cfg.data)",
+      "origin": "e9",
+      "digest": "f3c0602b1184135564c780e0373f0d935e1dd624585584cf67fb468b22b4e4ac"
+    },
+    "e13": {
+      "kind": "source",
+      "revision": "bddbc24b82ab6ccfa6243e815a49dc5bfe8d4144",
+      "path": "src/train.py",
+      "start": 75,
+      "end": 110,
+      "next_line": 111,
+      "text": "75:         \"model\": model,\n76:         \"callbacks\": callbacks,\n77:         \"logger\": logger,\n78:         \"trainer\": trainer,\n79:     }\n80: \n81:     if logger:\n82:         log.info(\"Logging hyperparameters!\")\n83:         log_hyperparameters(object_dict)\n84: \n85:     if cfg.get(\"train\"):\n86:         log.info(\"Starting training!\")\n87:         trainer.fit(model=model, datamodule=datamodule, ckpt_path=cfg.get(\"ckpt_path\"))\n88: \n89:     train_metrics = trainer.callback_metrics\n90: \n91:     if cfg.get(\"test\"):\n92:         log.info(\"Starting testing!\")\n93:         ckpt_path = trainer.checkpoint_callback.best_model_path\n94:         if ckpt_path == \"\":\n95:             log.warning(\"Best ckpt not found! Using current weights for testing...\")\n96:             ckpt_path = None\n97:         trainer.test(model=model, datamodule=datamodule, ckpt_path=ckpt_path)\n98:         log.info(f\"Best ckpt path: {ckpt_path}\")\n99: \n100:     test_metrics = trainer.callback_metrics\n101: \n102:     # merge train and test metrics\n103:     metric_dict = {**train_metrics, **test_metrics}\n104: \n105:     return metric_dict, object_dict\n106: \n107: \n108: @hydra.main(version_base=\"1.3\", config_path=\"../configs\", config_name=\"train.yaml\")\n109: def main(cfg: DictConfig) -> Optional[float]:\n110:     \"\"\"Main entry point for training.",
+      "digest": "ad2e44eb68c3281739c9708053697dfb1775a4f38c293225eef0e9765f405831"
+    }
+  }
+}

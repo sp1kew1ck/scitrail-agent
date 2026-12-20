@@ -1,0 +1,117 @@
+{
+  "freeze": {
+    "digest": "b1dd45b6733e8d5cefd04ea88d6262a26ca790b77bf592213a22090404b5cf96",
+    "primary_rubric": "8daacf435e5d03a4c9d8d5ac51587a8d4a49de4fba19bb11954bbc8597fe5eac",
+    "gold": "49715c9e8cb3c5585948990ce4a67e3573a67dcbb12869f7350b3079873b6c8e",
+    "provider_order": [
+      "kimi-k3.1-pro",
+      "glm-5.4",
+      "qwen4-max"
+    ],
+    "reservation_per_case": {
+      "kimi-k3.1-pro": 65000,
+      "glm-5.4": 82000,
+      "qwen4-max": 63000
+    },
+    "max_output": 1150,
+    "checkpoints": [
+      4,
+      9,
+      13
+    ],
+    "protocol": "scitrail-generic-4"
+  },
+  "arm": "small",
+  "cases": [
+    {
+      "case": "nano-override",
+      "path": "nano-override/trace.json",
+      "sha256": "28f427b122438e8354bc782c3a0484a1e414ae4af262e99b6f8e400eab52905d",
+      "assigned_strong": "kimi-k3.1-pro"
+    },
+    {
+      "case": "wlm-override",
+      "path": "wlm-override/trace.json",
+      "sha256": "a191a62e32b339e67ffb46fe4c1d489dc5640d2b95ef419b320ea6a07c1dfc61",
+      "assigned_strong": "glm-5.4"
+    },
+    {
+      "case": "pyg-override",
+      "path": "pyg-override/trace.json",
+      "sha256": "df93abcc8509a52e3880ebb705a79a81278c3adae0c5029f707b80535125d90f",
+      "assigned_strong": "qwen4-max"
+    },
+    {
+      "case": "nano-resume",
+      "path": "nano-resume/trace.json",
+      "sha256": "e9c88c4a3f7b27b177cb3479b2956d5353d33108bfc6bf0a30d547234e9948d0",
+      "assigned_strong": "qwen4-max"
+    },
+    {
+      "case": "wlm-adamw",
+      "path": "wlm-adamw/trace.json",
+      "sha256": "204a8940a45cdc480b8a93480ec14851513a3c73e1221119072a2fbf5dbc8d74",
+      "assigned_strong": "qwen4-max"
+    },
+    {
+      "case": "pyg-gdc",
+      "path": "pyg-gdc/trace.json",
+      "sha256": "351302bc11b15d965443a41fc45ffd1ef01a5db2e8c0807fdbdb5a52f88d53e1",
+      "assigned_strong": "qwen4-max"
+    },
+    {
+      "case": "nano-stale",
+      "path": "nano-stale/trace.json",
+      "sha256": "787d4670308e6d2209fe95e6a2a0680457871cd88e6ab49705f9df92a8f4c463",
+      "assigned_strong": "qwen4-max"
+    },
+    {
+      "case": "wlm-stale",
+      "path": "wlm-stale/trace.json",
+      "sha256": "931291234edf22406af9c892bbb8313f1194f8a513d3224697d69808056921a8",
+      "assigned_strong": "qwen4-max"
+    },
+    {
+      "case": "pyg-stale",
+      "path": "pyg-stale/trace.json",
+      "sha256": "668d2e6c23f48f9f0ab78863a22abca1f024dd38907193f2f2fa29f8d9e7d297",
+      "assigned_strong": "qwen4-max"
+    },
+    {
+      "case": "nano-causal",
+      "path": "nano-causal/trace.json",
+      "sha256": "40f7bb310da35454e9aeea89f9ce259c1719412ae573fda4d50d510b8c242ad3",
+      "assigned_strong": "qwen4-max"
+    },
+    {
+      "case": "wlm-tied",
+      "path": "wlm-tied/trace.json",
+      "sha256": "b701617b5b62a34a2559558ee1db4974dc7f3145608e243fa0274b3556383a95",
+      "assigned_strong": "qwen4-max"
+    },
+    {
+      "case": "pyg-norm",
+      "path": "pyg-norm/trace.json",
+      "sha256": "ad5e5ac318dc4792a8e46bfa33d019cdbfa9a8067f468f7c478da04bafb9187c",
+      "assigned_strong": "qwen4-max"
+    },
+    {
+      "case": "hydra-composition",
+      "path": "hydra-composition/trace.json",
+      "sha256": "6dd2011cf0b46a22627ca49b6704a95737c88630c64667fe3837455e11ae5d4b",
+      "assigned_strong": "qwen4-max"
+    },
+    {
+      "case": "vision-ema-eval",
+      "path": "vision-ema-eval/trace.json",
+      "sha256": "db08db5b852a27d845cf998551f0965d3dd5a9592001079fbe6bfd9d12256f9e",
+      "assigned_strong": "qwen4-max"
+    },
+    {
+      "case": "sklearn-early-stopping",
+      "path": "sklearn-early-stopping/trace.json",
+      "sha256": "9c073983b0a9a331b72a6910590dc32d02cc7e304e207260a6b7a6ca19964e9a",
+      "assigned_strong": "qwen4-max"
+    }
+  ]
+}
