@@ -145,6 +145,7 @@ def add_failures(doc, archive, paired):
         other = next((row for row in options if row["arm"] == "mini" and row["case"] != best_audited["case"]), None)
         chosen = [best_audited] + ([other] if other else [])
         options = chosen + [row for row in options if row not in chosen]
+    used_cases = set()
     mixed_result = details.get("audited/nano-resume", {})
     if "nano-resume" in paired and mixed_result.get("primary", {}).get("effective_layers", {}).get("status") == "conflicting_or_wrong_value":
         repair_trace = json.loads((archive / "audited/nano-resume/trace.json").read_text(encoding="utf-8"))
@@ -158,8 +159,8 @@ def add_failures(doc, archive, paired):
                               "这个例子表明，修正说明文字和改正供其他产物复用的事实是两个验收条件。")
             doc.add_paragraph("复盘路径为 runs/topic6/audited/nano-resume/trace.json，核对"
                               " document_audit.runbook、当前 config 及评测结果中的 effective_layers。", style="Caption")
+            used_cases.add("nano-resume")
             options = [row for row in options if row["arm"] == "mini" and row["case"] != "nano-resume"] + options
-    used_cases = {"nano-resume"} if 'repair' in locals() and repair.get("status") == "supported" else set()
     for row in options:
         case, group = row["case"], row["arm"]
         if case in used_cases:
