@@ -98,7 +98,9 @@ def draw_comparison(path, rows):
     im.save(path)
 
 
-def table(document, headers, rows):
+def table(document, caption, headers, rows):
+    label = document.add_paragraph(caption, style="Caption")
+    label.paragraph_format.keep_with_next = True
     output = document.add_table(rows=1, cols=len(headers))
     output.style = "Light Shading Accent 1"
     output.autofit = True
@@ -274,15 +276,13 @@ def build(args):
             figure = folder / "comparison.png"
             draw_comparison(figure, arms)
             add_visual(doc, figure, "图 2　配对任务的交付结果和平均模型开销")
-            table(doc, ("条件", "主要行为", "原交付", "严格交付", "均时（秒）"),
+            table(doc, "表 1　源码证据、成功率与运行耗时", ("条件", "主要行为", "原交付", "严格交付", "均时（秒）"),
                   [(GROUPS[key], f"{v['supported']}/{v['behaviors']}", f"{v['delivery_pass']}/{count}",
                     f"{v['four_artifact_pass']}/{count}", f"{v['mean_seconds']:.0f}")
                    for key, v in arms.items()])
-            doc.add_paragraph("表 1　源码证据、成功率与运行耗时", style="Caption")
-            table(doc, ("条件", "说明", "指南", "模块图", "解释", "方法证据", "调用"),
+            table(doc, "表 2　四类产物通过数量、方法核对与总调用次数", ("条件", "说明", "指南", "模块图", "解释", "方法证据", "调用"),
                   [(GROUPS[key], v["overview"], v["runbook"], v["architecture"], v["code_notes"],
                     f"{v['method_supported']}/{v['method_total']}", v["calls"]) for key, v in arms.items()])
-            doc.add_paragraph("表 2　四类产物通过数量、方法核对与总调用次数", style="Caption")
             b, c = arms["original"], arms["audited"]
             change = c["delivery_pass"] - b["delivery_pass"]
             tb, tc = b["input_tokens"] + b["output_tokens"], c["input_tokens"] + c["output_tokens"]
@@ -298,8 +298,7 @@ def build(args):
             comparisons = [(GROUPS[key], len(successes[key] & successes["audited"]),
                             len(successes[key] - successes["audited"]), len(successes["audited"] - successes[key]))
                            for key in ("mini", "original")]
-            table(doc, ("与核验版配对比较", "两组均通过", "仅对照组通过", "仅核验版通过"), comparisons)
-            doc.add_paragraph("表 3　同例交付变化", style="Caption")
+            table(doc, "表 3　同例交付变化", ("与核验版配对比较", "两组均通过", "仅对照组通过", "仅核验版通过"), comparisons)
             audited_traces = [json.loads((archive / "audited" / case / "trace.json").read_text(encoding="utf-8"))
                               for case in data["paired_cases"]]
             repairs = [item for trace in audited_traces for item in trace.get("document_audit", {}).values()]
