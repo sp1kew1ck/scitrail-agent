@@ -28,6 +28,7 @@ def main():
     experiment.add_argument("--case", action="append")
     experiment.add_argument("--arm", action="append", choices=("mini", "original", "audited"))
     experiment.add_argument("--resume", action="store_true")
+    experiment.add_argument("--workers", type=int, default=1, help="Concurrent cases, up to the model server slot count.")
     args = parser.parse_args()
     if args.action == "experiment":
         from .experiment import experiment_main
