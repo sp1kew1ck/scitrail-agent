@@ -165,6 +165,9 @@ def run_baseline(repo, task, output, client, identity):
     except StopRun as stop:
         status = stop.status
         run.state["stop_reason"] = str(stop)
+        if agent.messages and agent.messages[-1].get("role") == "exit":
+            agent.messages[-1].get("extra", {}).pop("traceback", None)
+            agent.save(agent.config.output_path)
     run.finalize(status)
     run.save()
     return run.state

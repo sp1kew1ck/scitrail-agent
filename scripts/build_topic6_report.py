@@ -10,7 +10,7 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Inches, Pt
+from docx.shared import Inches, Pt, RGBColor
 from PIL import Image, ImageDraw, ImageFont
 
 GROUPS = {"mini": "外部基线", "original": "原全小版", "audited": "证据核验版"}
@@ -191,7 +191,9 @@ def build(args):
         style.font.name = "Times New Roman"
         style.element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), "宋体")
         style.font.size = Pt({"Title": 18, "Heading 1": 15, "Heading 2": 12, "Caption": 10}.get(name, 12))
-        style.font.color.rgb = __import__("docx").shared.RGBColor.from_string("161616")
+        style.font.color.rgb = RGBColor.from_string("161616")
+    for border in doc.styles["Title"].element.xpath("./w:pPr/w:pBdr/w:bottom"):
+        border.set(qn("w:val"), "nil")
     doc.styles["Normal"].paragraph_format.space_after = Pt(6)
     doc.styles["Normal"].paragraph_format.line_spacing = 1.1
     doc.styles["Caption"].paragraph_format.space_after = Pt(7)
