@@ -176,6 +176,28 @@ def add_failures(doc, archive, paired):
             break
 
 
+def add_delivery_example(doc, archive, paired):
+    for case in ("pyg-gdc", "vision-ema-eval", *paired):
+        for group in ("audited", "original", "mini"):
+            case_dir = archive / group / case
+            graph = case_dir / "architecture.mmd"
+            guide = case_dir / "runbook.md"
+            if not graph.is_file() or not guide.is_file():
+                continue
+            edges = [line.strip() for line in graph.read_text(encoding="utf-8").splitlines() if "-->" in line]
+            commands = [line.strip() for line in guide.read_text(encoding="utf-8").splitlines() if line.strip().startswith("argv ")]
+            if not edges or not commands:
+                continue
+            doc.add_heading("实际交付示例", 2)
+            doc.add_paragraph(f"{case} 的{GROUPS[group]}输出包含目标命令及有向模块关系。运行指南保留参数顺序和验证级别。"
+                              "图边对应的事实编号、源码位置与语句见原 Mermaid 文件中的注释。")
+            for item in (commands[0], *edges[:2]):
+                p = doc.add_paragraph(item)
+                p.runs[0].font.name = "Consolas"
+                p.runs[0].font.size = Pt(9)
+            doc.add_paragraph(f"样例位置为 runs/topic6/{group}/{case}/。", style="Caption")
+            return
+
 def build(args):
     archive = args.archive
     path = archive / "summary.json"
@@ -256,6 +278,7 @@ def build(args):
                               f"两组总 Token 分别为 {tc:,} 和 {tb:,}，差为 {tc-tb:+,}。"
                               f"核验组记录 {c['pending_sections']} 个待核实段落。"
                               "这组比较同时反映补查收益、输出保守程度与新增调用的代价。")
+            add_delivery_example(doc, archive, data["paired_cases"])
             add_failures(doc, archive, data["paired_cases"])
         else:
             doc.add_paragraph("正式批跑结束后，评分器生成逐例表、两种交付口径和质量与开销对比。")
